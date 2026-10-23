@@ -1,0 +1,4 @@
+test,start_utc,end_utc,exit_code
+DatabaseSettingsReportTest,2026-11-23T12:50:00Z,2026-11-23T12:50:01Z,0
+LinkCheckExperimentTest,2026-11-23T12:50:01Z,2026-11-23T12:50:21Z,0
+SharedDatabaseExperimentTest,2026-11-23T12:50:21Z,2026-11-23T23:59:46Z,0

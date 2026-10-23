@@ -1,0 +1,4962 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "1",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 4914.389149495551,
+            "scoreError" : 2051.8522348236243,
+            "scoreConfidence" : [
+                2862.5369146719263,
+                6966.241384319175
+            ],
+            "scorePercentiles" : {
+                "0.0" : 211.4325172566481,
+                "50.0" : 4280.048512635262,
+                "90.0" : 9956.083679185049,
+                "95.0" : 12234.040705870166,
+                "99.0" : 12647.972031358095,
+                "99.9" : 12647.972031358095,
+                "99.99" : 12647.972031358095,
+                "99.999" : 12647.972031358095,
+                "99.9999" : 12647.972031358095,
+                "100.0" : 12647.972031358095
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    281.185907702957,
+                    242.03992797858473,
+                    12647.972031358095,
+                    9967.392425197433,
+                    10872.238967280784
+                ],
+                [
+                    265.4270792476693,
+                    266.4968088707719,
+                    11901.498598515667,
+                    9787.18838582556,
+                    9811.455914347582
+                ],
+                [
+                    248.16708917066512,
+                    1243.1162434145663,
+                    5998.9721641875685,
+                    4321.201761826862,
+                    8049.85681161176
+                ],
+                [
+                    247.39404006651327,
+                    3177.796281262992,
+                    7038.345733713156,
+                    4375.266959099463,
+                    4222.896547752766
+                ],
+                [
+                    275.5813855475244,
+                    231.90086472554967,
+                    8954.59671063982,
+                    12640.481059303447,
+                    6223.714971109665
+                ],
+                [
+                    257.4380268110327,
+                    211.4325172566481,
+                    428.3767331372594,
+                    8841.264743503574,
+                    4238.895263443663
+                ],
+                [
+                    260.83260664731245,
+                    7880.881382764616,
+                    3301.3183674031707,
+                    7034.037134795086,
+                    9083.365089837154
+                ],
+                [
+                    261.6381654515706,
+                    2208.0955377659925,
+                    4222.484102248473,
+                    9212.798832569366,
+                    6203.823692398891
+                ],
+                [
+                    275.45542629838627,
+                    2172.12691316158,
+                    9069.042231917305,
+                    9736.895006383626,
+                    8866.185294863757
+                ],
+                [
+                    248.98649738466145,
+                    271.9158472369877,
+                    3238.3557706307897,
+                    5047.32265603565,
+                    9854.3049650736
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "2",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 5364.387080436626,
+            "scoreError" : 2429.4748707269914,
+            "scoreConfidence" : [
+                2934.9122097096347,
+                7793.861951163617
+            ],
+            "scorePercentiles" : {
+                "0.0" : 391.4987196867681,
+                "50.0" : 3432.7786449880095,
+                "90.0" : 13770.416305497954,
+                "95.0" : 14836.205169824754,
+                "99.0" : 15590.759072131264,
+                "99.9" : 15590.759072131264,
+                "99.99" : 15590.759072131264,
+                "99.999" : 15590.759072131264,
+                "99.9999" : 15590.759072131264,
+                "100.0" : 15590.759072131264
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    438.6858512793812,
+                    3440.8527057825704,
+                    3424.704584193449,
+                    7504.004869981684,
+                    13850.756166082356
+                ],
+                [
+                    473.37017462784814,
+                    391.4987196867681,
+                    1577.67214620926,
+                    5630.357686413558,
+                    14772.18081862639
+                ],
+                [
+                    414.77185726823257,
+                    604.1223854932886,
+                    9149.452661826568,
+                    10326.566665616156,
+                    11116.418454715196
+                ],
+                [
+                    451.749611291865,
+                    1508.2546982351087,
+                    2488.8177298141973,
+                    7358.96174308341,
+                    13047.357560238357
+                ],
+                [
+                    473.24896035571743,
+                    2436.104184582408,
+                    2582.614855102376,
+                    9054.758854038995,
+                    11958.170753524564
+                ],
+                [
+                    446.78763751058017,
+                    4372.311236852498,
+                    1376.8383807766497,
+                    8220.417692700701,
+                    8995.00162576083
+                ],
+                [
+                    477.58163618117123,
+                    496.89618688436667,
+                    6213.7044255137225,
+                    10149.177924386202,
+                    15590.759072131264
+                ],
+                [
+                    484.87019583892254,
+                    5225.888855326142,
+                    2486.6210311637815,
+                    9254.38769429743,
+                    14914.457154622758
+                ],
+                [
+                    445.1312911379596,
+                    2583.327724851575,
+                    2301.9533001760924,
+                    7366.144871087372,
+                    11427.307065434641
+                ],
+                [
+                    478.5421853978514,
+                    1443.8966517700742,
+                    595.1508188558169,
+                    4540.543276384389,
+                    13856.201388718908
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "4",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 5803.497114941165,
+            "scoreError" : 2227.0797487216078,
+            "scoreConfidence" : [
+                3576.417366219557,
+                8030.576863662773
+            ],
+            "scorePercentiles" : {
+                "0.0" : 667.4264527734167,
+                "50.0" : 5287.608942143814,
+                "90.0" : 11444.609461567348,
+                "95.0" : 12828.636211167908,
+                "99.0" : 15920.415229582863,
+                "99.9" : 15920.415229582863,
+                "99.99" : 15920.415229582863,
+                "99.999" : 15920.415229582863,
+                "99.9999" : 15920.415229582863,
+                "100.0" : 15920.415229582863
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    761.0346494240313,
+                    816.6692307639627,
+                    7693.903985407153,
+                    10418.827531245268,
+                    11445.84364444869
+                ],
+                [
+                    758.8657789392994,
+                    1075.431229621038,
+                    3311.187015327746,
+                    4900.542972810146,
+                    13223.559171825056
+                ],
+                [
+                    783.2288701797227,
+                    1036.1030126705589,
+                    9421.719587433076,
+                    11481.70458694584,
+                    6685.15210570652
+                ],
+                [
+                    752.6111964876003,
+                    827.1228293734582,
+                    3760.4034388551945,
+                    8736.880551469383,
+                    3924.161878050802
+                ],
+                [
+                    813.4903990574963,
+                    5674.674911477482,
+                    9567.132701132688,
+                    10288.358694613458,
+                    11433.501815635269
+                ],
+                [
+                    757.8109695747605,
+                    6531.011845875262,
+                    9264.083189531595,
+                    9957.773034627273,
+                    12505.517425175702
+                ],
+                [
+                    810.4199865965586,
+                    1821.6332510911361,
+                    10519.447755279061,
+                    4009.8565287839947,
+                    15920.415229582863
+                ],
+                [
+                    817.3174525832286,
+                    1906.0912839251653,
+                    8746.934556916363,
+                    1865.191044952665,
+                    7810.541179799264
+                ],
+                [
+                    768.0050964012042,
+                    667.4264527734167,
+                    2083.7733333352153,
+                    8322.866712057554,
+                    10663.443066057367
+                ],
+                [
+                    749.8493491455866,
+                    3686.8942771659663,
+                    10548.58313162589,
+                    8458.685564898313,
+                    11389.172240401858
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "6",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 5471.112830249162,
+            "scoreError" : 2017.2835579716573,
+            "scoreConfidence" : [
+                3453.829272277504,
+                7488.396388220819
+            ],
+            "scorePercentiles" : {
+                "0.0" : 901.4488232811501,
+                "50.0" : 5161.644011706423,
+                "90.0" : 11597.953664822808,
+                "95.0" : 12053.159883923365,
+                "99.0" : 13385.236243072019,
+                "99.9" : 13385.236243072019,
+                "99.99" : 13385.236243072019,
+                "99.999" : 13385.236243072019,
+                "99.9999" : 13385.236243072019,
+                "100.0" : 13385.236243072019
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    977.5040188275426,
+                    5112.736342311833,
+                    7222.849940035222,
+                    11599.572358172305,
+                    7013.181799852476
+                ],
+                [
+                    1004.3373508857849,
+                    5062.813213987658,
+                    901.4488232811501,
+                    9699.478533251,
+                    9754.480755286359
+                ],
+                [
+                    1019.1853512665695,
+                    1046.3431772956935,
+                    1355.683135428492,
+                    13385.236243072019,
+                    9862.438437851384
+                ],
+                [
+                    1014.7959172107669,
+                    1201.3286984437502,
+                    2208.107805860064,
+                    7859.386431526217,
+                    9122.56266748593
+                ],
+                [
+                    919.9181759307951,
+                    4088.6130210728425,
+                    6107.852487903671,
+                    3124.7354398914567,
+                    4118.489991293921
+                ],
+                [
+                    939.4660642087592,
+                    1275.2034968752844,
+                    6043.318090257108,
+                    12540.69985413867,
+                    11583.385424677324
+                ],
+                [
+                    1005.1286989483297,
+                    5210.551681101012,
+                    1312.595505988896,
+                    8774.594953222666,
+                    11629.367645108596
+                ],
+                [
+                    999.6996542792606,
+                    6708.387447764627,
+                    7896.939493532123,
+                    10600.00220715407,
+                    9637.73440560522
+                ],
+                [
+                    1019.9951613870955,
+                    996.6900079177192,
+                    6050.789479854865,
+                    11654.263544656305,
+                    9717.178157359796
+                ],
+                [
+                    1055.7073180278057,
+                    1934.158199935991,
+                    3134.3237204077036,
+                    7768.634590738474,
+                    9283.746591885598
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "8",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 4474.769212785142,
+            "scoreError" : 1743.4993046133286,
+            "scoreConfidence" : [
+                2731.2699081718138,
+                6218.268517398471
+            ],
+            "scorePercentiles" : {
+                "0.0" : 990.4548363768024,
+                "50.0" : 3282.486737118633,
+                "90.0" : 10697.186410589451,
+                "95.0" : 11137.233931114892,
+                "99.0" : 12254.81562339896,
+                "99.9" : 12254.81562339896,
+                "99.99" : 12254.81562339896,
+                "99.999" : 12254.81562339896,
+                "99.9999" : 12254.81562339896,
+                "100.0" : 12254.81562339896
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1169.0037113847006,
+                    1344.5605544233763,
+                    3514.1347799546647,
+                    5966.490281958952,
+                    10879.120245473785
+                ],
+                [
+                    990.4548363768024,
+                    1310.2650544340875,
+                    1266.0941104133115,
+                    8907.620485826432,
+                    7402.318498193582
+                ],
+                [
+                    1102.600149073903,
+                    4213.766249383066,
+                    6209.64062784929,
+                    1058.0015974920657,
+                    2703.4635577980853
+                ],
+                [
+                    1106.8555581890762,
+                    3326.0768554221527,
+                    4775.744329430626,
+                    5466.796797557034,
+                    8114.906346964514
+                ],
+                [
+                    1166.1305448326052,
+                    2263.0130261434515,
+                    3238.896618815113,
+                    10770.126421880537,
+                    1453.4990262629615
+                ],
+                [
+                    1153.8138498241774,
+                    2347.3365044690427,
+                    4265.680457211562,
+                    9636.48279480679,
+                    10032.266892781414
+                ],
+                [
+                    1168.5679413033051,
+                    2294.1191902063597,
+                    990.6515585811618,
+                    2377.6523956496094,
+                    10040.726308969692
+                ],
+                [
+                    1185.481287629338,
+                    2387.964537149335,
+                    5061.025355308175,
+                    2250.699399707175,
+                    5994.510259244713
+                ],
+                [
+                    1198.8040536106016,
+                    2344.149251422303,
+                    5192.294539581359,
+                    12254.81562339896,
+                    10899.428664825598
+                ],
+                [
+                    1180.6756451188903,
+                    3355.434999315692,
+                    5981.1055282592215,
+                    8997.30852321342,
+                    11427.884812135146
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "10",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 4068.7068947988655,
+            "scoreError" : 1311.985061398671,
+            "scoreConfidence" : [
+                2756.7218334001946,
+                5380.6919561975365
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1204.6274807749683,
+                "50.0" : 3779.0643462111975,
+                "90.0" : 7115.181072113647,
+                "95.0" : 8904.483279038335,
+                "99.0" : 13259.406948081214,
+                "99.9" : 13259.406948081214,
+                "99.99" : 13259.406948081214,
+                "99.999" : 13259.406948081214,
+                "99.9999" : 13259.406948081214,
+                "100.0" : 13259.406948081214
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1285.2516278553412,
+                    2251.140842214642,
+                    5320.114798369527,
+                    5455.9293453351465,
+                    4149.11609365219
+                ],
+                [
+                    1293.5869904600518,
+                    1204.6274807749683,
+                    5267.255529909884,
+                    6514.495686364865,
+                    7119.8792183318465
+                ],
+                [
+                    1254.171387553944,
+                    2502.0671578878923,
+                    6748.735394426794,
+                    3517.7674738995747,
+                    3372.5516157020793
+                ],
+                [
+                    1308.1077406473191,
+                    1483.1262358721453,
+                    5033.730132645685,
+                    5466.398145033855,
+                    5243.592727166072
+                ],
+                [
+                    1334.9087390136021,
+                    3111.311601124696,
+                    6370.605913061845,
+                    6495.829096345803,
+                    5019.966608702143
+                ],
+                [
+                    1288.2653195886692,
+                    2489.842210102008,
+                    13259.406948081214,
+                    10972.981390909876,
+                    4351.74822793285
+                ],
+                [
+                    1285.6036580511243,
+                    1314.9424827827465,
+                    4347.193625130602,
+                    7072.897756149858,
+                    3519.9946177792076
+                ],
+                [
+                    1319.7849408786235,
+                    1407.1968229367087,
+                    2701.082059878058,
+                    7173.757324901389,
+                    4295.61272930269
+                ],
+                [
+                    1276.51178246856,
+                    2256.2433093110794,
+                    6148.072097508574,
+                    7212.075732961651,
+                    5106.025286385457
+                ],
+                [
+                    1218.7395923581194,
+                    1520.5358996108978,
+                    4038.134074643188,
+                    6274.205866076044,
+                    3460.223401862114
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "12",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3649.5531365114225,
+            "scoreError" : 1067.0247788262964,
+            "scoreConfidence" : [
+                2582.528357685126,
+                4716.577915337719
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1235.041037528536,
+                "50.0" : 3314.3882520552343,
+                "90.0" : 6503.627275887313,
+                "95.0" : 8183.141233807791,
+                "99.0" : 8621.209797071762,
+                "99.9" : 8621.209797071762,
+                "99.99" : 8621.209797071762,
+                "99.999" : 8621.209797071762,
+                "99.9999" : 8621.209797071762,
+                "100.0" : 8621.209797071762
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1401.1229666051686,
+                    1465.000572161642,
+                    8621.209797071762,
+                    8320.646029291382,
+                    4197.299530145191
+                ],
+                [
+                    1414.4489781445557,
+                    2485.304442165485,
+                    6108.1624730727735,
+                    6415.681897955121,
+                    3262.735781283077
+                ],
+                [
+                    1235.041037528536,
+                    1438.9748306925853,
+                    3973.7987317163506,
+                    5369.176961627638,
+                    3335.074656322461
+                ],
+                [
+                    1251.4069173893809,
+                    1555.8359199642828,
+                    6507.480539579729,
+                    1358.2417308495815,
+                    6139.57055565164
+                ],
+                [
+                    1394.1896302904509,
+                    3250.223423490119,
+                    5652.701893462735,
+                    4531.126946836895,
+                    7990.081429638032
+                ],
+                [
+                    1420.668398211837,
+                    2192.3240942227917,
+                    2635.2372963939238,
+                    5509.811834703719,
+                    4037.977215719052
+                ],
+                [
+                    1339.4177263282866,
+                    1625.5289244493742,
+                    5373.377457486199,
+                    8070.637310230309,
+                    2458.1846083429587
+                ],
+                [
+                    1271.0210226129561,
+                    3293.7018477880074,
+                    3159.110414467952,
+                    3379.5466593452143,
+                    3475.7315703297954
+                ],
+                [
+                    1405.0072635450442,
+                    3463.5802796827475,
+                    5057.666023564442,
+                    3571.3328508664245,
+                    5251.696706925137
+                ],
+                [
+                    1359.54751855581,
+                    2254.32986843601,
+                    3589.6636419858646,
+                    6468.947902655565,
+                    2139.0707157851484
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "14",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2870.1089657916727,
+            "scoreError" : 837.7791942496225,
+            "scoreConfidence" : [
+                2032.3297715420504,
+                3707.888160041295
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1267.1247840974243,
+                "50.0" : 2447.823142375515,
+                "90.0" : 5430.603481538151,
+                "95.0" : 6632.411033127404,
+                "99.0" : 8267.958723801821,
+                "99.9" : 8267.958723801821,
+                "99.99" : 8267.958723801821,
+                "99.999" : 8267.958723801821,
+                "99.9999" : 8267.958723801821,
+                "100.0" : 8267.958723801821
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1439.7022401163308,
+                    1267.1247840974243,
+                    2438.9290572381383,
+                    2655.785219896775,
+                    4041.9855665378523
+                ],
+                [
+                    1402.6313410628627,
+                    1359.1752922767412,
+                    8267.958723801821,
+                    2636.851008780761,
+                    2166.730259836754
+                ],
+                [
+                    1376.4620411442684,
+                    1330.6658606455958,
+                    2588.003979848964,
+                    5218.688988178298,
+                    3244.7405826964555
+                ],
+                [
+                    1341.0041723938245,
+                    1553.2605104604472,
+                    3429.7062831053227,
+                    6119.085710480661,
+                    2543.049574497247
+                ],
+                [
+                    1350.5912826501817,
+                    2456.7172275128914,
+                    1506.4135550512635,
+                    2374.003027516972,
+                    2469.2668841251957
+                ],
+                [
+                    1310.348220641175,
+                    1397.1283149402364,
+                    6892.663638172942,
+                    1784.173112058744,
+                    1425.7159076005082
+                ],
+                [
+                    1451.6633216579114,
+                    3339.217048991313,
+                    3987.6321552950935,
+                    4611.818446926996,
+                    4286.78974108284
+                ],
+                [
+                    1412.6537177720968,
+                    2562.2323594441277,
+                    5454.1495363559125,
+                    2660.551833458518,
+                    2308.013513412949
+                ],
+                [
+                    1437.8754630902902,
+                    1358.264116205198,
+                    4591.369016027403,
+                    4614.06466494376,
+                    2360.8536349296883
+                ],
+                [
+                    1392.60838215041,
+                    2304.365592361123,
+                    4362.672629240277,
+                    6419.477083544694,
+                    3200.613665326408
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "16",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3543.046630258805,
+            "scoreError" : 1104.0836695944988,
+            "scoreConfidence" : [
+                2438.9629606643066,
+                4647.130299853304
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1308.4916836705213,
+                "50.0" : 3268.3391382819145,
+                "90.0" : 7284.18649264019,
+                "95.0" : 8152.675090603339,
+                "99.0" : 8841.175078330256,
+                "99.9" : 8841.175078330256,
+                "99.99" : 8841.175078330256,
+                "99.999" : 8841.175078330256,
+                "99.9999" : 8841.175078330256,
+                "100.0" : 8841.175078330256
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1469.0976943970772,
+                    1412.3666346007167,
+                    7289.335985908364,
+                    4499.412915688053,
+                    8841.175078330256
+                ],
+                [
+                    1465.4041824745348,
+                    1390.2085902437316,
+                    2695.8948239485444,
+                    5186.73544753161,
+                    1397.5869836400404
+                ],
+                [
+                    1476.1861023167135,
+                    1399.9879606643447,
+                    3717.1822954185486,
+                    2511.4273479269427,
+                    4421.151703691783
+                ],
+                [
+                    1435.5605170766667,
+                    2412.283872861035,
+                    5359.3456489107375,
+                    5151.9331886185955,
+                    4414.712518840305
+                ],
+                [
+                    1353.4009584111836,
+                    1595.7560498458186,
+                    4987.15853037561,
+                    3521.0514956507814,
+                    5385.570150341066
+                ],
+                [
+                    1388.497518027467,
+                    1563.3316273188977,
+                    6231.8492211550065,
+                    4476.565246849375,
+                    3317.833524551476
+                ],
+                [
+                    1487.1932635514536,
+                    2276.7195077645665,
+                    4579.234112389508,
+                    7431.038898516192,
+                    5036.345778067391
+                ],
+                [
+                    1374.770044864735,
+                    1319.411089853869,
+                    8137.186318812591,
+                    5526.753898344244,
+                    3218.844752012353
+                ],
+                [
+                    1445.7180884443526,
+                    1375.862369679768,
+                    3549.8005732402275,
+                    8171.605811680921,
+                    1308.4916836705213
+                ],
+                [
+                    1441.7122323493643,
+                    1349.0259835744473,
+                    5432.622022773938,
+                    3684.150214507971,
+                    7237.841053226627
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "18",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3419.7311939391343,
+            "scoreError" : 1014.8223832096108,
+            "scoreConfidence" : [
+                2404.9088107295233,
+                4434.553577148745
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1237.5899123535376,
+                "50.0" : 3141.4112294615584,
+                "90.0" : 6176.807617130739,
+                "95.0" : 8284.64308905167,
+                "99.0" : 9137.91917962759,
+                "99.9" : 9137.91917962759,
+                "99.99" : 9137.91917962759,
+                "99.999" : 9137.91917962759,
+                "99.9999" : 9137.91917962759,
+                "100.0" : 9137.91917962759
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1466.5860403087695,
+                    1505.7822767163655,
+                    3566.0565160578676,
+                    6229.619995723626,
+                    8340.864463727512
+                ],
+                [
+                    1372.7965242015252,
+                    1688.6493477772751,
+                    9137.91917962759,
+                    4153.884524988637,
+                    2548.8854730206976
+                ],
+                [
+                    1365.8517064436853,
+                    1442.121707417322,
+                    1792.828378928226,
+                    2409.727127640043,
+                    8238.643782498708
+                ],
+                [
+                    1353.433197800603,
+                    1620.8051509300305,
+                    5936.772465300169,
+                    2474.2617994298375,
+                    4400.146000437852
+                ],
+                [
+                    1406.3871279775674,
+                    1563.2394525649931,
+                    3099.2256202297035,
+                    5697.948100962943,
+                    5424.321959530524
+                ],
+                [
+                    1468.218299253654,
+                    1278.194107547739,
+                    3476.822540422676,
+                    5402.646361332772,
+                    4137.437779351499
+                ],
+                [
+                    1483.2856570656274,
+                    3183.5968386934132,
+                    3507.680315797193,
+                    5490.847109355138,
+                    4241.771630026085
+                ],
+                [
+                    1445.3177797774977,
+                    2354.867901391148,
+                    5370.589465018348,
+                    3597.8531943185358,
+                    6203.478189556358
+                ],
+                [
+                    1420.370519595496,
+                    1331.8944633257506,
+                    4479.679041321667,
+                    4280.126968509429,
+                    4592.8811882414675
+                ],
+                [
+                    1237.5899123535376,
+                    2481.720001557165,
+                    3474.565276970413,
+                    2375.4698729264755,
+                    4432.897363005514
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "20",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3245.422739148325,
+            "scoreError" : 968.4099879865931,
+            "scoreConfidence" : [
+                2277.012751161732,
+                4213.832727134918
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1199.430606641989,
+                "50.0" : 2742.5689668224154,
+                "90.0" : 5987.493736832866,
+                "95.0" : 6365.868960034303,
+                "99.0" : 10131.49456219381,
+                "99.9" : 10131.49456219381,
+                "99.99" : 10131.49456219381,
+                "99.999" : 10131.49456219381,
+                "99.9999" : 10131.49456219381,
+                "100.0" : 10131.49456219381
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1415.1227268432044,
+                    4481.835997654886,
+                    5887.2286138181225,
+                    5403.072838749204,
+                    6412.604298777604
+                ],
+                [
+                    1445.7855429382228,
+                    4384.980214002491,
+                    5998.634306056726,
+                    2893.911864586009,
+                    2478.381316098907
+                ],
+                [
+                    1424.9964829383034,
+                    1401.2736621381964,
+                    4606.155343850245,
+                    3556.4964975494695,
+                    3161.0897414723927
+                ],
+                [
+                    1535.990356325396,
+                    1384.4062893176995,
+                    1546.8520588997872,
+                    4189.575770667094,
+                    3463.808747604052
+                ],
+                [
+                    1199.430606641989,
+                    1579.3945307807796,
+                    5387.745691483348,
+                    5082.218309581051,
+                    10131.49456219381
+                ],
+                [
+                    1395.754499497474,
+                    1618.1672488545717,
+                    2241.943692153924,
+                    3538.122629500334,
+                    6289.872896418368
+                ],
+                [
+                    1485.9791397162398,
+                    1552.4121081779447,
+                    3182.512243268717,
+                    6327.630955607968,
+                    3664.014257193311
+                ],
+                [
+                    1490.1850933515627,
+                    1320.9501318888172,
+                    4430.4347302094,
+                    2591.226069058822,
+                    5303.127371685141
+                ],
+                [
+                    1438.8491994557764,
+                    1350.4361037944975,
+                    2574.5056515957936,
+                    2556.8451568770165,
+                    4164.8299608489915
+                ],
+                [
+                    1438.2030357038427,
+                    1436.5998389266922,
+                    3600.4087584341496,
+                    5236.622414540581,
+                    1589.0173996873555
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "22",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3257.2132204236445,
+            "scoreError" : 1042.5743310447242,
+            "scoreConfidence" : [
+                2214.6388893789203,
+                4299.787551468369
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1252.0930507115997,
+                "50.0" : 2514.013422713165,
+                "90.0" : 6315.239589335191,
+                "95.0" : 7936.243750753207,
+                "99.0" : 8277.477270642143,
+                "99.9" : 8277.477270642143,
+                "99.99" : 8277.477270642143,
+                "99.999" : 8277.477270642143,
+                "99.9999" : 8277.477270642143,
+                "100.0" : 8277.477270642143
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1305.536682549567,
+                    2506.1088479713203,
+                    1585.1265277069162,
+                    8042.023201252951,
+                    4426.4285694537175
+                ],
+                [
+                    1490.0635607618633,
+                    1594.0076942918013,
+                    3570.6685245013164,
+                    5143.459442457231,
+                    2399.341622569759
+                ],
+                [
+                    1499.2508752960164,
+                    2512.5358643870354,
+                    5192.216398187479,
+                    6281.18771027039,
+                    5464.884332989849
+                ],
+                [
+                    1470.0004573205263,
+                    1294.2605988339446,
+                    1597.7038220500192,
+                    3430.0104538113737,
+                    1391.3023339188042
+                ],
+                [
+                    1252.0930507115997,
+                    1551.2824344911148,
+                    2600.154719358568,
+                    3239.6902618019217,
+                    2683.3128986423635
+                ],
+                [
+                    1383.9321885812049,
+                    1537.9789103680098,
+                    2634.4705991045134,
+                    7194.952259866885,
+                    2515.4909810392946
+                ],
+                [
+                    1438.3854375361673,
+                    1504.349563579402,
+                    5815.856807618654,
+                    8277.477270642143,
+                    6319.023131453502
+                ],
+                [
+                    1512.093054792721,
+                    2406.5511625992503,
+                    7849.696927617054,
+                    3584.251994548396,
+                    5339.233626095048
+                ],
+                [
+                    1484.1555810785599,
+                    1296.7341435250692,
+                    4406.354319540194,
+                    2657.287186727056,
+                    6076.573512750455
+                ],
+                [
+                    1472.6898177226515,
+                    1326.0494513641509,
+                    4473.906659048493,
+                    5469.161381095747,
+                    1361.3541673001773
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "24",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3173.413037033259,
+            "scoreError" : 959.263416135103,
+            "scoreConfidence" : [
+                2214.149620898156,
+                4132.676453168362
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1276.230557573016,
+                "50.0" : 2460.108511537949,
+                "90.0" : 6309.894301118106,
+                "95.0" : 6976.613178362005,
+                "99.0" : 7282.989878715075,
+                "99.9" : 7282.989878715075,
+                "99.99" : 7282.989878715075,
+                "99.999" : 7282.989878715075,
+                "99.9999" : 7282.989878715075,
+                "100.0" : 7282.989878715075
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1302.3576793723573,
+                    1504.4832449948444,
+                    1595.9238789872684,
+                    6984.837978180915,
+                    6367.404441388006
+                ],
+                [
+                    1382.883799173679,
+                    1637.910975915201,
+                    4191.161306691544,
+                    4473.918670877384,
+                    5238.074208222576
+                ],
+                [
+                    1436.9924896557015,
+                    1458.0440009692707,
+                    5005.632041190325,
+                    6321.958902911873,
+                    2467.725558614784
+                ],
+                [
+                    1501.4177483989724,
+                    1346.1507052167647,
+                    2513.944386106165,
+                    3402.2829156105304,
+                    4070.7816181504018
+                ],
+                [
+                    1511.622513374071,
+                    1306.0070344173273,
+                    3464.188963259961,
+                    3248.324812823046,
+                    2452.491464461115
+                ],
+                [
+                    1286.7486176733792,
+                    1647.5656246388546,
+                    6201.312884974204,
+                    6050.250216777443,
+                    4431.293605800031
+                ],
+                [
+                    1440.7569130811742,
+                    1605.267129368863,
+                    4983.9231415755485,
+                    2774.600279130981,
+                    5349.158026440557
+                ],
+                [
+                    1504.7888934031512,
+                    1530.6149075490216,
+                    2217.8610321800356,
+                    4461.414888287017,
+                    1524.0559536060628
+                ],
+                [
+                    1482.445173479702,
+                    2243.863059200889,
+                    5441.5214881746115,
+                    5319.594341626094,
+                    6969.883796691987
+                ],
+                [
+                    1527.2814107395325,
+                    1419.1297485535192,
+                    7282.989878715075,
+                    1276.230557573016,
+                    2511.578943458099
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "26",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3205.7205891512367,
+            "scoreError" : 895.7960506887605,
+            "scoreConfidence" : [
+                2309.9245384624764,
+                4101.516639839997
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1239.63623332525,
+                "50.0" : 2604.8833267999435,
+                "90.0" : 6224.283126582407,
+                "95.0" : 7258.130752498217,
+                "99.0" : 7710.825738311989,
+                "99.9" : 7710.825738311989,
+                "99.99" : 7710.825738311989,
+                "99.999" : 7710.825738311989,
+                "99.9999" : 7710.825738311989,
+                "100.0" : 7710.825738311989
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1241.5911318798094,
+                    2478.4607957686553,
+                    6226.117696230554,
+                    6207.77199974908,
+                    4333.93167543666
+                ],
+                [
+                    1385.0130672691052,
+                    2453.727186579847,
+                    5955.745273903334,
+                    4382.424232838647,
+                    4421.875633987518
+                ],
+                [
+                    1500.2748748371073,
+                    1582.4991015864284,
+                    1239.63623332525,
+                    2425.591285286627,
+                    3514.067362081212
+                ],
+                [
+                    1478.443590851097,
+                    2277.046453944326,
+                    4494.755761690053,
+                    3502.5692247832276,
+                    4190.243218254738
+                ],
+                [
+                    1478.3760079843298,
+                    1597.4635684722437,
+                    1626.4890150460096,
+                    4325.592837580189,
+                    4437.774974085112
+                ],
+                [
+                    1394.4758727316,
+                    2534.890465615653,
+                    3040.408029413391,
+                    2674.8761879842345,
+                    7225.902564776505
+                ],
+                [
+                    1498.1931716990275,
+                    2137.4618048236057,
+                    4423.940925077951,
+                    1602.5684629772545,
+                    3525.6737276941967
+                ],
+                [
+                    1532.320445921064,
+                    2388.251223626314,
+                    6301.583084488507,
+                    1264.760590565688,
+                    3474.481434839877
+                ],
+                [
+                    1248.328262668981,
+                    2534.5523002333857,
+                    7297.520759713643,
+                    4127.719692202295,
+                    3406.0872979660603
+                ],
+                [
+                    1395.3105099303637,
+                    1659.9924311993998,
+                    7710.825738311989,
+                    2729.909864917486,
+                    4398.512404732223
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "28",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2872.4483524501675,
+            "scoreError" : 794.0523090189578,
+            "scoreConfidence" : [
+                2078.39604343121,
+                3666.500661469125
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1196.6158562264152,
+                "50.0" : 2494.880299727909,
+                "90.0" : 5354.9560635246935,
+                "95.0" : 6115.800023537937,
+                "99.0" : 6378.295811072576,
+                "99.9" : 6378.295811072576,
+                "99.99" : 6378.295811072576,
+                "99.999" : 6378.295811072576,
+                "99.9999" : 6378.295811072576,
+                "100.0" : 6378.295811072576
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1441.5147744869425,
+                    2479.918988349191,
+                    4933.54934202618,
+                    6378.295811072576,
+                    4355.565604102918
+                ],
+                [
+                    1509.0297922905577,
+                    1274.874182485335,
+                    2531.1979865382377,
+                    4497.754671860152,
+                    6065.966658602695
+                ],
+                [
+                    1477.8253075265375,
+                    1510.753135172885,
+                    2509.8416111066267,
+                    5093.848883836741,
+                    4582.333171917145
+                ],
+                [
+                    1418.2000913817021,
+                    1457.572764904985,
+                    4957.2295392026335,
+                    4468.680156221813,
+                    5433.107662211329
+                ],
+                [
+                    1486.5652969262653,
+                    1620.5041254323792,
+                    3067.6488480324897,
+                    2541.957675238582,
+                    2518.0041655915097
+                ],
+                [
+                    1457.1535670715919,
+                    1287.0890648544018,
+                    1601.9805847065768,
+                    4439.859158734772,
+                    2152.1337817363265
+                ],
+                [
+                    1510.1744686026298,
+                    1373.2115607023718,
+                    1577.6252376804653,
+                    4187.149768434412,
+                    5383.96797237891
+                ],
+                [
+                    1196.6158562264152,
+                    1493.3907774518507,
+                    3456.1360588230255,
+                    6176.7074695699,
+                    4467.036414179746
+                ],
+                [
+                    1429.0077170331947,
+                    1656.1447329210216,
+                    2978.89923850569,
+                    1640.0118839878148,
+                    4379.589959291385
+                ],
+                [
+                    1441.9773431410324,
+                    1572.6130556078938,
+                    3141.999602640067,
+                    2521.8094706586644,
+                    1488.3926310497936
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "30",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3134.799615556029,
+            "scoreError" : 852.3288283407924,
+            "scoreConfidence" : [
+                2282.4707872152367,
+                3987.1284438968214
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1188.695212283083,
+                "50.0" : 2579.6933494385457,
+                "90.0" : 6056.2668281051465,
+                "95.0" : 6628.861010986996,
+                "99.0" : 7252.793595334923,
+                "99.9" : 7252.793595334923,
+                "99.99" : 7252.793595334923,
+                "99.999" : 7252.793595334923,
+                "99.9999" : 7252.793595334923,
+                "100.0" : 7252.793595334923
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1443.9026730170315,
+                    1324.4926316370659,
+                    1553.9499658139555,
+                    5239.924601593206,
+                    3443.1290011745787
+                ],
+                [
+                    1258.4280904140865,
+                    2572.0546908676683,
+                    4403.73092456832,
+                    6966.305405265784,
+                    3471.442868979889
+                ],
+                [
+                    1458.2818023854895,
+                    1574.5960562595728,
+                    4978.193451130739,
+                    7252.793595334923,
+                    2591.8714280440236
+                ],
+                [
+                    1449.735528624886,
+                    2188.3873331516324,
+                    2587.332008009423,
+                    5398.525835716967,
+                    3540.0205006998376
+                ],
+                [
+                    1325.0799902334775,
+                    1538.0891994031222,
+                    3463.1474152666424,
+                    5205.130992026302,
+                    5448.481433920361
+                ],
+                [
+                    1443.3112369291698,
+                    1542.63795486684,
+                    3037.4873318394457,
+                    2504.3615151091963,
+                    6325.964198633757
+                ],
+                [
+                    1461.7818661742076,
+                    2348.4434059375844,
+                    4428.814719374458,
+                    2461.154249973227,
+                    4482.154949671341
+                ],
+                [
+                    1330.282705705052,
+                    2473.025444070994,
+                    3501.8275176054026,
+                    4258.909147714434,
+                    3439.797163868173
+                ],
+                [
+                    1405.2645836757733,
+                    2505.549796638038,
+                    3470.215229524188,
+                    6123.798538570123,
+                    6352.770142940719
+                ],
+                [
+                    1395.5640554559998,
+                    1565.4085533929617,
+                    1188.695212283083,
+                    3472.558957003997,
+                    2543.174877304324
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "32",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3082.7877516411368,
+            "scoreError" : 842.0150467243241,
+            "scoreConfidence" : [
+                2240.7727049168125,
+                3924.802798365461
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1225.8493445159265,
+                "50.0" : 2765.436032998138,
+                "90.0" : 5407.821669781487,
+                "95.0" : 6901.151492532884,
+                "99.0" : 7124.2723783498495,
+                "99.9" : 7124.2723783498495,
+                "99.99" : 7124.2723783498495,
+                "99.999" : 7124.2723783498495,
+                "99.9999" : 7124.2723783498495,
+                "100.0" : 7124.2723783498495
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1442.1990622464352,
+                    1265.8354653039466,
+                    4360.823840381603,
+                    4348.121580881724,
+                    5364.237221734744
+                ],
+                [
+                    1487.4083063668954,
+                    1320.4739424285144,
+                    4472.652896579133,
+                    6935.411536139632,
+                    2517.4457773002564
+                ],
+                [
+                    1225.8493445159265,
+                    1597.836691385143,
+                    5375.984348004879,
+                    4163.162534495952,
+                    3600.0683331045066
+                ],
+                [
+                    1473.2752910132244,
+                    2491.6586342850132,
+                    3013.4262886960205,
+                    4481.145116795987,
+                    1624.5419005940103
+                ],
+                [
+                    1540.6374922422772,
+                    3238.9667438537826,
+                    1554.4072662995259,
+                    3452.9959787839407,
+                    5996.025958190081
+                ],
+                [
+                    1487.7635883389225,
+                    1339.9082483308846,
+                    4395.300410288435,
+                    3198.867838137978,
+                    1574.509742181432
+                ],
+                [
+                    1247.4014684678311,
+                    2499.1555899844725,
+                    5411.359149978888,
+                    7124.2723783498495,
+                    3608.218792273361
+                ],
+                [
+                    1380.219289273334,
+                    1632.5273177857287,
+                    6873.120547763727,
+                    3430.6063413323545,
+                    4470.068148264772
+                ],
+                [
+                    1478.5958647386626,
+                    2280.2209937697285,
+                    3442.859551053157,
+                    1721.0578214111895,
+                    2274.8199036268734
+                ],
+                [
+                    1457.535885726163,
+                    1286.4031668247915,
+                    3489.0172531826715,
+                    4236.373282380242,
+                    4454.613456968239
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "34",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2766.4874455161894,
+            "scoreError" : 727.3205816008239,
+            "scoreConfidence" : [
+                2039.1668639153654,
+                3493.8080271170134
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1188.3842663569612,
+                "50.0" : 2377.0817878293337,
+                "90.0" : 4885.77853168857,
+                "95.0" : 5854.945661673385,
+                "99.0" : 6871.115553887443,
+                "99.9" : 6871.115553887443,
+                "99.99" : 6871.115553887443,
+                "99.999" : 6871.115553887443,
+                "99.9999" : 6871.115553887443,
+                "100.0" : 6871.115553887443
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1218.8059873138338,
+                    1576.8761568251025,
+                    2531.475313303694,
+                    3395.4956149971185,
+                    6360.385456903621
+                ],
+                [
+                    1514.2876207831728,
+                    1523.4067420680135,
+                    6871.115553887443,
+                    4486.824339469688,
+                    3354.6499144165246
+                ],
+                [
+                    1460.7581234603192,
+                    1254.1122170481026,
+                    2508.9269513553954,
+                    1617.3760474502778,
+                    4344.0024921365675
+                ],
+                [
+                    1499.6210302102027,
+                    1280.0336575022543,
+                    1582.4442828522224,
+                    3271.4054833731466,
+                    3446.6016117695285
+                ],
+                [
+                    1188.3842663569612,
+                    1518.2391354408426,
+                    5441.404011030472,
+                    2330.025729664718,
+                    4334.3781095484055
+                ],
+                [
+                    1404.8078820744954,
+                    1540.064928569185,
+                    3171.909428253127,
+                    3420.967923831455,
+                    3603.9481924835763
+                ],
+                [
+                    1470.9831807843893,
+                    1316.6664766761608,
+                    3625.982383239109,
+                    1580.373400709735,
+                    2295.572303181765
+                ],
+                [
+                    1514.029806860086,
+                    3466.438401997062,
+                    3501.048778230048,
+                    1576.447470670659,
+                    4362.52639939607
+                ],
+                [
+                    1407.8107639964926,
+                    3395.4872289861714,
+                    4930.106775268447,
+                    4401.35655132806,
+                    5367.637773334983
+                ],
+                [
+                    1483.6470357128173,
+                    2028.188011435881,
+                    1678.7696218501535,
+                    3444.4278617779787,
+                    2424.13784599395
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "36",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3146.9785706163193,
+            "scoreError" : 966.8884782593835,
+            "scoreConfidence" : [
+                2180.0900923569357,
+                4113.8670488757025
+            ],
+            "scorePercentiles" : {
+                "0.0" : 998.6997960787064,
+                "50.0" : 2548.7245266843383,
+                "90.0" : 5955.520733009583,
+                "95.0" : 7082.269711248697,
+                "99.0" : 8638.242113615965,
+                "99.9" : 8638.242113615965,
+                "99.99" : 8638.242113615965,
+                "99.999" : 8638.242113615965,
+                "99.9999" : 8638.242113615965,
+                "100.0" : 8638.242113615965
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1285.340168762464,
+                    1461.0457493170165,
+                    3539.2354356448254,
+                    6893.597241952256,
+                    2551.2027903427665
+                ],
+                [
+                    1382.3580303278131,
+                    2521.4138272074824,
+                    5870.0924071415975,
+                    4382.302354444584,
+                    3660.424014208221
+                ],
+                [
+                    1481.6541839900212,
+                    998.6997960787064,
+                    1609.9284170345268,
+                    7312.869395944351,
+                    3487.3543467306686
+                ],
+                [
+                    1487.0071228278014,
+                    1558.5290358609698,
+                    4423.763522671714,
+                    4447.580044266227,
+                    3595.9993920862257
+                ],
+                [
+                    1446.1729898401823,
+                    1552.5563399484467,
+                    1256.104562311872,
+                    1654.2299076079353,
+                    6309.901918194201
+                ],
+                [
+                    1498.5319287371744,
+                    1304.3348506914576,
+                    1530.896475662571,
+                    4410.593154863548,
+                    5965.012769217137
+                ],
+                [
+                    1292.2352965216219,
+                    1526.5270474668118,
+                    4394.123953115893,
+                    4177.973594630598,
+                    4452.61339844929
+                ],
+                [
+                    1445.1694357894637,
+                    3498.5683815778716,
+                    8638.242113615965,
+                    5402.502883651899,
+                    4437.256765821897
+                ],
+                [
+                    1512.2299855047547,
+                    1142.790646561827,
+                    2586.6600034720914,
+                    2546.24626302591,
+                    5503.363468390354
+                ],
+                [
+                    1432.8106323123889,
+                    1360.8665126881494,
+                    1585.245729890002,
+                    4141.291003642752,
+                    5393.479240771672
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "38",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3329.984936713597,
+            "scoreError" : 1022.4175452904335,
+            "scoreConfidence" : [
+                2307.567391423164,
+                4352.40248200403
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1158.2408386669017,
+                "50.0" : 2520.0328948603947,
+                "90.0" : 6380.996268231041,
+                "95.0" : 7166.17191939334,
+                "99.0" : 7921.252862602744,
+                "99.9" : 7921.252862602744,
+                "99.99" : 7921.252862602744,
+                "99.999" : 7921.252862602744,
+                "99.9999" : 7921.252862602744,
+                "100.0" : 7921.252862602744
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1400.0026009657342,
+                    1534.6149932650064,
+                    5853.785959502447,
+                    4438.6358046390205,
+                    7319.681863060759
+                ],
+                [
+                    1510.9033280105086,
+                    2087.675224690453,
+                    3442.3469579207526,
+                    2487.658086302523,
+                    4433.979216822954
+                ],
+                [
+                    1213.6174029933352,
+                    1489.4076091339273,
+                    2552.407703418267,
+                    3326.475630716842,
+                    6394.138324117342
+                ],
+                [
+                    1459.3070588997375,
+                    1555.773079940606,
+                    4842.163284563486,
+                    1548.9512688923112,
+                    5407.026990078034
+                ],
+                [
+                    1461.1875830868828,
+                    1158.2408386669017,
+                    4358.8404945486145,
+                    5312.239844974737,
+                    6180.146481555546
+                ],
+                [
+                    1523.7015512527885,
+                    1337.0916230218404,
+                    4486.835445059696,
+                    7040.5728745745455,
+                    1510.6539513090463
+                ],
+                [
+                    1231.5002332712072,
+                    1568.358536948193,
+                    6250.306420051599,
+                    4222.075757865442,
+                    4318.757827818249
+                ],
+                [
+                    1489.443873313592,
+                    1567.4263442292533,
+                    7921.252862602744,
+                    1528.342911209609,
+                    6262.717765254332
+                ],
+                [
+                    1474.3717184990496,
+                    2269.6672845371536,
+                    1479.8166123284698,
+                    3463.201742478192,
+                    6966.058252398778
+                ],
+                [
+                    1204.4971895003653,
+                    1574.6629647211946,
+                    4495.914505023171,
+                    5082.339984063489,
+                    3460.4709735811684
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "40",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3038.077536517663,
+            "scoreError" : 740.4929176187279,
+            "scoreConfidence" : [
+                2297.584618898935,
+                3778.5704541363907
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1143.0140313866568,
+                "50.0" : 3266.2535585848536,
+                "90.0" : 5305.541005833339,
+                "95.0" : 5650.047777942132,
+                "99.0" : 6338.63790456696,
+                "99.9" : 6338.63790456696,
+                "99.99" : 6338.63790456696,
+                "99.999" : 6338.63790456696,
+                "99.9999" : 6338.63790456696,
+                "100.0" : 6338.63790456696
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1413.219710271208,
+                    1521.647690755135,
+                    3105.6438444075643,
+                    4368.884731001391,
+                    4477.8182626135995
+                ],
+                [
+                    1506.174043510708,
+                    3867.324482877608,
+                    4323.592941495743,
+                    4461.511571159933,
+                    3534.907409759761
+                ],
+                [
+                    1404.370700287315,
+                    1539.6812504379313,
+                    3966.7696024818474,
+                    3439.247574725391,
+                    2561.4284154017373
+                ],
+                [
+                    1482.4415954036383,
+                    2178.8478136626322,
+                    5429.912897738168,
+                    5327.984345988508,
+                    4164.507382739315
+                ],
+                [
+                    1299.5809965146177,
+                    1652.324588126176,
+                    4365.208190198518,
+                    5089.565631553575,
+                    3501.2571558305976
+                ],
+                [
+                    1431.911959303043,
+                    1623.9961391741956,
+                    5919.101520413648,
+                    3565.442150927032,
+                    3426.8632727621425
+                ],
+                [
+                    1487.1604577648452,
+                    1143.0140313866568,
+                    3473.0184428598936,
+                    1636.9549625507811,
+                    6338.63790456696
+                ],
+                [
+                    1289.026571474617,
+                    1540.8224700989206,
+                    3478.055383398055,
+                    5123.350130105026,
+                    4398.397056549473
+                ],
+                [
+                    1434.4939925149702,
+                    2495.072857629997,
+                    3069.8852746184657,
+                    3551.554511518772,
+                    5325.7844364698185
+                ],
+                [
+                    1560.1347024520094,
+                    1282.340721890507,
+                    2566.196930537032,
+                    3483.864233338512,
+                    1274.9438826351568
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "42",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 3050.282842711508,
+            "scoreError" : 882.2288591339989,
+            "scoreConfidence" : [
+                2168.053983577509,
+                3932.5117018455066
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1243.3377015870556,
+                "50.0" : 2535.163492255955,
+                "90.0" : 6275.553074149796,
+                "95.0" : 6360.148864467668,
+                "99.0" : 8102.830109003732,
+                "99.9" : 8102.830109003732,
+                "99.99" : 8102.830109003732,
+                "99.999" : 8102.830109003732,
+                "99.9999" : 8102.830109003732,
+                "100.0" : 8102.830109003732
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1256.8614980350117,
+                    1468.8615246824997,
+                    3511.380603903273,
+                    1393.6933491759119,
+                    6339.109131846401
+                ],
+                [
+                    1536.2139820216066,
+                    3463.9805537964826,
+                    3146.8430944368297,
+                    2498.7104648551776,
+                    6336.449846865933
+                ],
+                [
+                    1453.1761686444684,
+                    1263.5415867993436,
+                    2518.357767208341,
+                    4994.841529220263,
+                    3447.248017253666
+                ],
+                [
+                    1298.923810593804,
+                    1526.1863969414485,
+                    4506.371678203057,
+                    3204.5076695626444,
+                    4458.741022096332
+                ],
+                [
+                    1502.6873124777735,
+                    2330.648899662643,
+                    2608.2624423123043,
+                    1480.2676769116267,
+                    5279.231211422497
+                ],
+                [
+                    1249.0636684411734,
+                    1427.2498188529346,
+                    6385.8640932269955,
+                    2339.877031311644,
+                    6231.531890104891
+                ],
+                [
+                    1471.6673490252647,
+                    2646.460318503396,
+                    2116.4654063899334,
+                    8102.830109003732,
+                    2538.6244316524217
+                ],
+                [
+                    1480.5115817157314,
+                    1325.504086823241,
+                    6280.444316821452,
+                    3456.5036098984133,
+                    4442.516791372998
+                ],
+                [
+                    1243.3377015870556,
+                    1601.0527262548242,
+                    2531.702552859489,
+                    4202.22533831782,
+                    3453.206528032
+                ],
+                [
+                    1459.094839028598,
+                    1569.7701628452721,
+                    3217.8526730433387,
+                    3515.9925626616446,
+                    5399.6953088718155
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "44",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2474.6504774445443,
+            "scoreError" : 720.0328517781027,
+            "scoreConfidence" : [
+                1754.6176256664417,
+                3194.683329222647
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1064.187243302581,
+                "50.0" : 1829.1322025152722,
+                "90.0" : 5261.339320813686,
+                "95.0" : 5733.122362434124,
+                "99.0" : 7187.043192762562,
+                "99.9" : 7187.043192762562,
+                "99.99" : 7187.043192762562,
+                "99.999" : 7187.043192762562,
+                "99.9999" : 7187.043192762562,
+                "100.0" : 7187.043192762562
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1489.0663378739027,
+                    1064.187243302581,
+                    2477.3457053414863,
+                    4516.960538367814,
+                    2626.652978667937
+                ],
+                [
+                    1380.002545543643,
+                    1523.2058072143006,
+                    1400.764746288171,
+                    1596.036485885942,
+                    2504.0450254028174
+                ],
+                [
+                    1439.9618294552995,
+                    2083.2374038486337,
+                    2530.6112796437687,
+                    2590.510914644906,
+                    2546.114324906022
+                ],
+                [
+                    1421.4541510411996,
+                    2051.1377125893637,
+                    1500.1612065186503,
+                    2457.70711018845,
+                    5356.522613941381
+                ],
+                [
+                    1280.0684598476535,
+                    1575.3457376271222,
+                    3453.6875196294486,
+                    4210.302015082546,
+                    3504.3438486482178
+                ],
+                [
+                    1488.1112378025275,
+                    1607.1266924411805,
+                    1262.9525114591513,
+                    2457.9038421485316,
+                    2536.64495510585
+                ],
+                [
+                    1466.5652617077917,
+                    1312.617421100939,
+                    2552.6305384222205,
+                    6183.090024516782,
+                    7187.043192762562
+                ],
+                [
+                    1242.1934287379595,
+                    1561.716101374094,
+                    1486.2250190267569,
+                    1334.357852313811,
+                    5364.967002548319
+                ],
+                [
+                    1437.5772918126002,
+                    1568.424615149691,
+                    1238.6485422757682,
+                    4413.352308090384,
+                    3505.9071182357125
+                ],
+                [
+                    1456.4441557112868,
+                    2329.107647199996,
+                    1582.4511723666799,
+                    3232.9843239965667,
+                    5344.048074418784
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "46",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2751.555693301308,
+            "scoreError" : 702.5216530734266,
+            "scoreConfidence" : [
+                2049.0340402278816,
+                3454.0773463747346
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1050.2674092230432,
+                "50.0" : 2509.6896392330054,
+                "90.0" : 5053.123511597776,
+                "95.0" : 5225.5923637824135,
+                "99.0" : 6339.333435552117,
+                "99.9" : 6339.333435552117,
+                "99.99" : 6339.333435552117,
+                "99.999" : 6339.333435552117,
+                "99.9999" : 6339.333435552117,
+                "100.0" : 6339.333435552117
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1270.2464414611495,
+                    1560.0254451255269,
+                    4117.348111992585,
+                    2574.32238325126,
+                    2534.0716732021183
+                ],
+                [
+                    1514.0040393834909,
+                    1050.2674092230432,
+                    1509.8986557168857,
+                    4397.432703422275,
+                    3453.8530849959484
+                ],
+                [
+                    1305.2947583445787,
+                    1514.573245950904,
+                    1501.8599907764915,
+                    5145.553927336521,
+                    1653.886850667737
+                ],
+                [
+                    1495.6594529259096,
+                    1499.3837171856164,
+                    5117.628159242344,
+                    3512.2410491068363,
+                    2498.9371872655793
+                ],
+                [
+                    1277.80355773943,
+                    1601.824371452387,
+                    3511.245164737933,
+                    4211.711880494365,
+                    2526.643425199806
+                ],
+                [
+                    1477.8090810160786,
+                    1531.830368173505,
+                    3984.22154172626,
+                    2503.8715324502127,
+                    4385.366835334729
+                ],
+                [
+                    1426.1852828982187,
+                    2283.0023009151305,
+                    2515.5077460157986,
+                    3334.9814445568018,
+                    5323.417119438506
+                ],
+                [
+                    1268.655262001866,
+                    1507.7470954725968,
+                    5133.692746742617,
+                    4382.819699103554,
+                    2529.496536177336
+                ],
+                [
+                    1485.4390823770177,
+                    1095.7288443429393,
+                    2522.7668882597104,
+                    3387.223222408458,
+                    4434.066930049221
+                ],
+                [
+                    1282.4158016293975,
+                    2447.939312557417,
+                    4472.5816827966755,
+                    4165.968186868529,
+                    6339.333435552117
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "48",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2491.616906089081,
+            "scoreError" : 614.6277261542044,
+            "scoreConfidence" : [
+                1876.9891799348766,
+                3106.2446322432857
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1126.1496692602316,
+                "50.0" : 2237.9214531718235,
+                "90.0" : 4461.042516781536,
+                "95.0" : 5157.668925595136,
+                "99.0" : 5341.251273505358,
+                "99.9" : 5341.251273505358,
+                "99.99" : 5341.251273505358,
+                "99.999" : 5341.251273505358,
+                "99.9999" : 5341.251273505358,
+                "100.0" : 5341.251273505358
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1486.107384730647,
+                    1357.688010682806,
+                    3468.232050417493,
+                    2537.172431262891,
+                    3503.427982259429
+                ],
+                [
+                    1186.5922617334788,
+                    1580.6940432165277,
+                    1594.7465742440622,
+                    1375.2500541166337,
+                    3471.0276316702207
+                ],
+                [
+                    1489.083747744775,
+                    1492.5136464538887,
+                    4969.054544396538,
+                    5341.251273505358,
+                    2447.120319523137
+                ],
+                [
+                    1468.8672797042414,
+                    2277.132044081569,
+                    1602.355518907267,
+                    2273.9609694841447,
+                    4417.3217693750685
+                ],
+                [
+                    1264.024650671559,
+                    1434.0782254657402,
+                    2230.260444211212,
+                    2453.627250817659,
+                    5216.406115495811
+                ],
+                [
+                    1477.8706934524769,
+                    2219.7166811226175,
+                    3456.510942899142,
+                    2245.5824621324355,
+                    3381.3782333739505
+                ],
+                [
+                    1341.6417985732203,
+                    1517.538475960102,
+                    2295.4377965443164,
+                    2544.1597098357056,
+                    4463.3175647493445
+                ],
+                [
+                    1420.4997894132443,
+                    1954.170599908241,
+                    1586.7140239748685,
+                    3422.592147529328,
+                    4429.972144610756
+                ],
+                [
+                    1235.4842627486498,
+                    1543.9847625859095,
+                    1546.0382878872076,
+                    5109.611224767313,
+                    3403.5348523333023
+                ],
+                [
+                    1491.334664134244,
+                    2421.1860749208886,
+                    1126.1496692602316,
+                    2567.8551324931395,
+                    4440.567085071252
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "50",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2714.9418858440913,
+            "scoreError" : 747.1516590461014,
+            "scoreConfidence" : [
+                1967.7902267979898,
+                3462.093544890193
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1029.638586495421,
+                "50.0" : 2366.816073411781,
+                "90.0" : 5342.744477003843,
+                "95.0" : 6275.135829218614,
+                "99.0" : 6307.312542825003,
+                "99.9" : 6307.312542825003,
+                "99.99" : 6307.312542825003,
+                "99.999" : 6307.312542825003,
+                "99.9999" : 6307.312542825003,
+                "100.0" : 6307.312542825003
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1525.691601199505,
+                    1299.0839178802244,
+                    1592.4104193184392,
+                    3198.9732831035976,
+                    3484.841547421423
+                ],
+                [
+                    1242.8371776757324,
+                    1528.314532708568,
+                    3191.3867754327985,
+                    6275.344713411239,
+                    6307.312542825003
+                ],
+                [
+                    1463.5296352897558,
+                    1931.639779566489,
+                    2546.50270359122,
+                    2538.5697981664143,
+                    5359.379261956856
+                ],
+                [
+                    1258.4175342564906,
+                    1547.7604076453522,
+                    4351.030504349999,
+                    2355.3892768144333,
+                    3460.087228757083
+                ],
+                [
+                    1346.4155394732352,
+                    1513.7699871487453,
+                    2367.2906290510296,
+                    3495.3242443761706,
+                    6274.964923970102
+                ],
+                [
+                    1438.4484115277644,
+                    1029.638586495421,
+                    1607.5466907125199,
+                    3466.3253973690125,
+                    2444.499711026278
+                ],
+                [
+                    1269.5487109347234,
+                    1487.4389797922786,
+                    3444.4483269283605,
+                    3350.028113618217,
+                    4457.6706729084435
+                ],
+                [
+                    1522.233739238297,
+                    1278.5383056201028,
+                    3535.0827858172815,
+                    2505.961927658876,
+                    5343.737945725564
+                ],
+                [
+                    1218.7463939538588,
+                    1449.2885666340544,
+                    4428.2081866111075,
+                    3248.8264167363964,
+                    3495.249943161238
+                ],
+                [
+                    1460.4202951690083,
+                    2366.3415177725324,
+                    1568.2374293218634,
+                    1540.556013573121,
+                    5333.803258508354
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "52",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2985.2061166289354,
+            "scoreError" : 768.4088805131246,
+            "scoreConfidence" : [
+                2216.797236115811,
+                3753.61499714206
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1047.4147607681284,
+                "50.0" : 2562.7587135015274,
+                "90.0" : 5231.541726407557,
+                "95.0" : 6139.713453023685,
+                "99.0" : 7855.462940106826,
+                "99.9" : 7855.462940106826,
+                "99.99" : 7855.462940106826,
+                "99.999" : 7855.462940106826,
+                "99.9999" : 7855.462940106826,
+                "100.0" : 7855.462940106826
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1308.6141287960866,
+                    1534.208925818519,
+                    2525.4224384188155,
+                    5248.8078831246385,
+                    2560.0577929100286
+                ],
+                [
+                    1480.6675146877494,
+                    2521.5086435951625,
+                    4083.477433055439,
+                    3535.203375845637,
+                    4450.055598582395
+                ],
+                [
+                    1217.8131487485136,
+                    2565.459634093026,
+                    3427.5879666561486,
+                    2369.163697679725,
+                    4407.071218686864
+                ],
+                [
+                    1446.6317447407857,
+                    1486.2706796148461,
+                    4071.4475967374965,
+                    4361.358644585574,
+                    2457.391337449206
+                ],
+                [
+                    1394.147536476868,
+                    1469.9842193877764,
+                    3514.0829194189664,
+                    3261.647611638531,
+                    3537.426388819752
+                ],
+                [
+                    1550.245802230217,
+                    1524.9497996518467,
+                    7855.462940106826,
+                    2524.6728158384994,
+                    3620.888096536858
+                ],
+                [
+                    1505.6168289136647,
+                    3217.4517065911523,
+                    3486.1908418157445,
+                    2455.2735880873615,
+                    5076.146315953828
+                ],
+                [
+                    1467.5689881149071,
+                    1290.6827197633527,
+                    3447.8137637984673,
+                    6046.436377429776,
+                    6253.718767638465
+                ],
+                [
+                    1312.7347113335059,
+                    1465.4253525852816,
+                    3164.000987959282,
+                    5378.4314664894855,
+                    2571.184172740187
+                ],
+                [
+                    1488.340154940313,
+                    1047.4147607681284,
+                    4325.272804234111,
+                    2547.4487107261684,
+                    4401.42527763081
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "54",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2795.0275276207763,
+            "scoreError" : 871.5622511071366,
+            "scoreConfidence" : [
+                1923.4652765136398,
+                3666.5897787279127
+            ],
+            "scorePercentiles" : {
+                "0.0" : 903.8452904902969,
+                "50.0" : 2213.272723290008,
+                "90.0" : 5307.6765249841765,
+                "95.0" : 6757.540764478417,
+                "99.0" : 8241.248931913626,
+                "99.9" : 8241.248931913626,
+                "99.99" : 8241.248931913626,
+                "99.999" : 8241.248931913626,
+                "99.9999" : 8241.248931913626,
+                "100.0" : 8241.248931913626
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1247.8067652812888,
+                    1529.5480376142332,
+                    5111.289785003581,
+                    6348.7359338252145,
+                    7257.191113054562
+                ],
+                [
+                    1486.2481024929336,
+                    903.8452904902969,
+                    1504.7173124543613,
+                    3464.080029232079,
+                    3408.269405098882
+                ],
+                [
+                    1239.8734809396433,
+                    3465.2402181776924,
+                    1589.001552973184,
+                    3197.55232364511,
+                    4373.913064810718
+                ],
+                [
+                    1547.1585060805362,
+                    1441.5329591380796,
+                    2184.0507584620923,
+                    3535.482155468519,
+                    4392.957243829881
+                ],
+                [
+                    1264.183267901662,
+                    1493.891978243176,
+                    6308.049606849491,
+                    2242.4946881179235,
+                    2492.0327208555054
+                ],
+                [
+                    1466.413239644478,
+                    1532.7047323563725,
+                    1247.012123047701,
+                    2463.835150880272,
+                    3348.2459220891396
+                ],
+                [
+                    1466.0438704367577,
+                    2336.05181154526,
+                    5329.497273870909,
+                    1283.006481169753,
+                    1488.755849141327
+                ],
+                [
+                    1280.0571990410617,
+                    1574.0872654794732,
+                    3235.637604720353,
+                    3400.221563618384,
+                    4481.478830215998
+                ],
+                [
+                    1473.49601584374,
+                    1040.3176720318972,
+                    3458.1913157947283,
+                    8241.248931913626,
+                    3406.174330884723
+                ],
+                [
+                    1298.040416215312,
+                    1494.84450813055,
+                    1582.8094611375695,
+                    4354.575078402268,
+                    4439.483433386498
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "56",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2460.703004295113,
+            "scoreError" : 666.0977012944802,
+            "scoreConfidence" : [
+                1794.6053030006326,
+                3126.8007055895932
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1187.3994486577442,
+                "50.0" : 1793.1439386191141,
+                "90.0" : 4377.26443684255,
+                "95.0" : 5719.648690600442,
+                "99.0" : 6295.129876317947,
+                "99.9" : 6295.129876317947,
+                "99.99" : 6295.129876317947,
+                "99.999" : 6295.129876317947,
+                "99.9999" : 6295.129876317947,
+                "100.0" : 6295.129876317947
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1465.53731891818,
+                    2049.8505551657213,
+                    3465.122589205226,
+                    2502.047990998345,
+                    1579.575682145225
+                ],
+                [
+                    1302.6856662528687,
+                    1504.7427718176154,
+                    2231.0468416505946,
+                    4391.573658286645,
+                    2515.7121025098177
+                ],
+                [
+                    1570.5850606696883,
+                    1988.6782919832722,
+                    4398.136653429972,
+                    2509.865524751467,
+                    6210.940463791539
+                ],
+                [
+                    1225.4780281480384,
+                    1567.7662229252446,
+                    1276.8777456932141,
+                    2489.5720502523695,
+                    6295.129876317947
+                ],
+                [
+                    1529.890711133092,
+                    3972.5895761202264,
+                    5317.682694353189,
+                    3370.13113235879,
+                    2418.9950210218394
+                ],
+                [
+                    1249.679231273278,
+                    1524.1778420505416,
+                    4203.301289424703,
+                    2527.651032825214,
+                    3388.522157548375
+                ],
+                [
+                    1467.3603150430033,
+                    1187.3994486577442,
+                    3445.442592711711,
+                    1562.316656465256,
+                    1641.619889142138
+                ],
+                [
+                    1228.4970040139756,
+                    1460.4083915004167,
+                    4110.029948778626,
+                    1595.1239214282168,
+                    1439.1019507141925
+                ],
+                [
+                    1495.2029886205844,
+                    1944.6679880960903,
+                    1502.4653755068432,
+                    1625.3950305978765,
+                    1557.153407865642
+                ],
+                [
+                    1237.734387390163,
+                    1587.2724589288107,
+                    4164.4626806760725,
+                    2491.468551750357,
+                    4248.481443845699
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "58",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2323.937283658236,
+            "scoreError" : 568.5685810547343,
+            "scoreConfidence" : [
+                1755.3687026035018,
+                2892.5058647129704
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1028.9981513316216,
+                "50.0" : 1909.3053088344939,
+                "90.0" : 4073.886315876778,
+                "95.0" : 4389.365618943719,
+                "99.0" : 6265.493968305807,
+                "99.9" : 6265.493968305807,
+                "99.99" : 6265.493968305807,
+                "99.999" : 6265.493968305807,
+                "99.9999" : 6265.493968305807,
+                "100.0" : 6265.493968305807
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1477.0087698696284,
+                    1028.9981513316216,
+                    4481.636710630719,
+                    2574.171797808457,
+                    2527.2779131757443
+                ],
+                [
+                    1261.3587205529786,
+                    2481.478053969127,
+                    2313.01288626692,
+                    3408.1396960379343,
+                    3359.6408187879642
+                ],
+                [
+                    1372.4590126117075,
+                    1100.9316434598575,
+                    4313.87108938163,
+                    3394.18956375799,
+                    3447.757737462956
+                ],
+                [
+                    1452.0206801985057,
+                    1504.383215828094,
+                    4141.881777718034,
+                    2524.9159061197174,
+                    2451.2009402845783
+                ],
+                [
+                    1428.8705981702833,
+                    1221.2680677515796,
+                    1551.593238003144,
+                    3200.401305181271,
+                    1551.622069171313
+                ],
+                [
+                    1561.6050347772712,
+                    3485.519081104477,
+                    1036.7386993120435,
+                    2481.001390229657,
+                    6265.493968305807
+                ],
+                [
+                    1255.172140273125,
+                    1541.2971979983863,
+                    1558.3334813656704,
+                    2257.0055828917166,
+                    1536.6698828626163
+                ],
+                [
+                    1532.877348971557,
+                    1493.8263826735842,
+                    3053.947053617957,
+                    3472.1045138902105,
+                    1501.24514168858
+                ],
+                [
+                    1204.1090888869694,
+                    1509.847681608145,
+                    2409.0796783006062,
+                    4138.965749581427,
+                    2439.9915561402127
+                ],
+                [
+                    1448.4254556245496,
+                    1430.6810738766344,
+                    1161.0605117238163,
+                    3363.6047111401217,
+                    3488.171412534946
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "60",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2337.6334444476956,
+            "scoreError" : 574.0488411183425,
+            "scoreConfidence" : [
+                1763.5846033293533,
+                2911.682285566038
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1223.3039697944353,
+                "50.0" : 1558.2063206295063,
+                "90.0" : 4330.920401869357,
+                "95.0" : 4394.795378420644,
+                "99.0" : 6305.520310368072,
+                "99.9" : 6305.520310368072,
+                "99.99" : 6305.520310368072,
+                "99.999" : 6305.520310368072,
+                "99.9999" : 6305.520310368072,
+                "100.0" : 6305.520310368072
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1271.7361742024284,
+                    1531.8834473772627,
+                    3466.843988468289,
+                    3304.4066260732593,
+                    2425.7588443336563
+                ],
+                [
+                    1548.2832499539684,
+                    1528.917475210445,
+                    4148.489168927469,
+                    4388.623544568046,
+                    3510.977044399211
+                ],
+                [
+                    1242.8062629342598,
+                    1515.3965516186222,
+                    2426.565517703805,
+                    3246.655372883689,
+                    3522.8513279693047
+                ],
+                [
+                    1476.318500140073,
+                    1504.835118563037,
+                    1262.9115224320115,
+                    1553.7289522341953,
+                    2517.9703387113377
+                ],
+                [
+                    1300.5617833036245,
+                    1494.6278642014538,
+                    2432.731718977382,
+                    2239.065647944269,
+                    2433.7629196781886
+                ],
+                [
+                    1522.5954816049398,
+                    1549.8901596317105,
+                    1387.4157449765903,
+                    3438.9439410447853,
+                    1495.190512109209
+                ],
+                [
+                    1260.6441891984966,
+                    1441.1256961613149,
+                    1562.6836890248173,
+                    2336.135172264891,
+                    6305.520310368072
+                ],
+                [
+                    1469.1683369458424,
+                    1460.2351862435482,
+                    4360.999343784589,
+                    2492.018500673314,
+                    4402.338730907152
+                ],
+                [
+                    1223.3039697944353,
+                    1531.2161257765413,
+                    1541.677789290532,
+                    3358.656501444868,
+                    1521.3127104790576
+                ],
+                [
+                    1500.1908480563711,
+                    2070.281137511476,
+                    2603.4414826489947,
+                    3398.7871607710313,
+                    4351.1905388629
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "62",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2371.9451507460244,
+            "scoreError" : 582.0427023129351,
+            "scoreConfidence" : [
+                1789.9024484330894,
+                2953.9878530589594
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1236.1100311368652,
+                "50.0" : 2109.1839069457783,
+                "90.0" : 4045.732245727788,
+                "95.0" : 4384.816999145714,
+                "99.0" : 7211.564987539334,
+                "99.9" : 7211.564987539334,
+                "99.99" : 7211.564987539334,
+                "99.999" : 7211.564987539334,
+                "99.9999" : 7211.564987539334,
+                "100.0" : 7211.564987539334
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1292.9007066078016,
+                    1553.604441696655,
+                    1268.9164003706037,
+                    3445.6860820675033,
+                    3472.2033303402723
+                ],
+                [
+                    1467.429030885698,
+                    1975.3630228260397,
+                    2404.2889367981784,
+                    3574.5575356568347,
+                    4352.789532284053
+                ],
+                [
+                    1531.718610461945,
+                    1464.4950706045975,
+                    1306.1511901708877,
+                    2474.684851207074,
+                    7211.564987539334
+                ],
+                [
+                    1473.143721850935,
+                    3066.8497419276136,
+                    3459.526201817638,
+                    2428.1338222085437,
+                    4330.084848953666
+                ],
+                [
+                    1481.01748127535,
+                    1499.6001829982217,
+                    3166.6767931305917,
+                    4423.961680865523,
+                    2534.371770355479
+                ],
+                [
+                    1357.5035577718631,
+                    1280.794613894166,
+                    2492.329501795047,
+                    3197.3285731093565,
+                    3399.7807528449034
+                ],
+                [
+                    1488.580001852844,
+                    1559.5236916367785,
+                    2198.7937574124326,
+                    1541.9585275206962,
+                    2517.3928998561823
+                ],
+                [
+                    1446.0211807934977,
+                    1353.852286759702,
+                    2537.6846940878327,
+                    4098.084991291228,
+                    1543.4312854485943
+                ],
+                [
+                    1491.159114088746,
+                    2398.2002088952695,
+                    2086.078817303663,
+                    1709.4636712882004,
+                    2463.3226165639203
+                ],
+                [
+                    1236.1100311368652,
+                    1444.4320902828656,
+                    3448.047721641718,
+                    2132.288996587893,
+                    1515.373978535963
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "64",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2619.331618594475,
+            "scoreError" : 739.5408262814846,
+            "scoreConfidence" : [
+                1879.7907923129906,
+                3358.8724448759594
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1120.9670047014313,
+                "50.0" : 2258.1453504246856,
+                "90.0" : 5234.075455891679,
+                "95.0" : 5671.172637122842,
+                "99.0" : 7059.814238908736,
+                "99.9" : 7059.814238908736,
+                "99.99" : 7059.814238908736,
+                "99.999" : 7059.814238908736,
+                "99.9999" : 7059.814238908736,
+                "100.0" : 7059.814238908736
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1504.4034226783483,
+                    1501.0105709630793,
+                    3057.744892405556,
+                    1527.7825564819248,
+                    2550.246138521689
+                ],
+                [
+                    1281.5977805728946,
+                    1493.3188712789529,
+                    2413.695034430513,
+                    7059.814238908736,
+                    4423.624944745158
+                ],
+                [
+                    1456.9957991282442,
+                    1457.9052257054534,
+                    1537.437970735222,
+                    2447.9689023392098,
+                    2526.0607914620655
+                ],
+                [
+                    1224.1394006685216,
+                    1497.5007824622785,
+                    1296.1853500323764,
+                    4402.753620655043,
+                    4288.066045471921
+                ],
+                [
+                    1447.5260496539286,
+                    1120.9670047014313,
+                    4379.3820525273495,
+                    1539.9513522885459,
+                    3368.642895826229
+                ],
+                [
+                    1448.7047080682178,
+                    1540.304898218914,
+                    2407.3828946667845,
+                    5322.613931043954,
+                    5387.592121264103
+                ],
+                [
+                    1487.46214906574,
+                    2166.9005630708616,
+                    1569.6366434242318,
+                    1336.5715740725545,
+                    3444.14688259688
+                ],
+                [
+                    1431.5270404208613,
+                    2405.4755208466217,
+                    2379.101373184491,
+                    2495.1978007571074,
+                    3485.894171276023
+                ],
+                [
+                    1421.1913328907879,
+                    1487.987521616953,
+                    3404.0417920823957,
+                    6017.771045394641,
+                    4437.229179521219
+                ],
+                [
+                    1445.7272116811723,
+                    1544.361775023755,
+                    2349.390137778509,
+                    5340.143357560189,
+                    4405.503609552159
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "72",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2285.773734284272,
+            "scoreError" : 516.0830475376159,
+            "scoreConfidence" : [
+                1769.690686746656,
+                2801.856781821888
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1110.3771277343508,
+                "50.0" : 1569.4021226645223,
+                "90.0" : 4031.2869772378244,
+                "95.0" : 4232.929177855536,
+                "99.0" : 4359.371335381502,
+                "99.9" : 4359.371335381502,
+                "99.99" : 4359.371335381502,
+                "99.999" : 4359.371335381502,
+                "99.9999" : 4359.371335381502,
+                "100.0" : 4359.371335381502
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1150.9383098135017,
+                    2419.1406709572893,
+                    1583.8665190398056,
+                    2327.3304242672075,
+                    3446.049428802758
+                ],
+                [
+                    1435.1966796050644,
+                    1112.412912431358,
+                    2443.033377394771,
+                    1550.5754793180129,
+                    3354.109598461473
+                ],
+                [
+                    1554.937726289239,
+                    1507.3018142474295,
+                    4129.2587442625845,
+                    3440.059274631474,
+                    1438.3801052153588
+                ],
+                [
+                    1134.8280042952188,
+                    1529.0653079887736,
+                    3444.1851074498036,
+                    4169.232369665155,
+                    1491.9741369936987
+                ],
+                [
+                    1520.0601086235088,
+                    1110.3771277343508,
+                    3415.618633548249,
+                    1536.5276392744552,
+                    2448.1663732180145
+                ],
+                [
+                    1189.4877564628164,
+                    2535.5062674296446,
+                    4096.313371508389,
+                    2544.952768620728,
+                    4310.780832310448
+                ],
+                [
+                    1487.7651785157022,
+                    1199.3975716921937,
+                    1550.9742381888861,
+                    1529.6994669025828,
+                    2419.7793676491733
+                ],
+                [
+                    1534.3647639939375,
+                    1531.3534410586499,
+                    3120.1623919190133,
+                    1523.1928309755958,
+                    3399.83035792386
+                ],
+                [
+                    1241.538224125672,
+                    3363.7965766395587,
+                    3381.772199666346,
+                    1327.3527558130488,
+                    2532.458856920935
+                ],
+                [
+                    1456.3024447352082,
+                    1163.9625935438596,
+                    3374.820313743726,
+                    4359.371335381502,
+                    3421.1249349635896
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "80",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 1888.5539614471895,
+            "scoreError" : 399.39011073485,
+            "scoreConfidence" : [
+                1489.1638507123396,
+                2287.9440721820397
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1078.6619704183092,
+                "50.0" : 1541.0263353887485,
+                "90.0" : 3246.18655634676,
+                "95.0" : 4162.045205736409,
+                "99.0" : 4417.46646380956,
+                "99.9" : 4417.46646380956,
+                "99.99" : 4417.46646380956,
+                "99.999" : 4417.46646380956,
+                "99.9999" : 4417.46646380956,
+                "100.0" : 4417.46646380956
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1498.0457280736268,
+                    2426.7001118155686,
+                    1243.3903615498718,
+                    2490.296836236307,
+                    1559.72936839943
+                ],
+                [
+                    1275.9576381933339,
+                    1544.4622434272535,
+                    3379.406319296344,
+                    4149.610926186581,
+                    2431.5642601846926
+                ],
+                [
+                    1420.2572522143023,
+                    1078.6619704183092,
+                    1560.5464622671939,
+                    1492.3109011598642,
+                    1557.1519820914637
+                ],
+                [
+                    1461.1750336292303,
+                    1443.820460816249,
+                    2236.4305909505624,
+                    1547.6963451027473,
+                    2437.3821388281876
+                ],
+                [
+                    1248.170589324129,
+                    1495.6252277188166,
+                    1494.039106442676,
+                    4177.242658519533,
+                    2471.7062236434667
+                ],
+                [
+                    1492.8218080669226,
+                    1115.6807937921485,
+                    1490.7323978444322,
+                    2440.3105425922568,
+                    3330.1743030257003
+                ],
+                [
+                    1454.5987554134356,
+                    1449.034079810119,
+                    1358.9649746739008,
+                    1594.9158155283972,
+                    1545.9775276003793
+                ],
+                [
+                    1230.4957985014769,
+                    1368.0383170729913,
+                    2382.9176723736664,
+                    2282.9445111876576,
+                    2375.610346867394
+                ],
+                [
+                    1491.0885002139723,
+                    1110.4693878231585,
+                    2443.0783136203904,
+                    4417.46646380956,
+                    1537.5904273502435
+                ],
+                [
+                    1457.0451179606812,
+                    1469.025300603316,
+                    1320.19672430535,
+                    1553.5343759525947,
+                    1593.6050798795966
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "88",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 2101.3320643891625,
+            "scoreError" : 571.2575332920725,
+            "scoreConfidence" : [
+                1530.0745310970901,
+                2672.589597681235
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1083.1620141904714,
+                "50.0" : 1513.228851298595,
+                "90.0" : 3412.194099175357,
+                "95.0" : 4363.407882843125,
+                "99.0" : 7178.557513182288,
+                "99.9" : 7178.557513182288,
+                "99.99" : 7178.557513182288,
+                "99.999" : 7178.557513182288,
+                "99.9999" : 7178.557513182288,
+                "100.0" : 7178.557513182288
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1483.9200229446951,
+                    1439.6684249968766,
+                    3412.4655479030107,
+                    2513.169778313573,
+                    3409.751060626474
+                ],
+                [
+                    1283.2677702277667,
+                    1521.5094156559123,
+                    2420.4738387593165,
+                    2353.8982970087095,
+                    1480.0295722440524
+                ],
+                [
+                    1467.3832527964328,
+                    1243.3430939797108,
+                    1538.0342394178656,
+                    1583.1532967087214,
+                    1437.9798519243163
+                ],
+                [
+                    1491.4902815732273,
+                    1083.1620141904714,
+                    2422.1235536883264,
+                    1469.4414759465767,
+                    1514.882554490673
+                ],
+                [
+                    1532.0711465700454,
+                    1505.8555785415297,
+                    1343.5858860577025,
+                    1437.7944448100734,
+                    1491.6849288258038
+                ],
+                [
+                    1276.9987077485519,
+                    2399.9426208897567,
+                    1259.7047114445043,
+                    4313.658692135473,
+                    1483.594494584659
+                ],
+                [
+                    1108.82220461895,
+                    4339.120843656651,
+                    2422.269950744068,
+                    3354.5796063704215,
+                    7178.557513182288
+                ],
+                [
+                    1430.0872219643727,
+                    1206.696939004462,
+                    2446.191716102658,
+                    4393.092041848815,
+                    3401.214849506178
+                ],
+                [
+                    1474.5337379861712,
+                    1119.7775327703184,
+                    2501.264680176599,
+                    2493.033386943405,
+                    1511.5751481065167
+                ],
+                [
+                    1486.3667861160038,
+                    1518.7992680761552,
+                    3122.6040441599303,
+                    1487.4420967451708,
+                    2456.535096374155
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.ThroughputVsPoolSizeBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 128,
+        "forks" : 10,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Djmh.forks=10",
+            "-Djmh.warmup=3",
+            "-Djmh.iters=5",
+            "-Djmh.secs=2",
+            "-Djmh.param.poolSize=1,2..64:2,72..96:8",
+            "-Djmh.param.database=postgresql",
+            "-Djmh.param.workload=tpcc",
+            "-Djmh.param.pool=hikari",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc",
+            "-Dusl.db.url=jdbc:postgresql://37.148.161.24/uslpool",
+            "-Dusl.results.name=ThroughputVsPoolSizeBenchmark-dense-postgresql-tpcc"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 3,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 5,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "postgresql",
+            "pool" : "hikari",
+            "poolSize" : "96",
+            "workload" : "tpcc"
+        },
+        "primaryMetric" : {
+            "score" : 1838.464226520154,
+            "scoreError" : 348.17366926335916,
+            "scoreConfidence" : [
+                1490.2905572567947,
+                2186.637895783513
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1098.1589502893478,
+                "50.0" : 1499.4087630713211,
+                "90.0" : 2984.4019627293414,
+                "95.0" : 3412.311848826418,
+                "99.0" : 4291.637640671033,
+                "99.9" : 4291.637640671033,
+                "99.99" : 4291.637640671033,
+                "99.999" : 4291.637640671033,
+                "99.9999" : 4291.637640671033,
+                "100.0" : 4291.637640671033
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1307.7818756241227,
+                    1503.421054536566,
+                    2167.9210066603277,
+                    1491.883244934002,
+                    1470.9254847415932
+                ],
+                [
+                    1098.1589502893478,
+                    1477.4572451941247,
+                    1523.5861124065298,
+                    1494.1149809423603,
+                    1456.9612212016807
+                ],
+                [
+                    1217.969219461686,
+                    1487.8707638191404,
+                    1553.2653374390516,
+                    1515.3429981226388,
+                    2464.123341505688
+                ],
+                [
+                    1402.5267522788415,
+                    1486.6476243019672,
+                    2466.264052454411,
+                    1576.5571845276077,
+                    2459.1838218037497
+                ],
+                [
+                    1435.7491044508981,
+                    1344.2989723517067,
+                    4291.637640671033,
+                    1545.2449955661614,
+                    1495.3964716060761
+                ],
+                [
+                    1415.463291253213,
+                    1161.4983756057466,
+                    3381.265123031336,
+                    2487.0327534806156,
+                    1520.0299790153379
+                ],
+                [
+                    1424.23146715898,
+                    3039.665208201423,
+                    2479.6115891215795,
+                    2475.192532109016,
+                    1538.8502203333678
+                ],
+                [
+                    1466.6340271503373,
+                    1472.6460502315085,
+                    1413.6288161815296,
+                    2474.493700789816,
+                    1493.641688441988
+                ],
+                [
+                    1474.5388644590946,
+                    1442.919509731139,
+                    2248.041642264877,
+                    1516.5458728143358,
+                    3342.72206000043
+                ],
+                [
+                    1253.862001701037,
+                    1514.39393480693,
+                    1276.3186728690764,
+                    3450.257847020408,
+                    2425.4366413432595
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

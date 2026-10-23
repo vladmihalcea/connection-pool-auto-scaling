@@ -1,0 +1,4 @@
+test,start_utc,end_utc,exit_code
+ConcurrencySimulationExperimentTest,2026-11-22T22:01:35Z,2026-11-22T22:01:37Z,0
+PlateauTrackingExperimentTest,2026-11-22T22:01:37Z,2026-11-22T22:01:38Z,0
+DriftSimulationExperimentTest,2026-11-22T22:01:38Z,2026-11-22T22:01:40Z,0

@@ -1,0 +1,2 @@
+rep,cap,pool_size,load,rate,arrival_rate,throughput,busy,utilization,queue,lease_ms,wait_mean_ms,erlang_c_wait_ms,response_mean_ms,response_p50_ms,response_p99_ms,response_p999_ms,failures,shed,demand_limited_windows,h5_median_error,h5_p90_error,h5_bias
+0,neta,80,0.500000,23675.1,23673.6,23670.4,21.9750,0.274688,25.0311,0.928376,1.06285,2.00921e-23,1.99153,0.779775,50.5283,82.5098,0,0,3,0.0667886,0.0919405,0.0732499

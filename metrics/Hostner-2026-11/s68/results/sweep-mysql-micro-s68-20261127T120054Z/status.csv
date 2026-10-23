@@ -1,0 +1,4 @@
+test,start_utc,end_utc,exit_code
+DatabaseSettingsReportTest,2026-11-27T12:00:55Z,2026-11-27T12:00:56Z,0
+LinkCheckExperimentTest,2026-11-27T12:00:56Z,2026-11-27T12:01:16Z,0
+ThroughputVsPoolSizeBenchmarkTest,2026-11-27T12:01:16Z,2026-11-28T00:54:37Z,0

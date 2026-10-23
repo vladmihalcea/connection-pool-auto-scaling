@@ -1,0 +1,6 @@
+benchmark,mode,threads,score,score_error,unit
+controllerDecision,avgt,1,32748.4,949.105,ns/op
+geneticDecision,avgt,1,5.65178,0.00117831,ns/op
+leaseTimeRefit,avgt,1,4234.64,6.75660,ns/op
+responseTimeDecision,avgt,1,60.0139,0.0419752,ns/op
+uslRefit,avgt,1,20891.8,636.937,ns/op

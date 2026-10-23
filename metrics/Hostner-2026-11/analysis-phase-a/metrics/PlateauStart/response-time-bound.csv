@@ -1,0 +1,17 @@
+source,database,pool,workload,clients,eps,n_eps_fitted,n_eps_size,nstar_size,throughput_ratio,bound,within_bound,mean_response_ratio,measured_within_bound,p99_ratio
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,readMostly,128,0.0100000,61.0000,64.0000,72.0000,1.01264,1.01010,false,1.01214,false,1.16840
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,readMostly,128,0.0200000,57.0000,60.0000,72.0000,1.02002,1.02041,true,1.01894,true,1.28889
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,readMostly,128,0.0500000,50.0000,52.0000,72.0000,1.05081,1.05263,true,1.04833,true,1.58914
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,readMostly,128,0.100000,43.0000,44.0000,72.0000,1.09907,1.11111,true,1.09391,true,1.98123
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,writeHeavy,128,0.0100000,61.0000,64.0000,80.0000,1.01328,1.01010,false,1.01130,false,1.37747
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,writeHeavy,128,0.0200000,57.0000,60.0000,80.0000,1.02231,1.02041,false,1.01981,true,1.48667
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,writeHeavy,128,0.0500000,50.0000,52.0000,80.0000,1.04749,1.05263,true,1.04283,true,1.77816
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,writeHeavy,128,0.100000,43.0000,44.0000,80.0000,1.09130,1.11111,true,1.08267,true,2.14617
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,longTx,128,0.0100000,33.0000,36.0000,28.0000,1.00146,1.01010,true,1.19562,false,0.650426
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,longTx,128,0.0200000,30.0000,32.0000,28.0000,1.00048,1.02041,true,1.09841,false,1.01949
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,longTx,128,0.0500000,24.0000,24.0000,28.0000,1.00008,1.05263,true,0.860988,true,0.999391
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,longTx,128,0.100000,19.0000,20.0000,28.0000,1.00144,1.11111,true,0.735572,true,0.576431
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,oltpReadWrite,128,0.0100000,52.0000,52.0000,80.0000,1.00712,1.01010,true,0.771628,true,1.25519
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,oltpReadWrite,128,0.0200000,47.0000,48.0000,80.0000,1.01013,1.02041,true,0.741744,true,1.17155
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,oltpReadWrite,128,0.0500000,37.0000,40.0000,80.0000,1.01777,1.05263,true,0.660761,true,1.03724
+ThroughputVsPoolSizeBenchmark-fixed128-postgresql,postgresql,hikari,oltpReadWrite,128,0.100000,29.0000,32.0000,80.0000,1.05715,1.11111,true,0.641938,true,1.35165

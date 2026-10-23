@@ -1,0 +1,7 @@
+benchmark,mode,database,pool,poolSize,workload,threads,score,score_error,unit
+transaction,thrpt,postgresql,hikari,4,readMostly,128,11060.9,NaN,ops/s
+transaction,thrpt,postgresql,hikari,4,oltpReadWrite,128,858.334,NaN,ops/s
+transaction,thrpt,postgresql,hikari,4,tpcc,128,789.355,NaN,ops/s
+transaction,thrpt,postgresql,hikari,32,readMostly,128,67786.7,NaN,ops/s
+transaction,thrpt,postgresql,hikari,32,oltpReadWrite,128,2526.40,NaN,ops/s
+transaction,thrpt,postgresql,hikari,32,tpcc,128,1507.12,NaN,ops/s

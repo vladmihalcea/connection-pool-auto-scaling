@@ -1,0 +1,13 @@
+source,database,pool,workload,clients,eps,n_eps_fitted,n_eps_size,nstar_size,throughput_ratio,bound,within_bound,mean_response_ratio,measured_within_bound,p99_ratio
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,readMostly,128,0.0100000,91.0000,96.0000,128.000,1.08248,1.01010,false,1.08016,false,3.11045
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,readMostly,128,0.0200000,83.0000,88.0000,128.000,1.08994,1.02041,false,1.08604,false,3.87992
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,readMostly,128,0.0500000,70.0000,72.0000,128.000,1.12320,1.05263,false,1.11361,false,5.63871
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,readMostly,128,0.100000,57.0000,60.0000,128.000,1.15976,1.11111,false,1.14197,false,6.90080
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,writeHeavy,128,0.0100000,89.0000,96.0000,128.000,1.01980,1.01010,false,1.01690,false,4.09062
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,writeHeavy,128,0.0200000,82.0000,88.0000,128.000,1.03268,1.02041,false,1.02746,false,5.18440
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,writeHeavy,128,0.0500000,69.0000,72.0000,128.000,1.06582,1.05263,false,1.05294,false,7.26660
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,writeHeavy,128,0.100000,57.0000,60.0000,128.000,1.10139,1.11111,true,1.07696,true,8.79242
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,oltpReadWrite,128,0.0100000,59.0000,60.0000,120.000,1.02301,1.01010,false,0.813270,true,3.98013
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,oltpReadWrite,128,0.0200000,53.0000,56.0000,120.000,1.03260,1.02041,false,0.789135,true,4.12914
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,oltpReadWrite,128,0.0500000,42.0000,44.0000,120.000,1.03937,1.05263,true,0.700917,true,4.39735
+ThroughputVsPoolSizeBenchmark-fixed128-mysql,mysql,hikari,oltpReadWrite,128,0.100000,32.0000,32.0000,120.000,1.05897,1.11111,true,0.563080,true,3.80795
