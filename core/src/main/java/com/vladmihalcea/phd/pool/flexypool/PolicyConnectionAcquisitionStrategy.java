@@ -3,12 +3,16 @@ package com.vladmihalcea.phd.pool.flexypool;
 import com.vladmihalcea.flexypool.adaptor.PoolAdapter;
 import com.vladmihalcea.flexypool.common.ConfigurationProperties;
 import com.vladmihalcea.flexypool.connection.ConnectionRequestContext;
+import com.vladmihalcea.flexypool.exception.ConnectionAcquisitionTimeoutException;
 import com.vladmihalcea.flexypool.lifecycle.LifeCycleCallback;
 import com.vladmihalcea.flexypool.metric.Metrics;
 import com.vladmihalcea.flexypool.strategy.AbstractConnectionAcquisitionStrategy;
 import com.vladmihalcea.flexypool.strategy.ConnectionAcquisitionStrategy;
 import com.vladmihalcea.flexypool.strategy.ConnectionAcquisitionStrategyFactory;
+import com.vladmihalcea.flexypool.strategy.IncrementPoolOnTimeoutConnectionAcquisitionStrategy;
 import com.vladmihalcea.flexypool.strategy.RetryConnectionAcquisitionStrategy;
+import com.vladmihalcea.phd.pool.controller.FlexyPoolIncrementPolicy;
+import com.vladmihalcea.phd.pool.controller.Policies;
 import com.vladmihalcea.phd.pool.controller.ScalingPolicy;
 import com.vladmihalcea.phd.pool.controller.WindowSample;
 import org.HdrHistogram.Histogram;
@@ -43,7 +47,9 @@ import java.util.function.Supplier;
  * {@link PoolAdapter}. A listener receives every decision, so an experiment can trace the control loop.
  *
  * <p>Acquisition goes through a {@link RetryConnectionAcquisitionStrategy}, so a borrow that times out while
- * the pool grows is retried rather than failed. With {@code retireOnShrink}, a shrink closes exactly the
+ * the pool grows is retried rather than failed. For {@link FlexyPoolIncrementPolicy}, it goes through FlexyPool's own
+ * {@link IncrementPoolOnTimeoutConnectionAcquisitionStrategy} first, which then sizes the pool in place of the
+ * window's decision. With {@code retireOnShrink}, a shrink closes exactly the
  * surplus connections as they are returned ({@link SurplusConnectionRetirer}), as in
  * {@link UslPlateauConnectionAcquisitionStrategy}.
  *
@@ -93,13 +99,42 @@ public final class PolicyConnectionAcquisitionStrategy<T extends DataSource>
         @SuppressWarnings("unchecked")
         public PolicyConnectionAcquisitionStrategy newInstance(
                 ConfigurationProperties<T, Metrics, PoolAdapter<T>> configurationProperties) {
-            ConnectionAcquisitionStrategy retry =
-                    new RetryConnectionAcquisitionStrategy.Factory<T>(config.retryAttempts())
+            ScalingPolicy scalingPolicy = policy.get();
+            ConnectionAcquisitionStrategy acquisition = Policies.unwrap(scalingPolicy)
+                    instanceof FlexyPoolIncrementPolicy increment
+                    ? incrementThenRetry(configurationProperties, increment)
+                    : new RetryConnectionAcquisitionStrategy.Factory<T>(config.retryAttempts())
                             .newInstance(configurationProperties);
             PolicyConnectionAcquisitionStrategy<T> instance = new PolicyConnectionAcquisitionStrategy(
-                    configurationProperties, config, policy.get(), listener, retry);
+                    configurationProperties, config, scalingPolicy, listener, acquisition);
             lastInstance = instance;
             return instance;
+        }
+
+        /**
+         * FlexyPool's increment strategy, then its retry strategy, the chain a FlexyPool user configures. The increment
+         * strategy retries a timed-out request by itself while the pool can still grow; at the largest size it gives up
+         * after one timeout, so the retry strategy adds the other attempts of {@link Config#retryAttempts()}.
+         */
+        private ConnectionAcquisitionStrategy incrementThenRetry(
+                ConfigurationProperties<T, Metrics, PoolAdapter<T>> configurationProperties,
+                FlexyPoolIncrementPolicy policy) {
+            ConnectionAcquisitionStrategy increment = new IncrementPoolOnTimeoutConnectionAcquisitionStrategy.Factory<T>(
+                    Math.min(policy.maxSize(), config.maxPoolSize()), policy.thresholdMillis())
+                    .newInstance(configurationProperties);
+            if (config.retryAttempts() < 2) {
+                return increment;
+            }
+            ConnectionAcquisitionStrategy retry =
+                    new RetryConnectionAcquisitionStrategy.Factory<T>(config.retryAttempts() - 1)
+                            .newInstance(configurationProperties);
+            return requestContext -> {
+                try {
+                    return increment.getConnection(requestContext);
+                } catch (ConnectionAcquisitionTimeoutException e) {
+                    return retry.getConnection(requestContext);
+                }
+            };
         }
 
         public PolicyConnectionAcquisitionStrategy<T> strategy() {
@@ -112,7 +147,7 @@ public final class PolicyConnectionAcquisitionStrategy<T extends DataSource>
     private final Consumer<Decision> listener;
     private final PoolAdapter poolAdapter;
     private final WindowedPoolMetrics windowedMetrics;
-    private final ConnectionAcquisitionStrategy retry;
+    private final ConnectionAcquisitionStrategy acquisition;
     private final SurplusConnectionRetirer retirer;
     private final AtomicInteger retirementsInFlight = new AtomicInteger();
     private final LongAdder acquisitions = new LongAdder();
@@ -124,7 +159,8 @@ public final class PolicyConnectionAcquisitionStrategy<T extends DataSource>
 
     private PolicyConnectionAcquisitionStrategy(
             ConfigurationProperties<? extends DataSource, Metrics, PoolAdapter> configurationProperties,
-            Config config, ScalingPolicy policy, Consumer<Decision> listener, ConnectionAcquisitionStrategy retry) {
+            Config config, ScalingPolicy policy, Consumer<Decision> listener,
+            ConnectionAcquisitionStrategy acquisition) {
         super(configurationProperties);
         this.config = config;
         this.policy = policy;
@@ -134,7 +170,7 @@ public final class PolicyConnectionAcquisitionStrategy<T extends DataSource>
                 ? metrics : null;
         this.retirer = config.retireOnShrink()
                 ? SurplusConnectionRetirer.forDataSource(poolAdapter.getTargetDataSource()) : null;
-        this.retry = retry;
+        this.acquisition = acquisition;
         if (windowedMetrics == null) {
             LOGGER.warn("FlexyPool is not configured with WindowedPoolMetrics: the windows carry no occupancy");
         }
@@ -154,7 +190,7 @@ public final class PolicyConnectionAcquisitionStrategy<T extends DataSource>
         long start = System.nanoTime();
         Connection connection;
         try {
-            connection = retry.getConnection(requestContext);
+            connection = acquisition.getConnection(requestContext);
         } catch (SQLException | RuntimeException e) {
             // A request that timed out waited longest of all, so it belongs to the tail the reactive policy grows
             // on. Without it, a starved pool looks healthy: HikariCP hands a returned connection straight back to

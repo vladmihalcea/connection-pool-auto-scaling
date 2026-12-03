@@ -2,10 +2,12 @@ package com.vladmihalcea.phd.pool.jmh;
 
 import com.vladmihalcea.phd.pool.controller.GeneticPoolSizePolicy;
 import com.vladmihalcea.phd.pool.controller.UslAutoScalingController;
+import com.vladmihalcea.phd.pool.controller.UslPlateauController;
 import com.vladmihalcea.phd.pool.controller.UslResponseTimeController;
 import com.vladmihalcea.phd.pool.controller.WindowSample;
 import com.vladmihalcea.phd.pool.sim.SimulatedSystem;
 import com.vladmihalcea.phd.pool.usl.LeaseTimeFitter;
+import com.vladmihalcea.phd.pool.usl.SizingTarget;
 import com.vladmihalcea.phd.pool.usl.UslFitter;
 import com.vladmihalcea.phd.pool.usl.UslModel;
 import org.openjdk.jmh.annotations.Benchmark;
@@ -27,6 +29,9 @@ import java.util.concurrent.TimeUnit;
  * <ul>
  *   <li>{@code controllerDecision} — the per-window {@link UslAutoScalingController#decide} call in
  *       steady tracking state (EMA update + dead-band logic; the once-per-window path).</li>
+ *   <li>{@code plateauDecision} — one window of the {@link UslPlateauController}, the controller of the journal
+ *       article, in its steady cycle: 14 tracking windows with a refit each and one probe at {@code N*}. It includes
+ *       the simulated window that feeds it, well under a microsecond.</li>
  *   <li>{@code uslRefit} — one full Levenberg&ndash;Marquardt USL refit over the probe ladder (the
  *       heaviest thing the controller ever does, and only once per window).</li>
  *   <li>{@code responseTimeDecision} — the per-window {@link UslResponseTimeController#decide} call in steady
@@ -49,6 +54,9 @@ public class OverheadBenchmark {
     private static final UslModel TRUTH = new UslModel(1500, 0.01, 0.0005);
 
     private UslAutoScalingController controller;
+    private UslPlateauController plateauController;
+    private SimulatedSystem plateauSystem;
+    private int plateauSize;
     private UslResponseTimeController responseTimeController;
     private GeneticPoolSizePolicy genetic;
     private WindowSample responseTimeSample;
@@ -68,6 +76,14 @@ public class OverheadBenchmark {
             size = controller.decide(system.sample(size));
         }
         steadySample = system.sample(size);
+
+        plateauController = new UslPlateauController(
+                UslPlateauController.Config.defaults(2, 96).withTarget(SizingTarget.DEFAULT));
+        plateauSystem = new SimulatedSystem(TRUTH, 128, 0.0, 1L);
+        plateauSize = 2;
+        for (int w = 0; w < 60; w++) {
+            plateauSize = plateauController.decide(plateauSystem.sample(plateauSize));
+        }
 
         responseTimeController = new UslResponseTimeController(2, 96);
         SimulatedSystem rtSystem = new SimulatedSystem(TRUTH, 128, 0.0, 1L);
@@ -97,6 +113,12 @@ public class OverheadBenchmark {
     @Benchmark
     public int controllerDecision() {
         return controller.decide(steadySample);
+    }
+
+    @Benchmark
+    public int plateauDecision() {
+        plateauSize = plateauController.decide(plateauSystem.sample(plateauSize));
+        return plateauSize;
     }
 
     @Benchmark

@@ -1,13 +1,15 @@
 package com.vladmihalcea.phd.pool.controller;
 
 /**
- * A model-free reactive baseline modeling FlexyPool's
- * {@code IncrementPoolOnTimeoutConnectionAcquisitionStrategy}: whenever the tail acquisition latency
+ * A model-free reactive baseline after FlexyPool's
+ * {@code IncrementPoolOnTimeoutConnectionAcquisitionStrategy}: whenever the tail acquisition latency of a window
  * exceeds a timeout threshold the pool is grown by one connection, up to a hard ceiling; it never
- * shrinks. This faithfully captures the two properties the paper critiques — the policy is
+ * shrinks. It shares two properties with FlexyPool's strategy: it is
  * <em>reactive</em> (it responds to symptoms, not to a throughput model) and <em>monotonic</em> (it
  * chases the latency signal toward the client-thread count, overshooting the throughput optimum, and
- * cannot recover when the optimum later drops).
+ * cannot recover when the optimum later drops). It does not share its speed: this policy adds at most one connection
+ * per window, whereas FlexyPool adds one per slow acquisition, many times per second. The live baseline that runs
+ * FlexyPool's own strategy is {@link FlexyPoolIncrementPolicy}.
  *
  * @author Vlad Mihalcea
  */

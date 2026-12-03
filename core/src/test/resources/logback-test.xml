@@ -9,6 +9,8 @@
     <logger name="org.testcontainers" level="WARN"/>
     <logger name="com.github.dockerjava" level="WARN"/>
     <logger name="com.zaxxer.hikari" level="WARN"/>
+    <!-- FlexyPool's increment strategy logs every slow acquisition, over a thousand lines per second in a live run -->
+    <logger name="com.vladmihalcea.flexypool.strategy.IncrementPoolOnTimeoutConnectionAcquisitionStrategy" level="ERROR"/>
 
     <root level="${console.log.level:-INFO}">
         <appender-ref ref="STDOUT"/>

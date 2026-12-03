@@ -3,6 +3,7 @@ package com.vladmihalcea.phd.pool.experiment;
 import com.vladmihalcea.phd.pool.common.util.Database;
 import com.vladmihalcea.phd.pool.common.util.Workloads;
 import com.vladmihalcea.phd.pool.controller.Policies;
+import com.vladmihalcea.phd.pool.flexypool.ClosedLoopClients;
 import com.vladmihalcea.phd.pool.flexypool.LiveConcurrencyRun;
 import com.vladmihalcea.phd.pool.flexypool.PolicyConnectionAcquisitionStrategy;
 import com.vladmihalcea.phd.pool.usl.SizingTarget;
@@ -45,6 +46,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * a fixed 99% of the peak. Add the oracle sizes from the dense sweep (K1) with
  * {@code -Dusl.live.policies=...,static-<N*>,static-<N_eta>}.
  *
+ * <p>Four more runs answer what the default ones leave open. {@code usl-plateau@nstar} is the plateau controller with
+ * only its target changed; {@code usl-optimum} also lacks its window classification, its floor, and its probes.
+ * {@code hill-climb@restart:load} and {@code genetic@restart:load} search again when the clients change; without the
+ * suffix they keep the size found for the first phase. {@code flexypool-increment} is FlexyPool's own strategy. And
+ * {@code @gate:fair} after any id sends its clients through a fair gate ({@link ClosedLoopClients}), so that a client
+ * which returns a connection cannot take it back before the clients that wait.
+ *
  * <p>Settings: {@code usl.live.databases} (postgresql,mysql), {@code usl.live.pools} (hikari),
  * {@code usl.live.workloads} (tpcc,oltpReadWrite), {@code usl.live.policies}, {@code usl.live.profile}
  * ({@code clients:seconds,...}), {@code usl.reps} (10), {@code usl.live.minPool} (2), {@code usl.live.maxPool}
@@ -53,7 +61,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Outputs in {@code metrics/ConcurrencyAdaptation/}, per database, pool, and workload, appended run by run so
  * an interrupted campaign keeps what it measured: {@code <db>-<pool>-<workload>-windows.csv} (every window of
- * every run), {@code -phases.csv} (one row per run and phase), and, at the end, {@code -summary.csv}: per policy
+ * every run), {@code -phases.csv} (one row per run and phase, with the client time lost in failed requests and the
+ * spread of the transactions over the client threads), and, at the end, {@code -summary.csv}: per policy
  * and phase, the mean and 95% confidence half-width over the repetitions of the steady pool size, the
  * connection-seconds, the throughput, and the mean and p99 response time.
  *
@@ -109,21 +118,23 @@ public class ConcurrencyAdaptationExperimentTest {
                 for (int rep = 0; rep < REPS; rep++) {
                     List<String> order = new ArrayList<>(POLICIES);
                     Collections.shuffle(order, new Random(1_000L + rep));
-                    for (String policyId : order) {
+                    for (String runId : order) {
+                        String policyId = LiveConcurrencyRun.policyId(runId);
                         Workloads.Prepared workload = Workloads.prepare(database, workloadName);
                         Workloads.settle(database);
-                        long seed = 31L * rep + policyId.hashCode();
+                        long seed = 31L * rep + runId.hashCode();
                         PolicyConnectionAcquisitionStrategy.Config config = new PolicyConnectionAcquisitionStrategy.Config(
                                 MIN_POOL, MAX_POOL, Policies.initialSize(policyId, MIN_POOL), WINDOW_MILLIS, 2, true);
                         LiveConcurrencyRun.Result result = new LiveConcurrencyRun(database, pool, workload,
                                 () -> Policies.create(policyId, MIN_POOL, MAX_POOL, TARGET, seed,
-                                        REACTIVE_TIMEOUT_NANOS), config, profile, seed).run();
-                        results.computeIfAbsent(policyId, k -> new ArrayList<>()).add(result);
-                        appendWindows(windowsCsv, policyId, rep, result);
-                        appendPhases(phasesCsv, policyId, rep, result);
-                        LOGGER.info("{} {} rep {}: committed {}, failures {} {}, phases {}", base, policyId, rep,
+                                        REACTIVE_TIMEOUT_NANOS), config, profile,
+                                LiveConcurrencyRun.fairGate(runId), seed).run();
+                        results.computeIfAbsent(runId, k -> new ArrayList<>()).add(result);
+                        appendWindows(windowsCsv, runId, rep, result);
+                        appendPhases(phasesCsv, runId, rep, result);
+                        LOGGER.info("{} {} rep {}: committed {}, failures {} {}, phases {}", base, runId, rep,
                                 result.committed(), result.failures(), result.failureTypes(), describe(result));
-                        assertTrue(result.committed() > 0, base + " " + policyId + " committed nothing");
+                        assertTrue(result.committed() > 0, base + " " + runId + " committed nothing");
                     }
                 }
                 writeSummary(CsvWriter.metricsPath(FIGURE, base + "-summary.csv"), profile, results);
@@ -134,10 +145,16 @@ public class ConcurrencyAdaptationExperimentTest {
     private static String describe(LiveConcurrencyRun.Result result) {
         StringBuilder text = new StringBuilder();
         for (LiveConcurrencyRun.PhaseSummary p : result.phases()) {
-            text.append(String.format(Locale.ROOT, "[%d clients: pool %.1f, %.0f tx/s, R %.2f/%.2f ms] ",
-                    p.clients(), p.steadyPoolSize(), p.throughput(), p.responseMeanMillis(), p.responseP99Millis()));
+            text.append(String.format(Locale.ROOT, "[%d clients: pool %.1f, %.0f tx/s, R %.2f/%.2f ms, %.0f%% of the "
+                            + "client time failed] ", p.clients(), p.steadyPoolSize(), p.throughput(),
+                    p.responseMeanMillis(), p.responseP99Millis(), 100 * failedClientShare(p)));
         }
         return text.toString();
+    }
+
+    /** The share of the client time of a phase that was spent in failed requests. */
+    private static double failedClientShare(LiveConcurrencyRun.PhaseSummary p) {
+        return p.failedClientSeconds() / (p.failedClientSeconds() + p.committedClientSeconds());
     }
 
     private static void appendWindows(Path csv, String policy, int rep, LiveConcurrencyRun.Result result) {
@@ -163,7 +180,9 @@ public class ConcurrencyAdaptationExperimentTest {
         if (!Files.exists(csv)) {
             rows.append("policy,rep,phase,clients,seconds,mean_pool,steady_pool,connection_seconds,tps,steady_tps,"
                     + "response_mean_ms,response_p50_ms,response_p99_ms,response_p999_ms,acquire_mean_ms,committed,"
-                    + "failures,retries,failure_types\n");
+                    + "failures,retries,failure_types,committed_client_s,failed_client_s,request_p99_ms,"
+                    + "request_p999_ms,client_threads,thread_committed_min,thread_committed_median,"
+                    + "thread_committed_max,fairness\n");
         }
         for (LiveConcurrencyRun.PhaseSummary p : result.phases()) {
             rows.append(String.join(",", policy, String.valueOf(rep), String.valueOf(p.phase()),
@@ -171,7 +190,10 @@ public class ConcurrencyAdaptationExperimentTest {
                     f(p.connectionSeconds()), f(p.throughput()), f(p.steadyThroughput()), f(p.responseMeanMillis()),
                     f(p.responseP50Millis()), f(p.responseP99Millis()), f(p.responseP999Millis()),
                     f(p.acquisitionMeanMillis()), String.valueOf(p.committed()), String.valueOf(p.failures()),
-                    String.valueOf(result.retries()), failureTypes(result))).append('\n');
+                    String.valueOf(result.retries()), failureTypes(result), f(p.committedClientSeconds()),
+                    f(p.failedClientSeconds()), f(p.requestP99Millis()), f(p.requestP999Millis()),
+                    String.valueOf(p.clientThreads()), String.valueOf(p.threadCommittedMin()),
+                    f(p.threadCommittedMedian()), String.valueOf(p.threadCommittedMax()), f(p.fairness()))).append('\n');
         }
         append(csv, rows);
     }
@@ -189,7 +211,7 @@ public class ConcurrencyAdaptationExperimentTest {
         try (CsvWriter out = new CsvWriter(csv, "policy", "phase", "clients", "reps", "steady_pool",
                 "steady_pool_ci95", "connection_seconds", "connection_seconds_ci95", "tps", "tps_ci95",
                 "response_mean_ms", "response_mean_ms_ci95", "response_p99_ms", "response_p99_ms_ci95",
-                "failures")) {
+                "failures", "failed_client_share", "request_p99_ms", "request_p99_ms_ci95")) {
             for (Map.Entry<String, List<LiveConcurrencyRun.Result>> entry : results.entrySet()) {
                 for (int p = 0; p < profile.size(); p++) {
                     Statistics pool = new Statistics();
@@ -197,6 +219,8 @@ public class ConcurrencyAdaptationExperimentTest {
                     Statistics tps = new Statistics();
                     Statistics mean = new Statistics();
                     Statistics p99 = new Statistics();
+                    Statistics failedShare = new Statistics();
+                    Statistics requestP99 = new Statistics();
                     long failures = 0;
                     for (LiveConcurrencyRun.Result result : entry.getValue()) {
                         LiveConcurrencyRun.PhaseSummary s = result.phases().get(p);
@@ -205,11 +229,13 @@ public class ConcurrencyAdaptationExperimentTest {
                         tps.add(s.throughput());
                         mean.add(s.responseMeanMillis());
                         p99.add(s.responseP99Millis());
+                        failedShare.add(failedClientShare(s));
+                        requestP99.add(s.requestP99Millis());
                         failures += s.failures();
                     }
                     out.writeRow(entry.getKey(), p, profile.get(p).clients(), entry.getValue().size(), pool.mean(),
                             ci(pool), connections.mean(), ci(connections), tps.mean(), ci(tps), mean.mean(), ci(mean),
-                            p99.mean(), ci(p99), failures);
+                            p99.mean(), ci(p99), failures, failedShare.mean(), requestP99.mean(), ci(requestP99));
                 }
             }
         }

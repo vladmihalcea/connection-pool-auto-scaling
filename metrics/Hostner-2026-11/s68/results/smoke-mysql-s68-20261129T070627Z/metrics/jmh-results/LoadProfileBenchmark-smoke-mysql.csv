@@ -1,0 +1,7 @@
+benchmark,mode,database,policy,pool,profile,workload,threads,score,score_error,unit
+transaction,thrpt,mysql,static-96,hikari,increasing,oltpReadWrite,64,2135.45,6579.32,ops/s
+transaction,thrpt,mysql,static-96,hikari,steady,oltpReadWrite,64,2830.22,51.7504,ops/s
+transaction,thrpt,mysql,static-96,hikari,shrinking,oltpReadWrite,64,2052.89,5782.54,ops/s
+transaction,thrpt,mysql,usl-response-time,hikari,increasing,oltpReadWrite,64,2222.45,7345.75,ops/s
+transaction,thrpt,mysql,usl-response-time,hikari,steady,oltpReadWrite,64,2762.46,612.631,ops/s
+transaction,thrpt,mysql,usl-response-time,hikari,shrinking,oltpReadWrite,64,1895.79,4939.83,ops/s

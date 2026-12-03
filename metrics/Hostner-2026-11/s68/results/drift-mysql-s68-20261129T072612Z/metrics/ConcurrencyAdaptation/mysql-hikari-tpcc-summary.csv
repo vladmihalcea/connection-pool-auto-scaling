@@ -1,0 +1,5 @@
+policy,phase,clients,reps,steady_pool,steady_pool_ci95,connection_seconds,connection_seconds_ci95,tps,tps_ci95,response_mean_ms,response_mean_ms_ci95,response_p99_ms,response_p99_ms_ci95,failures
+usl-plateau,0,64,10,47.2927,14.6352,24268.8,6391.29,990.522,7.51237,57.3700,4.98077,219.539,53.8327,2136
+usl-response-time@drift:rescale,0,64,10,28.6873,9.18063,16284.3,3963.63,976.999,11.9419,48.4914,4.68514,126.871,42.9151,4961
+usl-plateau@drift:rescale,0,64,10,58.3770,11.5598,29057.5,6192.90,992.050,5.78452,60.6198,2.99153,256.993,37.8198,1156
+usl-response-time,0,64,10,29.9673,10.8019,17821.6,6339.55,978.084,13.1908,48.4713,6.38227,135.388,53.2465,4943

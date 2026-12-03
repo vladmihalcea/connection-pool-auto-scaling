@@ -26,7 +26,7 @@ import java.util.Map;
  *
  * @author Vlad Mihalcea
  */
-public final class ThroughputProbePolicy implements ScalingPolicy {
+public final class ThroughputProbePolicy implements SearchPolicy {
 
     /** Tunable knobs; the defaults are what the experiments use. */
     public record Config(
@@ -118,6 +118,18 @@ public final class ThroughputProbePolicy implements ScalingPolicy {
         bestSize = -1;
         bestThroughput = 0.0;
         highWaterSize = -1;
+    }
+
+    /** Restarts the climb from the bottom of the range, as a regime change does. */
+    @Override
+    public int restartSearch(int currentSize) {
+        reset();
+        return clamp(config.minSize());
+    }
+
+    @Override
+    public String state() {
+        return phase == Phase.SETTLED ? "hold" : "search";
     }
 
     @Override

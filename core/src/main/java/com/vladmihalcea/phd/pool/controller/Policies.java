@@ -10,7 +10,10 @@ import java.util.List;
  * same names:
  * <ul>
  *   <li>{@code static-<n>}: a fixed pool of {@code n} connections ({@code static-10} is HikariCP's default);</li>
- *   <li>{@code reactive}: FlexyPool's grow-on-timeout strategy ({@link ReactiveTimeoutPolicy});</li>
+ *   <li>{@code reactive}: growth by one connection per window with a slow p99 acquisition
+ *       ({@link ReactiveTimeoutPolicy});</li>
+ *   <li>{@code flexypool-increment}: FlexyPool's own grow-on-timeout strategy, live runs only
+ *       ({@link FlexyPoolIncrementPolicy});</li>
  *   <li>{@code pid}: the control-theoretic baseline ({@link PidPoolSizePolicy});</li>
  *   <li>{@code hill-climb}: the model-free throughput climb ({@link ThroughputProbePolicy});</li>
  *   <li>{@code genetic}: the search-based baseline ({@link GeneticPoolSizePolicy});</li>
@@ -21,8 +24,10 @@ import java.util.List;
  * </ul>
  * The plateau-seeking policies and the genetic search take a {@link SizingTarget} (by default the point of
  * diminishing returns, {@code eta:0.1}); an id can carry its own, {@code usl-response-time@eps:0.01}, so one
- * experiment can compare both targets. The suffix {@code @drift:rescale} makes {@code usl-plateau} and
- * {@code usl-response-time} rescale their history on a drift instead of flushing it ({@link #DRIFT_RESCALE}).
+ * experiment can compare both targets, and {@code usl-plateau@nstar} is the same controller aimed at {@code N*}. The
+ * suffix {@code @drift:rescale} makes {@code usl-plateau} and {@code usl-response-time} rescale their history on a drift
+ * instead of flushing it ({@link #DRIFT_RESCALE}). The suffix {@code @restart:load} makes {@code hill-climb} and
+ * {@code genetic} search again when the offered load changes ({@link #RESTART_ON_LOAD}).
  *
  * @author Vlad Mihalcea
  */
@@ -37,13 +42,15 @@ public final class Policies {
 
     /**
      * @param id                   the policy id (see the class comment), optionally with its own target after
-     *                             {@code @}, for example {@code usl-response-time@eps:0.01}
+     *                             {@code @}, for example {@code usl-response-time@eps:0.01}, and the suffixes
+     *                             {@link #DRIFT_RESCALE} and {@link #RESTART_ON_LOAD}
      * @param minSize              the smallest pool size
      * @param maxSize              the largest pool size
      * @param target               where below {@code N*} the plateau-seeking policies and the genetic search size
      *                             the pool, unless the id names its own
      * @param seed                 the seed of the randomized policies
-     * @param reactiveTimeoutNanos the p99 acquisition time above which the reactive policy grows the pool
+     * @param reactiveTimeoutNanos the p99 acquisition time above which the reactive policy grows the pool, and the
+     *                             acquisition time above which FlexyPool's strategy does
      */
     public static ScalingPolicy create(String id, int minSize, int maxSize, SizingTarget target, long seed,
                                        long reactiveTimeoutNanos) {
@@ -51,9 +58,12 @@ public final class Policies {
         String base = parts[0];
         SizingTarget own = target;
         boolean rescaleOnDrift = false;
+        boolean restartOnLoad = false;
         for (int i = 1; i < parts.length; i++) {
             if (DRIFT_RESCALE.equals(parts[i])) {
                 rescaleOnDrift = true;
+            } else if (RESTART_ON_LOAD.equals(parts[i])) {
+                restartOnLoad = true;
             } else {
                 own = SizingTarget.parse(parts[i]);
             }
@@ -69,6 +79,12 @@ public final class Policies {
                         + id);
             }
         }
+        if (restartOnLoad) {
+            if (!(policy instanceof SearchPolicy search)) {
+                throw new IllegalArgumentException(RESTART_ON_LOAD + " applies to hill-climb and genetic: " + id);
+            }
+            policy = new RestartOnLoadChange(search);
+        }
         return parts.length == 1 ? policy : new Named(id, policy);
     }
 
@@ -79,6 +95,13 @@ public final class Policies {
      */
     public static final String DRIFT_RESCALE = "drift:rescale";
 
+    /**
+     * The id suffix that makes the search policies start a new search when the offered load changes
+     * ({@link RestartOnLoadChange}), for example {@code genetic@restart:load}. Without it they are the policies of the
+     * Hostner campaign, which restart only on a change of the throughput.
+     */
+    public static final String RESTART_ON_LOAD = "restart:load";
+
     private static ScalingPolicy createBase(String id, int minSize, int maxSize, SizingTarget target, long seed,
                                             long reactiveTimeoutNanos) {
         if (id.startsWith("static-")) {
@@ -86,6 +109,7 @@ public final class Policies {
         }
         return switch (id) {
             case "reactive" -> new ReactiveTimeoutPolicy(minSize, maxSize, reactiveTimeoutNanos);
+            case FlexyPoolIncrementPolicy.ID -> new FlexyPoolIncrementPolicy(maxSize, reactiveTimeoutNanos);
             case "pid" -> new PidPoolSizePolicy(PidPoolSizePolicy.Config.defaults(minSize, maxSize));
             case "hill-climb" -> new ThroughputProbePolicy(ThroughputProbePolicy.Config.defaults(minSize, maxSize));
             case "genetic" -> new GeneticPoolSizePolicy(
@@ -96,7 +120,7 @@ public final class Policies {
             case "usl-response-time" -> new UslResponseTimeController(
                     UslResponseTimeController.Config.defaults(minSize, maxSize, target));
             default -> throw new IllegalArgumentException("Unknown policy: " + id + " (known: static-<n>, "
-                    + String.join(", ", ADAPTIVE) + ")");
+                    + String.join(", ", ADAPTIVE) + ", " + FlexyPoolIncrementPolicy.ID + ")");
         };
     }
 
@@ -123,9 +147,10 @@ public final class Policies {
         return id.startsWith("static-") ? Integer.parseInt(id.substring("static-".length()).split("@")[0]) : minSize;
     }
 
-    /** The policy itself, unwrapped from its {@link Named} id. */
+    /** The policy itself, unwrapped from its {@link Named} id and from {@link RestartOnLoadChange}. */
     public static ScalingPolicy unwrap(ScalingPolicy policy) {
-        return policy instanceof Named named ? named.delegate() : policy;
+        ScalingPolicy inner = policy instanceof Named named ? named.delegate() : policy;
+        return inner instanceof RestartOnLoadChange restarting ? restarting.search() : inner;
     }
 
     /** Splits a comma-separated list of policy ids. */

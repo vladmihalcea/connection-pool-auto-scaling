@@ -1,0 +1,265 @@
+
+=== 1. H1a without the allowance delta, and H4 by relative width
+mysql      default  4 curves | eps 0.01: H1a 3, without delta 2 | eps 0.05: H1a 3, without delta 3 | eps 0.1: H1a 3, without delta 3
+mysql      dense   13 curves | eps 0.01: H1a 6, without delta 2 | eps 0.05: H1a 9, without delta 6 | eps 0.1: H1a 10, without delta 7
+mysql      fixed    3 curves | eps 0.01: H1a 1, without delta 0 | eps 0.05: H1a 1, without delta 1 | eps 0.1: H1a 2, without delta 2
+postgresql dense   16 curves | eps 0.01: H1a 15, without delta 6 | eps 0.05: H1a 16, without delta 9 | eps 0.1: H1a 16, without delta 16
+postgresql fixed    4 curves | eps 0.01: H1a 4, without delta 2 | eps 0.05: H1a 4, without delta 4 | eps 0.1: H1a 4, without delta 4
+PostgreSQL dense, share of the measured peak at the fitted N_0.05: 0.944 to 1.000
+H4 narrower: absolute width 38, relative width 34 of 40 curves
+
+=== 2. The plateau start from a few pool sizes (eps 5%, 40 random designs per dense curve)
+each design: the largest size, one size up to 8, the others at random between; one fork of noise per size;
+scored on the mean curve of the 10 forks: share of runs with at least 94% of the peak (H1a's pass mark), and
+the median of the chosen size over the measured plateau start
+postgresql 16 curves,  4 sizes | USL  99% of runs, size 1.09 x start | interpolation  99% of runs, size 1.31 x start | parabola 100% of runs, size 1.47 x start | Amdahl 100% of runs, size 1.60 x start
+postgresql 16 curves,  6 sizes | USL 100% of runs, size 1.06 x start | interpolation  98% of runs, size 1.11 x start | parabola 100% of runs, size 1.44 x start | Amdahl 100% of runs, size 1.59 x start
+postgresql 16 curves, 10 sizes | USL  99% of runs, size 1.03 x start | interpolation  97% of runs, size 1.00 x start | parabola 100% of runs, size 1.41 x start | Amdahl 100% of runs, size 1.56 x start
+mysql      17 curves,  4 sizes | USL  63% of runs, size 0.97 x start | interpolation  86% of runs, size 1.15 x start | parabola  69% of runs, size 1.05 x start | Amdahl  82% of runs, size 1.35 x start
+mysql      17 curves,  6 sizes | USL  62% of runs, size 0.96 x start | interpolation  84% of runs, size 1.02 x start | parabola  70% of runs, size 1.03 x start | Amdahl  82% of runs, size 1.33 x start
+mysql      17 curves, 10 sizes | USL  58% of runs, size 0.94 x start | interpolation  86% of runs, size 1.00 x start | parabola  70% of runs, size 1.01 x start | Amdahl  82% of runs, size 1.35 x start
+
+=== 3. Client time of the live runs, HikariCP: clients in committed transactions = tx/s x mean response time
+lost = the share of the clients that is not in a committed transaction; a failed acquisition waits two 10 s
+timeouts, so failures x 20 s over the client time of the 120 s phase is the same share computed the other way
+
+--- postgresql tpcc
+static-96                   128 cl: 125.3 in tx, lost  2.1% (failures x 20 s  2.2%), fail  16.8, p99  825.3, p99.9  7426.4 ms |  64 cl:  64.0 in tx, lost  0.1% (failures x 20 s  0.0%), fail   0.0, p99  427.9, p99.9   751.0 ms
+static-10                   128 cl:  36.0 in tx, lost 71.9% (failures x 20 s 74.5%), fail 572.3, p99   28.0, p99.9  9854.9 ms |  64 cl:  38.4 in tx, lost 40.0% (failures x 20 s 36.0%), fail 138.1, p99   29.0, p99.9  9727.4 ms
+usl-optimum                 128 cl:  75.1 in tx, lost 41.4% (failures x 20 s 42.6%), fail 327.5, p99  206.5, p99.9 11969.7 ms |  64 cl:  59.9 in tx, lost  6.4% (failures x 20 s  5.0%), fail  19.3, p99  208.2, p99.9  7046.0 ms
+usl-plateau                 128 cl:  63.6 in tx, lost 50.3% (failures x 20 s 52.4%), fail 402.3, p99  100.4, p99.9 12423.5 ms |  64 cl:  53.5 in tx, lost 16.3% (failures x 20 s 13.6%), fail  52.1, p99   99.1, p99.9  8849.1 ms
+usl-response-time           128 cl:  86.4 in tx, lost 32.5% (failures x 20 s 33.9%), fail 260.6, p99  374.5, p99.9 11317.9 ms |  64 cl:  59.3 in tx, lost  7.4% (failures x 20 s  5.9%), fail  22.5, p99  262.9, p99.9  5228.3 ms
+usl-response-time@eps:0.01  128 cl:  79.7 in tx, lost 37.7% (failures x 20 s 39.3%), fail 301.5, p99  259.6, p99.9 11962.2 ms |  64 cl:  59.1 in tx, lost  7.6% (failures x 20 s  6.1%), fail  23.3, p99  212.0, p99.9  6551.5 ms
+pid                         128 cl: 125.4 in tx, lost  2.1% (failures x 20 s  2.1%), fail  16.2, p99  834.0, p99.9  7346.7 ms |  64 cl:  64.0 in tx, lost  0.1% (failures x 20 s  0.0%), fail   0.0, p99  426.8, p99.9  1292.4 ms
+hill-climb                  128 cl:  44.3 in tx, lost 65.4% (failures x 20 s 67.9%), fail 521.7, p99   40.0, p99.9 10804.9 ms |  64 cl:  42.6 in tx, lost 33.4% (failures x 20 s 29.5%), fail 113.3, p99   40.2, p99.9  9702.3 ms
+genetic                     128 cl:  42.4 in tx, lost 66.9% (failures x 20 s 69.3%), fail 532.3, p99   59.1, p99.9  9415.2 ms |  64 cl:  41.8 in tx, lost 34.6% (failures x 20 s 31.1%), fail 119.5, p99   59.7, p99.9  9032.4 ms
+reactive                    128 cl:  27.4 in tx, lost 78.6% (failures x 20 s 80.2%), fail 615.9, p99   24.3, p99.9  8634.4 ms |  64 cl:  42.9 in tx, lost 33.0% (failures x 20 s 29.8%), fail 114.6, p99   39.4, p99.9  9522.7 ms
+
+--- postgresql oltpReadWrite
+static-96                   128 cl: 128.0 in tx, lost -0.0% (failures x 20 s  0.0%), fail   0.0, p99  453.9, p99.9  1884.2 ms |  64 cl:  64.0 in tx, lost  0.0% (failures x 20 s  0.0%), fail   0.0, p99   26.8, p99.9    29.2 ms
+static-10                   128 cl:  50.7 in tx, lost 60.4% (failures x 20 s 63.1%), fail 484.7, p99    6.9, p99.9 11090.6 ms |  64 cl:  47.7 in tx, lost 25.5% (failures x 20 s 21.4%), fail  82.2, p99    6.9, p99.9  9045.0 ms
+usl-optimum                 128 cl: 128.0 in tx, lost -0.0% (failures x 20 s  0.0%), fail   0.0, p99  770.0, p99.9  4399.8 ms |  64 cl:  64.0 in tx, lost  0.0% (failures x 20 s  0.0%), fail   0.0, p99   70.5, p99.9   199.2 ms
+usl-plateau                 128 cl: 128.0 in tx, lost -0.0% (failures x 20 s  0.2%), fail   1.2, p99  756.2, p99.9  6221.4 ms |  64 cl:  63.9 in tx, lost  0.2% (failures x 20 s  0.0%), fail   0.0, p99  245.8, p99.9  1456.6 ms
+usl-response-time           128 cl: 128.1 in tx, lost -0.1% (failures x 20 s  0.2%), fail   1.6, p99  893.9, p99.9  6359.8 ms |  64 cl:  63.8 in tx, lost  0.3% (failures x 20 s  0.0%), fail   0.0, p99  347.3, p99.9  1887.8 ms
+usl-response-time@eps:0.01  128 cl: 128.1 in tx, lost -0.1% (failures x 20 s  0.0%), fail   0.2, p99  785.5, p99.9  5357.4 ms |  64 cl:  64.0 in tx, lost  0.1% (failures x 20 s  0.0%), fail   0.0, p99  201.3, p99.9   935.6 ms
+pid                         128 cl: 128.0 in tx, lost  0.0% (failures x 20 s  0.0%), fail   0.0, p99  460.1, p99.9  1943.0 ms |  64 cl:  64.0 in tx, lost  0.0% (failures x 20 s  0.0%), fail   0.0, p99   87.8, p99.9   333.5 ms
+hill-climb                  128 cl: 126.4 in tx, lost  1.2% (failures x 20 s  1.6%), fail  12.4, p99 2022.7, p99.9  9359.2 ms |  64 cl:  63.6 in tx, lost  0.7% (failures x 20 s  0.0%), fail   0.0, p99  936.1, p99.9  3743.6 ms
+genetic                     128 cl:  62.6 in tx, lost 51.1% (failures x 20 s 53.1%), fail 407.5, p99  385.0, p99.9  6846.7 ms |  64 cl:  46.0 in tx, lost 28.1% (failures x 20 s 25.3%), fail  97.2, p99  146.0, p99.9  6737.5 ms
+reactive                    128 cl:  25.9 in tx, lost 79.8% (failures x 20 s 80.8%), fail 620.2, p99    6.4, p99.9  7067.8 ms |  64 cl:  56.2 in tx, lost 12.1% (failures x 20 s  9.1%), fail  34.9, p99   26.2, p99.9  5525.2 ms
+
+--- mysql tpcc
+static-96                   128 cl: 121.4 in tx, lost  5.2% (failures x 20 s  5.3%), fail  40.8, p99  474.7, p99.9  9266.9 ms |  64 cl:  63.9 in tx, lost  0.1% (failures x 20 s  0.0%), fail   0.0, p99  304.1, p99.9   603.9 ms
+static-10                   128 cl:  25.1 in tx, lost 80.4% (failures x 20 s 82.9%), fail 636.3, p99   42.7, p99.9  8448.6 ms |  64 cl:  30.9 in tx, lost 51.7% (failures x 20 s 47.7%), fail 183.2, p99   43.4, p99.9 10693.0 ms
+usl-optimum                 128 cl: 118.5 in tx, lost  7.4% (failures x 20 s  7.6%), fail  58.0, p99  463.8, p99.9  9588.2 ms |  64 cl:  64.0 in tx, lost  0.1% (failures x 20 s  0.0%), fail   0.0, p99  300.2, p99.9   570.5 ms
+usl-plateau                 128 cl:  54.7 in tx, lost 57.2% (failures x 20 s 59.7%), fail 458.4, p99  115.6, p99.9 13271.6 ms |  64 cl:  53.0 in tx, lost 17.2% (failures x 20 s 14.1%), fail  54.1, p99  140.6, p99.9  9606.2 ms
+usl-response-time           128 cl:  74.4 in tx, lost 41.9% (failures x 20 s 43.2%), fail 332.1, p99  287.3, p99.9 12627.4 ms |  64 cl:  57.7 in tx, lost  9.8% (failures x 20 s  8.4%), fail  32.4, p99  209.1, p99.9  5160.6 ms
+usl-response-time@eps:0.01  128 cl:  86.1 in tx, lost 32.8% (failures x 20 s 33.6%), fail 257.7, p99  318.7, p99.9 12189.5 ms |  64 cl:  61.1 in tx, lost  4.6% (failures x 20 s  3.8%), fail  14.7, p99  244.8, p99.9  4059.3 ms
+pid                         128 cl: 121.9 in tx, lost  4.8% (failures x 20 s  4.8%), fail  37.2, p99  470.0, p99.9  9555.5 ms |  64 cl:  64.0 in tx, lost  0.1% (failures x 20 s  0.0%), fail   0.0, p99  297.2, p99.9  1916.2 ms
+hill-climb                  128 cl:  32.2 in tx, lost 74.8% (failures x 20 s 77.4%), fail 594.5, p99   52.2, p99.9 10568.0 ms |  64 cl:  37.7 in tx, lost 41.1% (failures x 20 s 37.2%), fail 142.7, p99   62.9, p99.9 11169.4 ms
+genetic                     128 cl:  44.8 in tx, lost 65.0% (failures x 20 s 67.2%), fail 515.9, p99  103.0, p99.9  9849.1 ms |  64 cl:  46.6 in tx, lost 27.2% (failures x 20 s 24.5%), fail  94.2, p99  135.7, p99.9  9462.3 ms
+reactive                    128 cl:  27.5 in tx, lost 78.5% (failures x 20 s 80.2%), fail 615.7, p99   47.8, p99.9  9384.8 ms |  64 cl:  41.2 in tx, lost 35.6% (failures x 20 s 32.4%), fail 124.5, p99   72.4, p99.9 10064.7 ms
+
+--- mysql oltpReadWrite
+static-96                   128 cl: 128.0 in tx, lost -0.0% (failures x 20 s  0.0%), fail   0.0, p99  446.5, p99.9  1164.1 ms |  64 cl:  64.0 in tx, lost  0.0% (failures x 20 s  0.0%), fail   0.0, p99   29.6, p99.9    74.7 ms
+static-10                   128 cl:  67.7 in tx, lost 47.1% (failures x 20 s 48.9%), fail 375.9, p99    7.9, p99.9 13576.4 ms |  64 cl:  54.9 in tx, lost 14.3% (failures x 20 s 11.3%), fail  43.4, p99   11.1, p99.9  9573.8 ms
+usl-optimum                 128 cl: 128.0 in tx, lost -0.0% (failures x 20 s  0.0%), fail   0.0, p99  751.5, p99.9  2312.3 ms |  64 cl:  64.0 in tx, lost  0.0% (failures x 20 s  0.0%), fail   0.0, p99   30.6, p99.9    74.7 ms
+usl-plateau                 128 cl: 128.1 in tx, lost -0.1% (failures x 20 s  0.0%), fail   0.0, p99 1027.6, p99.9  4142.2 ms |  64 cl:  64.0 in tx, lost  0.1% (failures x 20 s  0.0%), fail   0.0, p99  115.7, p99.9   401.9 ms
+usl-response-time           128 cl: 128.1 in tx, lost -0.1% (failures x 20 s  0.0%), fail   0.0, p99  877.5, p99.9  2961.0 ms |  64 cl:  64.0 in tx, lost  0.1% (failures x 20 s  0.0%), fail   0.0, p99   98.5, p99.9   296.0 ms
+usl-response-time@eps:0.01  128 cl: 128.1 in tx, lost -0.0% (failures x 20 s  0.0%), fail   0.0, p99  801.4, p99.9  2780.4 ms |  64 cl:  64.0 in tx, lost  0.1% (failures x 20 s  0.0%), fail   0.0, p99   27.3, p99.9    64.6 ms
+pid                         128 cl: 128.0 in tx, lost  0.0% (failures x 20 s  0.0%), fail   0.0, p99  443.7, p99.9  1215.4 ms |  64 cl:  64.0 in tx, lost  0.0% (failures x 20 s  0.0%), fail   0.0, p99   91.1, p99.9   242.7 ms
+hill-climb                  128 cl:  98.4 in tx, lost 23.1% (failures x 20 s 24.2%), fail 186.1, p99  293.5, p99.9 10575.0 ms |  64 cl:  58.2 in tx, lost  9.1% (failures x 20 s  7.4%), fail  28.3, p99  154.5, p99.9  5471.0 ms
+genetic                     128 cl:  85.2 in tx, lost 33.4% (failures x 20 s 34.6%), fail 265.7, p99  554.6, p99.9  9047.7 ms |  64 cl:  56.0 in tx, lost 12.5% (failures x 20 s 10.6%), fail  40.6, p99  201.8, p99.9  6066.3 ms
+reactive                    128 cl:  44.2 in tx, lost 65.5% (failures x 20 s 65.3%), fail 501.6, p99    8.0, p99.9 11800.4 ms |  64 cl:  62.9 in tx, lost  1.7% (failures x 20 s  0.0%), fail   0.0, p99   55.4, p99.9  1066.6 ms
+
+=== 4. H2, paired by repetition: throughput of the second half of the phase over the baseline's, 95% t interval
+
+--- postgresql tpcc, 10 repetitions, pass mark 0.965
+  over usl-optimum  usl-plateau                 128 cl 0.982 [0.976, 0.987] | 64 cl 0.984 [0.981, 0.986]
+  over usl-optimum  usl-response-time           128 cl 0.971 [0.934, 1.008] | 64 cl 0.990 [0.978, 1.001]
+  over usl-optimum  usl-response-time@eps:0.01  128 cl 0.995 [0.990, 1.000] | 64 cl 0.997 [0.994, 1.000]
+  over static-96    usl-plateau                 128 cl 1.007 [1.002, 1.012] | 64 cl 0.988 [0.984, 0.992]
+  over static-96    usl-response-time           128 cl 0.996 [0.960, 1.032] | 64 cl 0.994 [0.983, 1.005]
+  over static-96    usl-response-time@eps:0.01  128 cl 1.021 [1.016, 1.026] | 64 cl 1.001 [0.997, 1.005]
+
+--- postgresql oltpReadWrite, 10 repetitions, pass mark 0.974
+  over usl-optimum  usl-plateau                 128 cl 0.990 [0.989, 0.990] | 64 cl 0.989 [0.988, 0.991]
+  over usl-optimum  usl-response-time           128 cl 0.965 [0.941, 0.988] | 64 cl 0.964 [0.939, 0.988]
+  over usl-optimum  usl-response-time@eps:0.01  128 cl 0.994 [0.992, 0.996] | 64 cl 0.993 [0.992, 0.995]
+  over static-96    usl-plateau                 128 cl 0.985 [0.983, 0.986] | 64 cl 0.987 [0.985, 0.988]
+  over static-96    usl-response-time           128 cl 0.960 [0.937, 0.984] | 64 cl 0.961 [0.936, 0.986]
+  over static-96    usl-response-time@eps:0.01  128 cl 0.989 [0.987, 0.990] | 64 cl 0.991 [0.989, 0.992]
+
+--- mysql tpcc, 10 repetitions, pass mark 0.955
+  over usl-optimum  usl-plateau                 128 cl 0.975 [0.957, 0.994] | 64 cl 0.993 [0.974, 1.012]
+  over usl-optimum  usl-response-time           128 cl 0.985 [0.963, 1.006] | 64 cl 0.994 [0.969, 1.018]
+  over usl-optimum  usl-response-time@eps:0.01  128 cl 1.001 [0.985, 1.016] | 64 cl 0.993 [0.985, 1.000]
+  over static-96    usl-plateau                 128 cl 0.970 [0.959, 0.980] | 64 cl 0.992 [0.975, 1.009]
+  over static-96    usl-response-time           128 cl 0.979 [0.957, 1.002] | 64 cl 0.992 [0.970, 1.014]
+  over static-96    usl-response-time@eps:0.01  128 cl 0.996 [0.976, 1.015] | 64 cl 0.992 [0.977, 1.007]
+
+--- mysql oltpReadWrite, 7 repetitions, pass mark 0.975
+  over usl-optimum  usl-plateau                 128 cl 0.968 [0.952, 0.984] | 64 cl 0.983 [0.963, 1.004]
+  over usl-optimum  usl-response-time           128 cl 0.985 [0.958, 1.012] | 64 cl 0.983 [0.957, 1.009]
+  over usl-optimum  usl-response-time@eps:0.01  128 cl 1.006 [0.972, 1.039] | 64 cl 1.001 [0.988, 1.014]
+  over static-96    usl-plateau                 128 cl 0.940 [0.906, 0.973] | 64 cl 0.988 [0.959, 1.018]
+  over static-96    usl-response-time           128 cl 0.956 [0.919, 0.993] | 64 cl 0.988 [0.955, 1.021]
+  over static-96    usl-response-time@eps:0.01  128 cl 0.976 [0.931, 1.021] | 64 cl 1.006 [0.987, 1.026]
+
+=== 5. What the controllers estimated at the end of the 128-client phase, and how often the searches moved
+
+--- postgresql tpcc: sweep N* 43, N_eta 26
+  usl-optimum N* estimate (-1: no accepted fit) [28, 31, 31, 31, 31, 33, 33, 33, 34, 35], pool [29, 31, 31, 31, 32, 34, 34, 34, 35, 35]
+  usl-plateau target estimate                   [19, 19, 20, 20, 21, 21, 21, 21, 21, 23]
+  hill-climb distinct sizes per phase, median of the repetitions [4.0, 1.0, 1.0, 1.0, 1.0], pool at the end of the 8-client phase [10, 10, 10, 10, 14, 14, 14, 14, 14, 14], of the 128-client phase [10, 10, 10, 10, 14, 14, 14, 14, 14, 14]
+  genetic    distinct sizes per phase, median of the repetitions [24.5, 1.0, 1.0, 1.0, 1.0], pool at the end of the 8-client phase [6, 8, 9, 9, 10, 12, 13, 14, 18, 19], of the 128-client phase [6, 8, 9, 9, 10, 12, 13, 14, 24, 34]
+
+--- postgresql oltpReadWrite: sweep N* 65, N_eta 47
+  usl-optimum N* estimate (-1: no accepted fit) [57, 58, 58, 59, 60, 60, 60, 60, 62, 66], pool [58, 58, 59, 60, 60, 61, 61, 61, 63, 66]
+  usl-plateau target estimate                   [40, 41, 41, 41, 41, 42, 42, 43, 43, 44]
+  hill-climb distinct sizes per phase, median of the repetitions [4.0, 1.0, 1.0, 1.0, 1.0], pool at the end of the 8-client phase [14, 14, 14, 14, 14, 14, 14, 14, 14, 18], of the 128-client phase [14, 14, 14, 14, 14, 14, 14, 14, 14, 18]
+  genetic    distinct sizes per phase, median of the repetitions [23.0, 1.0, 1.0, 1.0, 1.0], pool at the end of the 8-client phase [7, 7, 8, 9, 9, 10, 10, 12, 16, 19], of the 128-client phase [7, 7, 8, 9, 9, 10, 10, 27, 31, 32]
+
+--- mysql tpcc: sweep N* 62, N_eta 30
+  usl-optimum N* estimate (-1: no accepted fit) [-1, -1, -1, -1, -1, -1, -1, -1, -1, 61], pool [61, 96, 96, 96, 96, 96, 96, 96, 96, 96]
+  usl-plateau target estimate                   [19, 19, 19, 20, 21, 23, 25, 25, 29, 38]
+  hill-climb distinct sizes per phase, median of the repetitions [5.0, 1.0, 1.0, 1.0, 5.0], pool at the end of the 8-client phase [10, 10, 10, 10, 10, 10, 14, 14, 14, 14], of the 128-client phase [10, 10, 10, 10, 14, 14, 14, 14, 14, 18]
+  genetic    distinct sizes per phase, median of the repetitions [27.0, 5.5, 1.0, 1.0, 5.0], pool at the end of the 8-client phase [8, 8, 8, 10, 10, 23, 24, 25, 32, 33], of the 128-client phase [8, 8, 10, 10, 23, 29, 30, 33, 36, 38]
+
+--- mysql oltpReadWrite: sweep N* 72, N_eta 53
+  usl-optimum N* estimate (-1: no accepted fit) [-1, 64, 70, 70, 71, 76, 96], pool [64, 70, 71, 71, 76, 96, 96]
+  usl-plateau target estimate                   [-1, 36, 43, 47, 64, 65, 96]
+  hill-climb distinct sizes per phase, median of the repetitions [4, 1, 1, 1, 6], pool at the end of the 8-client phase [6, 14, 14, 14, 14, 14, 14], of the 128-client phase [6, 14, 14, 14, 14, 14, 34]
+  genetic    distinct sizes per phase, median of the repetitions [22, 1, 1, 1, 1], pool at the end of the 8-client phase [7, 8, 8, 10, 10, 19, 22], of the 128-client phase [7, 8, 10, 10, 30, 33, 38]
+
+=== 6. The JMH load profile, 128 threads behind a gate of M permits: ordered at M = 64, not at M = 128
+increasing load; failed acquisitions per 5 s iteration, clients in committed transactions, p99
+postgresql tpcc          static-96    steady M=64: fail   0.0, in tx  63.6, pool 96.0, p99   420, first-come wait   0 ms | increasing M=64: fail   0.0, in tx  63.5, pool 96.0, p99   421, first-come wait   0 ms | increasing M=128: fail   1.9, in tx 126.0, pool 96.0, p99   855, first-come wait  23 ms
+postgresql tpcc          static-10    steady M=64: fail   0.0, in tx  63.6, pool 10.0, p99   115, first-come wait  43 ms | increasing M=64: fail   0.0, in tx  63.6, pool 10.0, p99   105, first-come wait  43 ms | increasing M=128: fail 156.7, in tx  49.7, pool 10.0, p99    35, first-come wait  95 ms
+postgresql tpcc          usl-optimum  steady M=64: fail   0.0, in tx  63.6, pool 69.7, p99   382, first-come wait   0 ms | increasing M=64: fail   0.0, in tx  63.6, pool 46.2, p99   296, first-come wait  12 ms | increasing M=128: fail  63.1, in tx  96.1, pool 47.7, p99   361, first-come wait  56 ms
+postgresql tpcc          usl-plateau  steady M=64: fail   0.0, in tx  63.6, pool 24.9, p99   154, first-come wait  28 ms | increasing M=64: fail   0.0, in tx  63.6, pool 19.6, p99   117, first-come wait  31 ms | increasing M=128: fail 116.3, in tx  69.8, pool 19.3, p99    91, first-come wait  77 ms
+postgresql oltpReadWrite static-96    steady M=64: fail   0.0, in tx  63.9, pool 96.0, p99    27, first-come wait   0 ms | increasing M=64: fail   0.0, in tx  63.9, pool 96.0, p99    29, first-come wait   0 ms | increasing M=128: fail   0.0, in tx 127.8, pool 96.0, p99   418, first-come wait  12 ms
+postgresql oltpReadWrite static-10    steady M=64: fail   0.0, in tx  63.8, pool 10.0, p99    74, first-come wait  33 ms | increasing M=64: fail   0.0, in tx  63.8, pool 10.0, p99    76, first-come wait  33 ms | increasing M=128: fail 127.3, in tx  64.3, pool 10.0, p99     7, first-come wait  71 ms
+postgresql oltpReadWrite usl-optimum  steady M=64: fail   0.0, in tx  63.9, pool 72.4, p99    27, first-come wait   0 ms | increasing M=64: fail   0.0, in tx  63.9, pool 58.2, p99    34, first-come wait   2 ms | increasing M=128: fail   0.2, in tx 127.7, pool 58.2, p99   663, first-come wait  26 ms
+postgresql oltpReadWrite usl-plateau  steady M=64: fail   0.0, in tx  63.9, pool 49.1, p99    37, first-come wait   6 ms | increasing M=64: fail   0.0, in tx  63.9, pool 46.2, p99    39, first-come wait   7 ms | increasing M=128: fail   0.1, in tx 127.7, pool 46.0, p99   794, first-come wait  31 ms
+mysql      tpcc          static-96    steady M=64: fail   0.0, in tx  63.3, pool 96.0, p99   314, first-come wait   0 ms | increasing M=64: fail   0.0, in tx  63.3, pool 96.0, p99   282, first-come wait   0 ms | increasing M=128: fail   4.5, in tx 124.4, pool 96.0, p99   478, first-come wait  32 ms
+mysql      tpcc          static-10    steady M=64: fail   0.0, in tx  63.5, pool 10.0, p99   192, first-come wait  64 ms | increasing M=64: fail   0.0, in tx  63.5, pool 10.0, p99   144, first-come wait  63 ms | increasing M=128: fail 183.2, in tx  36.5, pool 10.0, p99    49, first-come wait 137 ms
+mysql      tpcc          usl-optimum  steady M=64: fail   0.0, in tx  63.4, pool 67.0, p99   275, first-come wait   0 ms | increasing M=64: fail   0.0, in tx  63.3, pool 90.0, p99   278, first-come wait   0 ms | increasing M=128: fail  15.1, in tx 119.3, pool 90.0, p99   439, first-come wait  37 ms
+mysql      tpcc          usl-plateau  steady M=64: fail   0.0, in tx  63.4, pool 41.6, p99   221, first-come wait  23 ms | increasing M=64: fail   0.0, in tx  63.5, pool 23.5, p99   142, first-come wait  41 ms | increasing M=128: fail 128.3, in tx  63.8, pool 23.8, p99   110, first-come wait 105 ms
+mysql      oltpReadWrite static-96    steady M=64: fail   0.0, in tx  63.9, pool 96.0, p99    35, first-come wait   0 ms | increasing M=64: fail   0.0, in tx  63.9, pool 96.0, p99    36, first-come wait   0 ms | increasing M=128: fail   0.0, in tx 127.7, pool 96.0, p99   455, first-come wait  11 ms
+mysql      oltpReadWrite static-10    steady M=64: fail   0.0, in tx  63.7, pool 10.0, p99    85, first-come wait  36 ms | increasing M=64: fail   0.0, in tx  63.7, pool 10.0, p99    87, first-come wait  36 ms | increasing M=128: fail  98.9, in tx  78.5, pool 10.0, p99    28, first-come wait  79 ms
+mysql      oltpReadWrite usl-optimum  steady M=64: fail   0.0, in tx  63.9, pool 76.9, p99    35, first-come wait   0 ms | increasing M=64: fail   0.0, in tx  63.9, pool 61.2, p99    55, first-come wait   1 ms | increasing M=128: fail   0.0, in tx 127.7, pool 62.5, p99   916, first-come wait  24 ms
+mysql      oltpReadWrite usl-plateau  steady M=64: fail   0.0, in tx  63.8, pool 54.8, p99    43, first-come wait   3 ms | increasing M=64: fail   0.0, in tx  63.8, pool 36.8, p99    52, first-come wait  10 ms | increasing M=128: fail   0.0, in tx 127.7, pool 46.6, p99  1146, first-come wait  31 ms
+
+=== 7. Shared database: total tx/s, open connections, tx/s of the slowest and the fastest instance
+
+--- postgresql readMostly
+static-10     23480  10 23480-23480 |  51053  20 25456-25597 |  68819  30 22864-23004 |  78777  40 19611-19769 |  84052  50 16705-16908 |  87511  60 14484-14698
+static-63     88369  63 88369-88369 |  84960 126 42377-42583 |  78029 189 25903-26108 |  77203 200  4222-24416 |  77203 200     0-24416 |  77182 200     0-24399
+static-69     90111  69 90111-90111 |  84847 138 42332-42515 |  77944 200 25338-26377 |  78038 200     0-26394 |  78053 200     0-26400 |  78052 200     0-26414
+usl-optimum   90299  65 90299-90299 |  84767 128 42187-42579 |  77763 194 25828-26029 |  77319 200  2440-25040 |  77336 200     0-25057 |  77361 200     0-25070
+usl-response-time  87934  59 87934-87934 |  86086 116 42009-44077 |  78377 188 24662-27235 |  77371 200  4234-25070 |  77379 200     0-25072 |  77407 200     0-25083
+
+--- postgresql oltpReadWrite
+static-10      1664  10  1664-1664  |   2148  20  1073-1075  |   2472  30   822-826   |   2632  40   657-659   |   2652  50   530-531   |   2667  60   444-445  
+static-48      2646  48  2646-2646  |   2682  96  1341-1341  |   2684 144   894-895   |   2685 192   671-672   |   2685 200   107-645   |   2685 200     0-645  
+static-67      2675  67  2675-2675  |   2682 134  1341-1341  |   2684 200   894-895   |   2684 200     0-895   |   2681 200     0-894   |   2684 200     0-895  
+usl-optimum    2675  65  2675-2675  |   2681 129  1340-1341  |   2684 194   894-895   |   2685 200    81-868   |   2684 200     0-868   |   2685 200     0-868  
+usl-response-time   2638  46  2638-2638  |   2680 125  1303-1377  |   2684 194   894-895   |   2685 200    81-868   |   2685 200     0-868   |   2685 200     0-868  
+
+--- mysql readMostly
+static-10     14188  10 14188-14188 |  26284  20 13119-13164 |  35028  30 11624-11732 |  39958  40  9947-10033 |  43157  50  8597-8671  |  45253  60  7489-7592 
+static-73     45894  73 45894-45894 |  52165 146 26052-26113 |  51202 200 15172-18046 |  51223 200     0-18047 |  51261 200     0-18058 |  51291 200     0-18075
+static-83     45923  83 45923-45923 |  52123 166 26018-26105 |  51620 200 10815-20427 |  51530 200     0-20403 |  51629 200     0-20448 |  51674 200     0-20465
+usl-optimum   45904  65 45904-45904 |  52008 128 25756-26252 |  51126 194 16986-17086 |  50931 200  1631-16474 |  50862 200     0-16449 |  50905 200     0-16465
+usl-response-time  45939  65 45939-45939 |  52086 130 25995-26092 |  51016 194 16951-17056 |  50879 200  1366-16553 |  50831 200     0-16541 |  50873 200     0-16551
+
+--- mysql oltpReadWrite
+static-10      1490  10  1490-1490  |   2200  20  1099-1102  |   2474  30   823-827   |   2645  40   660-663   |   2738  50   547-548   |   2725  60   454-455  
+static-46      2724  46  2724-2724  |   2828  92  1413-1415  |   2834 138   944-945   |   2852 184   713-713   |   2810 200   225-647   |   2834 200     0-652  
+static-57      2753  57  2753-2753  |   2851 114  1425-1427  |   2839 171   946-947   |   2829 200   410-807   |   2828 200     0-806   |   2841 200     0-810  
+usl-optimum    2811  64  2811-2811  |   2838 128  1410-1427  |   2840 193   947-947   |   2824 200   125-910   |   2837 200    13-914   |   2826 199     2-914  
+usl-response-time   2710  48  2710-2710  |   2837 126  1385-1452  |   2846 194   949-949   |   2824 200    84-914   |   2806 200     0-908   |   2851 200     0-922  
+
+client CPU of the PostgreSQL block, % of 12 threads: median 14, p90 69, max 86 (4018 samples)
+
+=== 8. H6 rescored: at least 94% of the best throughput with at most k times the measured 5% plateau start
+hypothesized metric, windows within 5% of the best throughput: a pool fixed at the largest size reaches it in the first window on 33 of 33 curves
+  a window is not a size: the genetic search spends two windows per size
+k = 1.25
+  usl-plateau        settles on 14 of 33 curves, after a median of 9 distinct sizes [5, 19.5]
+  usl-response-time  settles on 10 of 33 curves, after a median of 11 distinct sizes [9, 12]
+  usl-optimum        settles on  4 of 33 curves, after a median of 5 distinct sizes [5, 5]
+  genetic            settles on 21 of 33 curves, after a median of 25 distinct sizes [20, 28]
+  hill-climb         settles on  1 of 33 curves, after a median of 4 distinct sizes [4, 4]
+  static-cap         settles on  4 of 33 curves, after a median of 0 distinct sizes [0, 0]
+  usl-plateau needs fewer than both searches on 14 curves, fewer than genetic on 14
+  usl-response-time needs fewer than both searches on 10 curves, fewer than genetic on 10
+k = 1.5
+  usl-plateau        settles on 27 of 33 curves, after a median of 10 distinct sizes [4, 16]
+  usl-response-time  settles on 23 of 33 curves, after a median of 10 distinct sizes [8, 12]
+  usl-optimum        settles on 15 of 33 curves, after a median of 5 distinct sizes [4, 8]
+  genetic            settles on 29 of 33 curves, after a median of 23.5 distinct sizes [12.5, 26]
+  hill-climb         settles on  4 of 33 curves, after a median of 3 distinct sizes [3, 4]
+  static-cap         settles on  5 of 33 curves, after a median of 0 distinct sizes [0, 0]
+  usl-plateau needs fewer than both searches on 26 curves, fewer than genetic on 27
+  usl-response-time needs fewer than both searches on 23 curves, fewer than genetic on 23
+k = 2.0
+  usl-plateau        settles on 27 of 33 curves, after a median of 9 distinct sizes [4, 14]
+  usl-response-time  settles on 27 of 33 curves, after a median of 10 distinct sizes [6, 12]
+  usl-optimum        settles on 17 of 33 curves, after a median of 4 distinct sizes [4, 10]
+  genetic            settles on 29 of 33 curves, after a median of 17 distinct sizes [5, 24]
+  hill-climb         settles on  4 of 33 curves, after a median of 3 distinct sizes [3, 4]
+  static-cap         settles on 15 of 33 curves, after a median of 0 distinct sizes [0, 0]
+  usl-plateau needs fewer than both searches on 26 curves, fewer than genetic on 27
+  usl-response-time needs fewer than both searches on 16 curves, fewer than genetic on 17
+medians over the curves: final size over the measured 5% start, final share of the best, distinct sizes in 200 windows
+  usl-plateau        1.27  0.988  20.0
+  usl-response-time  1.35  0.986  12.0
+  usl-optimum        2.06  0.997  11.0
+  genetic            1.12  0.969  24.0
+  hill-climb         0.74  0.894  8.0
+  static-cap         2.82  0.997  1.0
+  fitted N_eta over the measured 5% start: median 1.26
+  curves on which usl-plateau does not settle at k = 2: dense-mysql-default-config/hikari/readMostly, dense-mysql-micro/agroal/readMostly, dense-mysql-micro/hikari/readMostly, dense-postgresql-micro/agroal/longTx, dense-postgresql-micro/dbcp2/longTx, dense-postgresql-micro/hikari/longTx
+
+=== 9. The third parameter: fitted lambda over the measured X(1), and the sizes when lambda is fixed to X(1)
+N^ and N_0.05: free lambda -> lambda = X(1); share: throughput at the fitted N_0.05 (next swept size) over the
+measured peak; X(4)/4 over X(1): the measured slope near the origin
+mysql      default hikari oltpReadOnly  lambda   300.8, X(1)   257.2, ratio 1.17 | X(4)/4 0.92 | N^  81.6 ->  73.0 | N_0.05 42 -> 41 | share 0.963 -> 0.963
+mysql      default hikari oltpReadWrite lambda   188.5, X(1)   183.7, ratio 1.03 | X(4)/4 0.86 | N^   inf ->   inf | N_0.05 85 -> 86 | share 0.960 -> 0.960
+mysql      default hikari readMostly    lambda  1778.3, X(1)  1565.7, ratio 1.14 | X(4)/4 0.97 | N^ 107.2 ->  96.3 | N_0.05 69 -> 65 | share 0.895 -> 0.895
+mysql      default hikari writeHeavy    lambda  1322.6, X(1)  1344.2, ratio 0.98 | X(4)/4 0.94 | N^ 104.0 -> 112.5 | N_0.05 67 -> 71 | share 0.955 -> 0.955
+mysql      dense   agroal oltpReadOnly  lambda   289.1, X(1)   248.2, ratio 1.16 | X(4)/4 0.92 | N^  85.5 ->  85.2 | N_0.05 44 -> 46 | share 0.960 -> 0.966
+mysql      dense   agroal oltpReadWrite lambda   218.3, X(1)   187.8, ratio 1.16 | X(4)/4 0.94 | N^  75.9 ->  86.1 | N_0.05 44 -> 50 | share 0.968 -> 0.981
+mysql      dense   agroal readMostly    lambda  1457.0, X(1)  1286.7, ratio 1.13 | X(4)/4 0.98 | N^ 105.4 ->  95.6 | N_0.05 68 -> 65 | share 0.895 -> 0.895
+mysql      dense   agroal writeHeavy    lambda  1172.5, X(1)  1132.5, ratio 1.04 | X(4)/4 0.96 | N^ 103.8 -> 100.8 | N_0.05 68 -> 67 | share 0.941 -> 0.941
+mysql      dense   dbcp2  oltpReadOnly  lambda   288.0, X(1)   249.2, ratio 1.16 | X(4)/4 0.92 | N^  87.9 ->  85.1 | N_0.05 44 -> 46 | share 0.958 -> 0.962
+mysql      dense   dbcp2  oltpReadWrite lambda   220.0, X(1)   188.9, ratio 1.16 | X(4)/4 0.93 | N^  76.0 ->  71.5 | N_0.05 44 -> 44 | share 0.967 -> 0.967
+mysql      dense   dbcp2  readMostly    lambda  1469.6, X(1)  1311.0, ratio 1.12 | X(4)/4 0.97 | N^ 108.4 ->  98.3 | N_0.05 70 -> 66 | share 0.906 -> 0.906
+mysql      dense   dbcp2  writeHeavy    lambda  1156.8, X(1)  1139.3, ratio 1.02 | X(4)/4 0.96 | N^ 105.8 -> 104.3 | N_0.05 69 -> 69 | share 0.939 -> 0.939
+mysql      dense   hikari oltpReadOnly  lambda   299.9, X(1)   258.0, ratio 1.16 | X(4)/4 0.92 | N^  82.3 ->  73.4 | N_0.05 42 -> 41 | share 0.962 -> 0.962
+mysql      dense   hikari oltpReadWrite lambda   230.1, X(1)   190.4, ratio 1.21 | X(4)/4 0.96 | N^  71.6 ->  66.8 | N_0.05 41 -> 41 | share 0.960 -> 0.960
+mysql      dense   hikari readMostly    lambda  1788.8, X(1)  1568.2, ratio 1.14 | X(4)/4 0.97 | N^ 105.2 ->  94.8 | N_0.05 68 -> 64 | share 0.896 -> 0.880
+mysql      dense   hikari tpcc          lambda   214.6, X(1)   152.8, ratio 1.40 | X(4)/4 0.84 | N^  61.8 ->  49.8 | N_0.05 26 -> 27 | share 0.944 -> 0.954
+mysql      dense   hikari writeHeavy    lambda  1361.3, X(1)  1341.6, ratio 1.01 | X(4)/4 0.95 | N^ 103.8 -> 102.5 | N_0.05 68 -> 67 | share 0.941 -> 0.941
+postgresql dense   agroal longTx        lambda   135.5, X(1)    73.1, ratio 1.85 | X(4)/4 0.98 | N^  38.9 ->  38.3 | N_0.05 24 -> 27 | share 1.000 -> 1.000
+postgresql dense   agroal oltpReadOnly  lambda   339.8, X(1)   274.8, ratio 1.24 | X(4)/4 0.90 | N^  66.8 ->  56.3 | N_0.05 34 -> 33 | share 0.951 -> 0.951
+postgresql dense   agroal oltpReadWrite lambda   254.8, X(1)   226.7, ratio 1.12 | X(4)/4 0.91 | N^  65.2 ->  59.8 | N_0.05 37 -> 36 | share 0.978 -> 0.974
+postgresql dense   agroal readMostly    lambda  2810.5, X(1)  3082.1, ratio 0.91 | X(4)/4 0.90 | N^  68.7 ->  71.4 | N_0.05 50 -> 50 | share 0.946 -> 0.946
+postgresql dense   agroal writeHeavy    lambda  2414.3, X(1)  2793.2, ratio 0.86 | X(4)/4 0.81 | N^  68.1 ->  73.6 | N_0.05 49 -> 51 | share 0.949 -> 0.958
+postgresql dense   dbcp2  longTx        lambda   133.1, X(1)    72.2, ratio 1.84 | X(4)/4 0.98 | N^  39.2 ->  38.4 | N_0.05 24 -> 27 | share 0.999 -> 1.000
+postgresql dense   dbcp2  oltpReadOnly  lambda   327.7, X(1)   263.3, ratio 1.24 | X(4)/4 0.91 | N^  72.0 ->  57.9 | N_0.05 36 -> 34 | share 0.949 -> 0.940
+postgresql dense   dbcp2  oltpReadWrite lambda   241.1, X(1)   219.7, ratio 1.10 | X(4)/4 0.91 | N^  66.0 ->  61.5 | N_0.05 38 -> 37 | share 0.975 -> 0.975
+postgresql dense   dbcp2  readMostly    lambda  1923.7, X(1)  2136.3, ratio 0.90 | X(4)/4 0.90 | N^  73.2 ->  78.4 | N_0.05 53 -> 55 | share 0.946 -> 0.952
+postgresql dense   dbcp2  writeHeavy    lambda  1751.2, X(1)  2000.5, ratio 0.88 | X(4)/4 0.86 | N^  72.2 ->  79.5 | N_0.05 52 -> 55 | share 0.944 -> 0.963
+postgresql dense   hikari longTx        lambda   135.2, X(1)    73.0, ratio 1.85 | X(4)/4 0.98 | N^  38.8 ->  38.2 | N_0.05 24 -> 27 | share 1.000 -> 1.000
+postgresql dense   hikari oltpReadOnly  lambda   338.8, X(1)   272.9, ratio 1.24 | X(4)/4 0.91 | N^  66.7 ->  55.6 | N_0.05 34 -> 33 | share 0.951 -> 0.951
+postgresql dense   hikari oltpReadWrite lambda   253.8, X(1)   225.7, ratio 1.12 | X(4)/4 0.92 | N^  65.3 ->  59.9 | N_0.05 37 -> 36 | share 0.979 -> 0.974
+postgresql dense   hikari readMostly    lambda  2809.8, X(1)  3079.0, ratio 0.91 | X(4)/4 0.90 | N^  68.9 ->  72.5 | N_0.05 50 -> 51 | share 0.945 -> 0.954
+postgresql dense   hikari tpcc          lambda   282.6, X(1)   213.4, ratio 1.32 | X(4)/4 0.83 | N^  43.5 ->  40.2 | N_0.05 21 -> 23 | share 0.970 -> 0.973
+postgresql dense   hikari writeHeavy    lambda  2392.9, X(1)  2806.7, ratio 0.85 | X(4)/4 0.80 | N^  68.1 ->  74.1 | N_0.05 49 -> 51 | share 0.950 -> 0.959
+33 curves: lambda / X(1) from 0.85 to 1.85, median 1.14, within 10% on 9
+lambda fixed to X(1): N_0.05 moves by at most 6.0 (median 2.0), relative 13.6% (3.8%)
+                      N^ moves by at most 14.1 (median 5.4), relative 19.6% (8.2%), 32 curves with a peak in both fits
+mysql: at least 94% of the measured peak on 12 of 17 curves with lambda free, on 12 with lambda = X(1)
+postgresql: at least 94% of the measured peak on 16 of 16 curves with lambda free, on 16 with lambda = X(1)

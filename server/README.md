@@ -98,10 +98,12 @@ workload's peak).
 | `fixed-pg`, `fixed-mysql` | K3 static: HikariCP x micro + oltpReadWrite, 128 clients at every size (4, 8-64 in steps of 4, 72-96 in steps of 8; on MySQL to 128) | the closed-loop response-time bound `R(N_eps) / R(N*) <= 1 / (1 - eps)` and whether the throughput depends on the queue length | ~5 h |
 | `profiles-pg`, `profiles-mysql` | L4 (JMH): 8 policies on HikariCP x increasing, steady, shrinking load x tpcc, oltpReadWrite | throughput and response time per load level, to match against the USL | ~17 h each |
 | `live-pg`, `live-mysql` | L3: 10 policies on HikariCP, tpcc and oltpReadWrite, 2-minute phases, 10 repetitions | does the pool follow the concurrency, and at what cost | ~34 h each |
+| `live-baselines-pg`, `live-baselines-mysql` | L3 with the corrected baselines (24 Dec 2026): 9 policies on tpcc and oltpReadWrite, and on tpcc `static-10`, `static-96`, and `usl-plateau` behind a fair gate as well, 10 repetitions | what the target alone changes, whether search keeps up once it sees the clients change, FlexyPool's own strategy, and what the hand-off of the pools costs | ~36 h each |
 | `live-pools-pg`, `live-pools-mysql` | L3: DBCP2 and Agroal, 4 policies, tpcc, 10 repetitions | the same controllers on other pools | ~14 h each |
 | `drift-pg`, `drift-mysql` | RQ4 drift: L3 on tpcc at a steady 64 clients for 10 minutes, `usl-plateau` and `usl-response-time` each with and without `@drift:rescale`, 10 repetitions | does rescaling the history instead of flushing it hold the plateau start while the load drifts | ~7.5 h each |
 | `open-pg`, `open-mysql` | K7 and H5: Poisson arrivals at 30% to 95% of the calibrated peak, pools capped at N*, N_eta, and N_0.05, readMostly and oltpReadWrite, 10 repetitions | the response-time cost of the plateau start under open arrivals (vs. Erlang C), and whether demand-limited windows lie on the lease-time USL | ~7.5 h each |
 | `shared-pg`, `shared-mysql` | K4: up to 6 instances join one per minute and share `max_connections`, 5 policies, readMostly and oltpReadWrite, 10 repetitions | what the saved connections are worth when instances share a server (H3) | ~10 h each |
+| `handoff` | HikariCP, DBCP2, and Agroal on stub connections, 64 and 128 clients on 20 connections, 10 repetitions, no database | whether the pools' hand-off alone starves closed-loop clients, and whether a fair gate stops it | ~40 min |
 | `overhead` | E6: every controller's decision and refit, 10 forks | the control loop is negligible | ~15 min |
 | `sim` | the simulator runs (ConcurrencySimulation, PlateauTracking, DriftSimulation) | deterministic reference | seconds |
 | `pilot-pg` | the pilot before the campaign, 2 forks and 1 repetition, not reported: HikariCP sweeps of tpcc and the micro-workloads, live runs of `static-10`, `static-96`, `usl-plateau`, `usl-response-time` on tpcc and oltpReadWrite, and `shared` | the curve shapes and H1a scoring on the server, TPC-C's window noise, the warm-up, whether `max_connections` binds, and the block durations | ~4.5 h |
@@ -196,6 +198,9 @@ ICASC results are not overwritten:
 scp -r root@<s68-ip>:/root/results ./metrics/Hostner-2026-11/
 ```
 
+The gate of the load profiles (L4) orders the clients only below its number of JMH threads, which is the largest level
+(128). `-Dusl.profile.threads=256` makes it bind at 128 clients as well.
+
 K9 (`SearchReplayExperimentTest`) then runs on the development machine over the measured sweeps: copy a sweep's
 `jmh-results/*.csv` into `metrics/jmh-results/` and run it there; it needs no database.
 
@@ -241,6 +246,26 @@ sweeps, `R(N_eps) / R(N*)` against `1 / (1 - eps)` (`metrics/PlateauStart/`).
   repetition, 10 repetitions. Outputs per window (pool size, throughput, busy connections, queue, acquisition,
   lease, and response time, the policy's estimates and state) and per phase (steady pool size, connection-seconds
   held, throughput, response-time percentiles), and a summary with 95% Student-t intervals over the repetitions.
+- **The corrected baselines (`live-baselines-*`).** The review of 24 Dec 2026 found that the Hostner block compared
+  `usl-plateau` with weaker baselines than it seemed to, so this block adds, next to the unchanged policies:
+  - `usl-plateau@nstar`, the plateau controller with only its target changed to `N*`. `usl-optimum` also lacks its window
+    classification, its Little's Law floor, and its probes, and on MySQL TPC-C it never accepted a fit.
+  - `hill-climb@restart:load` and `genetic@restart:load`, which search again when the offered load (busy connections plus
+    waiting requests) moves by more than 25% for two windows. Without the suffix, both keep the size they found for the
+    first 8 clients, because a full pool shows no change of throughput when more clients queue.
+  - `flexypool-increment`, FlexyPool's own `IncrementPoolOnTimeoutConnectionAcquisitionStrategy` with the threshold of
+    `usl.live.reactiveTimeoutMicros` (2 ms). It adds a connection per slow acquisition; `reactive` adds at most one per
+    window.
+  - `@gate:fair` after any policy id: twice as many client threads as the phase has clients pass a fair semaphore with one
+    permit per client, so a client that returns a connection queues again behind the others.
+
+  Every live block now also records, per phase, the client time spent in committed and in failed requests, the p99 and
+  p99.9 over all requests, and the spread of the transactions over the client threads (`-phases.csv`, new columns at the
+  end). The response-time columns still cover the committed transactions only.
+- **The hand-off experiment (`HandoffExperimentTest`).** Stub connections that a transaction holds for 10 ms, 20
+  connections, 64 or 128 clients, and a timeout of 1 s, more than ten times the wait of a first-come, first-served queue.
+  Any failure is therefore the pool's hand-off. A gate with one thread per client is the control: it admits every thread
+  at once and orders nothing.
 - **K3 static, the fixed-clients sweep (`fixed-*`).** The K1 sweep with the same 128 clients at every size
   (`-Dusl.sweep.clients=128`), the closed loop of the article's response-time claim: by Little's Law the mean
   response time is `128 / X(N)`, so `R(N_eps) / R(N*) = X(N*) / X(N_eps) <= 1 / (1 - eps)`, which
@@ -261,4 +286,5 @@ sweeps, `R(N_eps) / R(N*)` against `1 / (1 - eps)` (`metrics/PlateauStart/`).
   connections against `max_connections`, the aggregate throughput against the calibrated curve at the total busy
   connections (does the database see one curve in the total?), the failed acquisitions, and the per-instance
   throughput range.
-- **E6, overhead (`OverheadBenchmark`).** The CPU time of one decision and one refit of every controller.
+- **E6, overhead (`OverheadBenchmark`).** The CPU time of one decision and one refit of every controller. On Hostner,
+  `controllerDecision` was `usl-optimum`'s; `plateauDecision` is `usl-plateau`'s.

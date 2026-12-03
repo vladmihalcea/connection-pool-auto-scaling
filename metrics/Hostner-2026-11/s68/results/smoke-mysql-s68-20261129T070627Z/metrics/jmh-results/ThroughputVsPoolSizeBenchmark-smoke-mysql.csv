@@ -1,0 +1,7 @@
+benchmark,mode,database,pool,poolSize,workload,threads,score,score_error,unit
+transaction,thrpt,mysql,hikari,4,readMostly,128,5737.61,NaN,ops/s
+transaction,thrpt,mysql,hikari,4,oltpReadWrite,128,799.449,NaN,ops/s
+transaction,thrpt,mysql,hikari,4,tpcc,128,620.382,NaN,ops/s
+transaction,thrpt,mysql,hikari,32,readMostly,128,33042.9,NaN,ops/s
+transaction,thrpt,mysql,hikari,32,oltpReadWrite,128,2615.62,NaN,ops/s
+transaction,thrpt,mysql,hikari,32,tpcc,128,1104.39,NaN,ops/s

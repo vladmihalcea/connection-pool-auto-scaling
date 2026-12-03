@@ -1,0 +1,25 @@
+# s66 eno1 after the Hostner monthly bandwidth cap, recorded 2026-12-03T06:45:26Z
+## kernel journal (eno1 link events; journal starts 2026-11-22T23:01:19+01:00)
+2026-12-03T07:30:14+01:00 s66.hostner.eu kernel: tg3 0000:04:00.0 eno1: Link is down
+2026-12-03T07:30:17+01:00 s66.hostner.eu kernel: tg3 0000:04:00.0 eno1: Link is up at 100 Mbps, half duplex
+2026-12-03T07:33:14+01:00 s66.hostner.eu kernel: tg3 0000:04:00.0 eno1: Link is down
+2026-12-03T07:33:16+01:00 s66.hostner.eu kernel: tg3 0000:04:00.0 eno1: Link is up at 100 Mbps, half duplex
+## ethtool eno1
+	Link partner advertised link modes:  100baseT/Half
+	Link partner advertised pause frame use: No
+	Link partner advertised auto-negotiation: No
+	Link partner advertised FEC modes: Not reported
+	Speed: 100Mb/s
+	Duplex: Half
+	Auto-negotiation: on
+## ip -s -s link eno1 (counters since boot)
+    RX:      bytes     packets errors dropped  missed   mcast           
+    10677479104624 79107606963      5       0      77 7147463 
+    RX errors:          length    crc   frame    fifo overrun
+                             0      5       0       0       0 
+    TX:      bytes     packets errors dropped carrier collsns           
+    39916850681736 85295824056     19      32       0  164053 
+    TX errors:         aborted   fifo  window heartbt transns
+                             0      0       0       0       5 
+    altname enp4s0f0
+    altname enx2cea7fe3b8a1

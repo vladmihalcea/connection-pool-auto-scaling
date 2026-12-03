@@ -35,14 +35,23 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
  * clients), so every window is a point on the curve.
  *
  * <p>Every policy runs {@code usl.replay.windows} windows (200) for {@code usl.replay.seeds} seeds (100):
- * the genetic algorithm, hill climbing, and the three USL controllers. Per run, against the best measured
+ * the genetic algorithm, hill climbing, the three USL controllers, and, as a check of the metrics,
+ * {@code static-cap}, a pool fixed at the largest swept size. Per run, against the best measured
  * throughput {@code X_best}, the measured plateau start {@code N_eps} (the smallest measured size within
  * {@code epsilon = 1%} of {@code X_best}), and the fitted target (the {@code usl.target}, by default the point of
  * diminishing returns {@code eta:0.1}, of the USL fitted to the whole measured curve):
  * <ul>
  *   <li>{@code windows_to_5pct}, {@code windows_to_10pct}: the first window from which the policy stays within 5%
- *       (10%) of {@code X_best} for 10 windows;</li>
- *   <li>{@code distinct_sizes}: how many pool sizes it measured, the cost Newsom counts;</li>
+ *       (10%) of {@code X_best} for 10 windows. It has no condition on the size, so on a curve with a flat top a pool
+ *       fixed at the largest size passes it in the first window;</li>
+ *   <li>{@code settled_window_<k>}, {@code settled_sizes_<k>}: the first window from which the policy holds the start
+ *       of the plateau, and how many distinct sizes it had measured before. A window holds it when its size gives at
+ *       least 94% of {@code X_best} (the pass mark of H1a at 5%: 95% minus one point) and is at most {@code k} times
+ *       {@code start_5pct}, the smallest measured size within 5% of {@code X_best}; that window and at least 9 of the
+ *       10 windows from it on must hold it, so a controller may probe once. {@code k} runs over
+ *       {@code usl.replay.sizeLimits} (1.25,1.5,2). Added on 24 Dec 2026, after the campaign;</li>
+ *   <li>{@code distinct_sizes}: how many pool sizes it measured, the cost Newsom counts (the genetic search spends two
+ *       windows per size, one to settle and one to measure);</li>
  *   <li>{@code final_size}, {@code final_share}: the median size of the last 20 windows and its true throughput
  *       share of {@code X_best};</li>
  *   <li>{@code final_to_plateau}, {@code final_to_target}: the final size over the measured {@code N_eps} and over
@@ -58,7 +67,10 @@ public class SearchReplayExperimentTest {
 
     private static final String FIGURE = "SearchReplay";
     private static final List<String> POLICIES = Policies.parse(System.getProperty("usl.replay.policies",
-            "genetic,hill-climb,usl-optimum,usl-plateau,usl-response-time"));
+            "genetic,hill-climb,usl-optimum,usl-plateau,usl-response-time,static-cap"));
+    private static final double[] SIZE_LIMITS = Arrays.stream(System.getProperty("usl.replay.sizeLimits", "1.25,1.5,2")
+            .split(",")).map(String::trim).mapToDouble(Double::parseDouble).toArray();
+    private static final double SETTLED_SHARE = 0.94;
     private static final int WINDOWS = Integer.getInteger("usl.replay.windows", 200);
     private static final int SEEDS = Integer.getInteger("usl.replay.seeds", 100);
     private static final double NOISE = Double.parseDouble(System.getProperty("usl.replay.noise", "0.02"));
@@ -75,10 +87,16 @@ public class SearchReplayExperimentTest {
     public void replaySearchOnMeasuredCurves() {
         List<Source> sources = loadCurves();
         assertFalse(sources.isEmpty(), "no curve to replay");
-        try (CsvWriter runs = new CsvWriter(CsvWriter.metricsPath(FIGURE, "search-replay-runs.csv"), "source", "pool",
+        List<String> runColumns = new ArrayList<>(List.of("source", "pool",
                 "workload", "policy", "seed", "best_tps", "measured_plateau", "fitted_target", "windows_to_5pct",
                 "windows_to_10pct", "distinct_sizes", "final_size", "final_share", "final_to_plateau",
-                "final_to_target");
+                "final_to_target", "start_5pct"));
+        for (double limit : SIZE_LIMITS) {
+            runColumns.add("settled_window_" + limit);
+            runColumns.add("settled_sizes_" + limit);
+        }
+        try (CsvWriter runs = new CsvWriter(CsvWriter.metricsPath(FIGURE, "search-replay-runs.csv"),
+                runColumns.toArray(new String[0]));
              CsvWriter summary = new CsvWriter(CsvWriter.metricsPath(FIGURE, "search-replay-summary.csv"), "source",
                      "pool", "workload", "policy", "runs", "measured_plateau", "fitted_target", "windows_to_5pct",
                      "reached_5pct",
@@ -88,7 +106,8 @@ public class SearchReplayExperimentTest {
                 ThroughputData.Curve curve = source.curve();
                 int max = (int) curve.poolSizes()[curve.poolSizes().length - 1];
                 double best = Arrays.stream(curve.throughput()).max().orElseThrow();
-                int plateau = measuredPlateau(curve, best);
+                int plateau = measuredPlateau(curve, best, TOLERANCE);
+                int start = measuredPlateau(curve, best, 0.05);
                 int target = fittedTarget(curve, max);
                 for (String id : POLICIES) {
                     Statistics to5 = new Statistics();
@@ -99,10 +118,16 @@ public class SearchReplayExperimentTest {
                     int reached5 = 0;
                     int reached10 = 0;
                     for (int seed = 0; seed < SEEDS; seed++) {
-                        Run run = replay(id, curve, max, best, seed);
-                        runs.writeRow(source.source(), curve.pool(), curve.workload(), id, seed, best, plateau, target,
-                                run.to5, run.to10, run.distinct, run.finalSize, run.finalShare,
-                                run.finalSize / (double) plateau, run.finalSize / (double) target);
+                        Run run = replay("static-cap".equals(id) ? "static-" + max : id, curve, max, best, start, seed);
+                        List<Object> row = new ArrayList<>(List.of(source.source(), curve.pool(), curve.workload(), id,
+                                seed, best, plateau, target, run.to5, run.to10, run.distinct, run.finalSize,
+                                run.finalShare, run.finalSize / (double) plateau, run.finalSize / (double) target,
+                                start));
+                        for (Settled settled : run.settled) {
+                            row.add(settled.window());
+                            row.add(settled.sizes());
+                        }
+                        runs.writeRow(row.toArray());
                         if (run.to5 >= 0) {
                             to5.add(run.to5);
                             reached5++;
@@ -132,10 +157,14 @@ public class SearchReplayExperimentTest {
         }
     }
 
-    private record Run(int to5, int to10, int distinct, int finalSize, double finalShare) {
+    /** The first window from which a run holds the start of the plateau, and the sizes measured before; -1 if never. */
+    record Settled(int window, int sizes) {
     }
 
-    private static Run replay(String id, ThroughputData.Curve curve, int max, double best, int seed) {
+    private record Run(int to5, int to10, int distinct, int finalSize, double finalShare, List<Settled> settled) {
+    }
+
+    private static Run replay(String id, ThroughputData.Curve curve, int max, double best, int start, int seed) {
         ScalingPolicy policy = Policies.create(id, MIN, max, TARGET, seed, 0);
         policy.reset();
         Random random = new Random(9_000L + seed);
@@ -151,8 +180,28 @@ public class SearchReplayExperimentTest {
         int[] tail = Arrays.copyOfRange(sizes, WINDOWS - 20, WINDOWS);
         Arrays.sort(tail);
         int finalSize = tail[tail.length / 2];
+        List<Settled> settled = Arrays.stream(SIZE_LIMITS)
+                .mapToObj(limit -> settled(curve, sizes, best, limit * start)).toList();
         return new Run(firstStable(curve, sizes, best, 0.05), firstStable(curve, sizes, best, 0.10), visited.size(),
-                finalSize, interpolate(curve, finalSize) / best);
+                finalSize, interpolate(curve, finalSize) / best, settled);
+    }
+
+    /** When a run first holds a size of near-peak throughput and at most {@code largest} connections (see the class). */
+    static Settled settled(ThroughputData.Curve curve, int[] sizes, double best, double largest) {
+        boolean[] holds = new boolean[sizes.length];
+        for (int w = 0; w < sizes.length; w++) {
+            holds[w] = sizes[w] <= largest && interpolate(curve, sizes[w]) >= SETTLED_SHARE * best;
+        }
+        for (int w = 0; w + 10 <= sizes.length; w++) {
+            int count = 0;
+            for (int i = w; i < w + 10; i++) {
+                count += holds[i] ? 1 : 0;
+            }
+            if (holds[w] && count >= 9) {
+                return new Settled(w, (int) Arrays.stream(sizes, 0, w).distinct().count());
+            }
+        }
+        return new Settled(-1, -1);
     }
 
     /** The first window from which the true throughput stays within {@code gap} of the best for 10 windows. */
@@ -172,9 +221,9 @@ public class SearchReplayExperimentTest {
         return TARGET.poolSize(UslFitter.fit(curve.poolSizes(), curve.throughput()).model(), max);
     }
 
-    static int measuredPlateau(ThroughputData.Curve curve, double best) {
+    static int measuredPlateau(ThroughputData.Curve curve, double best, double tolerance) {
         for (int i = 0; i < curve.poolSizes().length; i++) {
-            if (curve.throughput()[i] >= (1 - TOLERANCE) * best) {
+            if (curve.throughput()[i] >= (1 - tolerance) * best) {
                 return (int) curve.poolSizes()[i];
             }
         }

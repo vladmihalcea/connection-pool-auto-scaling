@@ -16,6 +16,10 @@
 #   profiles-<db>        L4 (JMH), every policy on HikariCP under increasing, steady, and shrinking load (tpcc,
 #                        oltpReadWrite), the per-iteration rows to match against the USL
 #   live-<db>            L3, every policy on HikariCP while the client concurrency changes (tpcc, oltpReadWrite)
+#   live-baselines-<db>  L3 on HikariCP with the corrected baselines of 24 Dec 2026: usl-plateau against the same
+#                        controller aimed at N* (@nstar), search policies that search again when the clients change
+#                        (@restart:load), FlexyPool's own increment strategy, and, on tpcc, static-10, static-96, and
+#                        usl-plateau with and without a fair gate in front of the clients (@gate:fair)
 #   live-pools-<db>      L3 on DBCP2 and Agroal, the static default and the three plateau-seeking policies (tpcc)
 #   drift-<db>           RQ4 drift: L3 on tpcc at a steady 64 clients for 10 minutes (the load drifts as its hot rows
 #                        age), the USL controllers with and without @drift:rescale
@@ -23,6 +27,8 @@
 #                        N*, N_eta, and N_0.05 (readMostly, oltpReadWrite)
 #   shared-<db>          K4: up to 6 application instances join one per minute and share the server's
 #                        max_connections, under static N*, N_eta, and default sizing and the adaptive controllers
+#   handoff              why small pools starve clients: the three pools on stub connections, 64 and 128 clients, with
+#                        no gate, a gate that orders nothing, and a fair gate (no database, about 40 minutes)
 #   overhead             E6, the CPU cost of every controller's decision and refit (no database)
 #   sim                  the simulator runs of the controllers (no database, deterministic, seconds)
 #   pilot-pg             the pilot of 20 Nov before the campaign, about 4.5 hours, 2 forks and 1 repetition, not
@@ -61,9 +67,12 @@ MYSQL_OPTIONS="useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatement
 # The pilot's sweeps: the campaign's sizes and iterations at 2 forks.
 PILOT_BUDGET="-Djmh.forks=2 -Djmh.warmup=3 -Djmh.iters=5 -Djmh.secs=2 -Djmh.param.poolSize=$SIZES"
 PILOT_POLICIES="static-10,static-96,usl-plateau,usl-response-time"
+# The corrected baselines (live-baselines-*). The Hostner blocks (live-*) keep their policies, so they stay repeatable.
+BASELINE_POLICIES="static-10,static-96,pid,flexypool-increment,hill-climb@restart:load,genetic@restart:load,usl-plateau@nstar,usl-plateau,usl-response-time"
+GATED_POLICIES="static-10@gate:fair,static-96@gate:fair,usl-plateau@gate:fair"
 
 if [ $# -lt 1 ]; then
-    sed -n '2,39p' "$0"
+    sed -n '2,45p' "$0"
     exit 2
 fi
 
@@ -107,6 +116,7 @@ block_tests() {
             echo "OverheadBenchmarkTest -Djmh.forks=1 -Djmh.warmup=1 -Djmh.iters=1 -Djmh.secs=1"
             echo "ThroughputVsPoolSizeBenchmarkTest -Djmh.forks=1 -Djmh.warmup=1 -Djmh.iters=1 -Djmh.secs=1 -Djmh.param.database=$db -Djmh.param.pool=hikari -Djmh.param.poolSize=4,32 -Djmh.param.workload=readMostly -Dusl.sweep.clients=64 -Dusl.results.name=ThroughputVsPoolSizeBenchmark-smoke-fixed-$db"
             echo "ConcurrencyAdaptationExperimentTest -Dusl.live.databases=$db -Dusl.reps=1 -Dusl.live.profile=64:20 -Dusl.live.workloads=tpcc -Dusl.live.policies=usl-plateau@drift:rescale,usl-response-time@drift:rescale"
+            echo "ConcurrencyAdaptationExperimentTest -Dusl.live.databases=$db -Dusl.reps=1 -Dusl.live.profile=8:15,64:15 -Dusl.live.workloads=tpcc -Dusl.live.policies=usl-plateau@nstar,hill-climb@restart:load,genetic@restart:load,flexypool-increment,usl-plateau@gate:fair"
             echo "OpenArrivalExperimentTest -Dusl.open.databases=$db -Dusl.reps=1 -Dusl.open.workloads=readMostly -Dusl.open.loads=0.5 -Dusl.open.caps=neta -Dusl.open.seconds=5 -Dusl.open.warmupSeconds=2 $SMOKE_CALIBRATION"
             echo "SharedDatabaseExperimentTest -Dusl.shared.databases=$db -Dusl.reps=1 -Dusl.shared.workloads=readMostly -Dusl.shared.policies=static-neta,usl-response-time -Dusl.shared.instances=2 -Dusl.shared.phaseSeconds=10 $SMOKE_CALIBRATION"
             ;;
@@ -133,8 +143,15 @@ block_tests() {
         live-pg | live-mysql)
             echo "ConcurrencyAdaptationExperimentTest -Dusl.live.databases=$db -Dusl.reps=$REPS -Dusl.live.pools=hikari -Dusl.live.workloads=tpcc,oltpReadWrite"
             ;;
+        live-baselines-pg | live-baselines-mysql)
+            echo "ConcurrencyAdaptationExperimentTest -Dusl.live.databases=$db -Dusl.reps=$REPS -Dusl.live.pools=hikari -Dusl.live.workloads=tpcc -Dusl.live.policies=$BASELINE_POLICIES,$GATED_POLICIES"
+            echo "ConcurrencyAdaptationExperimentTest -Dusl.live.databases=$db -Dusl.reps=$REPS -Dusl.live.pools=hikari -Dusl.live.workloads=oltpReadWrite -Dusl.live.policies=$BASELINE_POLICIES"
+            ;;
         live-pools-pg | live-pools-mysql)
             echo "ConcurrencyAdaptationExperimentTest -Dusl.live.databases=$db -Dusl.reps=$REPS -Dusl.live.pools=dbcp2,agroal -Dusl.live.workloads=tpcc -Dusl.live.policies=static-10,genetic,usl-plateau,usl-response-time"
+            ;;
+        handoff)
+            echo "HandoffExperimentTest -Dusl.reps=$REPS"
             ;;
         overhead)
             echo "OverheadBenchmarkTest -Djmh.forks=$FORKS -Djmh.warmup=5 -Djmh.iters=10 -Djmh.secs=1"

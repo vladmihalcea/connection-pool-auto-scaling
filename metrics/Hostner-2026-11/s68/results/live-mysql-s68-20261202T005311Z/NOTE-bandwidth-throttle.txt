@@ -1,0 +1,21 @@
+live-mysql was stopped by hand on 2026-12-03 at 06:45:28 UTC (systemctl stop usl-campaign on s68).
+
+Why: Hostner applied the monthly bandwidth cap to s66 (the database host). At 06:30:14 UTC its port dropped
+and came back at 100 Mbps half duplex (again at 06:33 UTC); s68 stayed at 1 Gbps. Evidence:
+s66/usl-records/s66-link-throttle-20261203.txt (kernel link events, ethtool, NIC counters). The kernel journal,
+which starts 2026-11-22 22:01 UTC, has no earlier link change.
+
+What is clean (s66 at 1 Gbps):
+- mysql-hikari-tpcc: all 100 runs (10 policies x reps 0-9); summary CSV written by the test.
+- mysql-hikari-oltpReadWrite: reps 0-6 complete (70 runs), plus rep 7 of usl-response-time@eps:0.01
+  (ended 06:18:03 UTC) and pid (ended 06:28:03 UTC).
+
+What to exclude:
+- mysql-hikari-oltpReadWrite usl-optimum rep 7 (06:28:03-06:41:39 UTC). Its 8-client phase ran before the
+  link change (1271 tx/s); the later phases fell to 56-253 tx/s with mean response times up to 1.6 s.
+  Its rows are in mysql-hikari-oltpReadWrite-phases.csv and -windows.csv (policy=usl-optimum, rep=7).
+- The run that started 06:41:39 UTC was killed and wrote no rows.
+
+Missing: mysql-hikari-oltpReadWrite-summary.csv (the test writes it at the end of the workload);
+recompute it from the phases CSV. For a balanced design, score oltpReadWrite on reps 0-6 and drop the
+two clean rep-7 runs. status.csv has no row for ConcurrencyAdaptationExperimentTest.

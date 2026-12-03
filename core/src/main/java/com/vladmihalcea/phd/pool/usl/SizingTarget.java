@@ -3,16 +3,18 @@ package com.vladmihalcea.phd.pool.usl;
 import java.util.Locale;
 
 /**
- * Where below {@code N*} a controller sizes the pool, given a fitted {@link UslModel}:
+ * Where on the curve a controller sizes the pool, given a fitted {@link UslModel}, at or below {@code N*}:
  * <ul>
  *   <li>{@link Elasticity} ({@code eta:<value>}, the default {@code eta:0.1}): the point of diminishing returns,
  *       the smallest size whose throughput elasticity {@code d ln X / d ln N} is at most {@code eta}
  *       ({@link UslModel#poolSizeAtElasticity}). The share of the peak it reaches follows from the shape of the
  *       curve (about 97% to 99.5% at {@code eta = 0.1} on the ICASC shapes);</li>
  *   <li>{@link Tolerance} ({@code eps:<value>}): the start of the plateau for a fixed tolerance, the smallest size
- *       within {@code epsilon} of the peak ({@link UslModel#poolSizeAtFraction(double, int)}).</li>
+ *       within {@code epsilon} of the peak ({@link UslModel#poolSizeAtFraction(double, int)});</li>
+ *   <li>{@link Optimum} ({@code nstar}): {@code N*} itself. {@code usl-plateau@nstar} is the plateau controller with
+ *       only its target changed, so a comparison with {@code usl-plateau} measures the target alone.</li>
  * </ul>
- * Both are capped at {@code N*}, so the size always lies between the start of the plateau and the optimum.
+ * All are capped at {@code N*}, so the size always lies between the start of the plateau and the optimum.
  *
  * @author Vlad Mihalcea
  */
@@ -24,7 +26,10 @@ public sealed interface SizingTarget {
     /** The target pool size for the model, at most {@code min(N*, maxPoolSize)} and at least 1. */
     int poolSize(UslModel model, int maxPoolSize);
 
-    /** A compact id for CSV files and logs, the same form {@link #parse} reads: {@code eta:0.1}, {@code eps:0.01}. */
+    /**
+     * A compact id for CSV files and logs, the same form {@link #parse} reads: {@code eta:0.1}, {@code eps:0.01},
+     * {@code nstar}.
+     */
     String id();
 
     /** The point of diminishing returns. */
@@ -69,9 +74,26 @@ public sealed interface SizingTarget {
         }
     }
 
-    /** Reads {@code eta:<value>} or {@code eps:<value>}; a bare number is a tolerance. */
+    /** The throughput optimum {@code N*}. */
+    record Optimum() implements SizingTarget {
+        @Override
+        public int poolSize(UslModel model, int maxPoolSize) {
+            int nStar = model.optimalPoolSize();
+            return Math.max(1, nStar == Integer.MAX_VALUE ? maxPoolSize : Math.min(nStar, maxPoolSize));
+        }
+
+        @Override
+        public String id() {
+            return "nstar";
+        }
+    }
+
+    /** Reads {@code eta:<value>}, {@code eps:<value>}, or {@code nstar}; a bare number is a tolerance. */
     static SizingTarget parse(String spec) {
         String text = spec.trim().toLowerCase(Locale.ROOT);
+        if (text.equals("nstar")) {
+            return new Optimum();
+        }
         if (text.startsWith("eta:")) {
             return new Elasticity(Double.parseDouble(text.substring(4)));
         }

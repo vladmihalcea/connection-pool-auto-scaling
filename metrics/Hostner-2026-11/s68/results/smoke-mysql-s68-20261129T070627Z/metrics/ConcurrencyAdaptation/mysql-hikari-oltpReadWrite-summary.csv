@@ -1,0 +1,9 @@
+policy,phase,clients,reps,steady_pool,steady_pool_ci95,connection_seconds,connection_seconds_ci95,tps,tps_ci95,response_mean_ms,response_mean_ms_ci95,response_p99_ms,response_p99_ms_ci95,failures
+static-10,0,8,1,10.0000,NaN,135.000,NaN,1266.33,NaN,6.31746,NaN,9.87955,NaN,0
+static-10,1,64,1,10.0000,NaN,150.000,NaN,1495.13,NaN,42.8551,NaN,421.003,NaN,0
+usl-response-time,0,8,1,10.0000,NaN,128.000,NaN,1189.73,NaN,6.72559,NaN,7.08198,NaN,0
+usl-response-time,1,64,1,33.0000,NaN,411.000,NaN,2279.19,NaN,28.0905,NaN,535.822,NaN,0
+genetic,0,8,1,60.7500,NaN,114.000,NaN,1098.00,NaN,7.28851,NaN,6.97549,NaN,0
+genetic,1,64,1,48.1250,NaN,621.000,NaN,2501.12,NaN,25.6015,NaN,350.749,NaN,0
+usl-plateau,0,8,1,10.0000,NaN,128.000,NaN,1215.93,NaN,6.58168,NaN,7.00826,NaN,0
+usl-plateau,1,64,1,63.3750,NaN,739.000,NaN,2622.72,NaN,24.4146,NaN,117.441,NaN,0

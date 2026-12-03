@@ -9,6 +9,7 @@ import com.vladmihalcea.phd.pool.controller.ScalingPolicy;
 import com.vladmihalcea.phd.pool.controller.UslAutoScalingController;
 import com.vladmihalcea.phd.pool.controller.UslPlateauController;
 import com.vladmihalcea.phd.pool.controller.UslResponseTimeController;
+import com.vladmihalcea.phd.pool.flexypool.ClientGate;
 import com.vladmihalcea.phd.pool.flexypool.PolicyConnectionAcquisitionStrategy;
 import com.vladmihalcea.phd.pool.flexypool.PolicyPool;
 import com.vladmihalcea.phd.pool.usl.SizingTarget;
@@ -42,7 +43,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.SplittableRandom;
 import java.util.UUID;
-import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.LongAdder;
 
@@ -56,9 +56,11 @@ import java.util.concurrent.atomic.LongAdder;
  *   <li>{@code steady}: {@code M = usl.profile.steadyClients} (64) for the same number of iterations;</li>
  *   <li>{@code shrinking}: the levels in reverse.</li>
  * </ul>
- * JMH runs a fixed number of threads (the largest level); a gate whose permits follow the current level admits
- * exactly {@code M} of them, and the others wait at the gate, outside the pool, so they are not part of the offered
- * load. The warm-up iterations run at the profile's first level. The pool is wrapped in FlexyPool and sized by the
+ * JMH runs a fixed number of threads (the largest level, or {@code usl.profile.threads}); a fair gate whose permits
+ * follow the current level admits exactly {@code M} of them, and the others wait at the gate, outside the pool, so they
+ * are not part of the offered load. Below the largest level, the gate also orders the clients: a thread that returns its
+ * connection queues again behind the others. At a level equal to the number of threads it orders nothing, and small pools
+ * starve some clients there ({@link ClientGate}); {@code usl.profile.threads} above the largest level avoids that. The warm-up iterations run at the profile's first level. The pool is wrapped in FlexyPool and sized by the
  * {@code policy} every second ({@link PolicyPool}), from a cold start, so the first iterations of each level show
  * the policy adapting and the last ones its steady state.
  *
@@ -100,9 +102,10 @@ public class LoadProfileBenchmark {
                 AbstractBenchmarkTest.resultsName(LoadProfileBenchmark.class) + "-iterations.csv");
     }
 
-    /** The number of threads JMH must run: the largest level of any profile. */
+    /** The number of threads JMH must run: the largest level of any profile, or {@code usl.profile.threads} if larger. */
     static int maxClients() {
-        return Math.max(STEADY_CLIENTS, Collections.max(LEVELS));
+        return Math.max(Integer.getInteger("usl.profile.threads", 0),
+                Math.max(STEADY_CLIENTS, Collections.max(LEVELS)));
     }
 
     /** The load of measurement iteration {@code i} (from 0) of a profile. */
@@ -114,25 +117,6 @@ public class LoadProfileBenchmark {
             case "steady" -> STEADY_CLIENTS;
             default -> throw new IllegalArgumentException("Unknown profile: " + profile);
         };
-    }
-
-    /** A semaphore whose number of permits can be set, so it admits exactly the clients of the current level. */
-    static final class Gate extends Semaphore {
-        private int permits;
-
-        Gate(int permits) {
-            super(permits, true);
-            this.permits = permits;
-        }
-
-        synchronized void setPermits(int target) {
-            if (target > permits) {
-                release(target - permits);
-            } else if (target < permits) {
-                reducePermits(permits - target);
-            }
-            permits = target;
-        }
     }
 
     @State(Scope.Benchmark)
@@ -156,7 +140,7 @@ public class LoadProfileBenchmark {
 
         private Workloads.Prepared prepared;
         private PolicyPool policyPool;
-        private Gate gate;
+        private ClientGate gate;
         private final Recorder response = new Recorder(3);
         private final LongAdder acquisitionNanos = new LongAdder();
         private final LongAdder committed = new LongAdder();
@@ -184,7 +168,7 @@ public class LoadProfileBenchmark {
                             decisions.add(decision);
                         }
                     }, ACQUISITION_TIMEOUT_MILLIS);
-            gate = new Gate(clientsAt(profile, 0));
+            gate = new ClientGate(clientsAt(profile, 0));
         }
 
         @Setup(Level.Iteration)

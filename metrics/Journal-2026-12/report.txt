@@ -1,0 +1,491 @@
+
+=== RQ1: plateau start from the K1 sweeps (10 forks)
+db         family  pool   workload          r2   Nhat  Nmeas      s   Neta    H4
+postgresql dense   hikari readMostly    0.9967   68.9     72   0.18     62  true
+postgresql dense   hikari writeHeavy    0.9958   68.1     80   0.12     62  true
+postgresql dense   hikari longTx        0.9278   38.8     24   3.15     30  true
+postgresql dense   dbcp2  readMostly    0.9976   73.2     80   0.16     66  true
+postgresql dense   dbcp2  writeHeavy    0.9975   72.2     80   0.18     65  true
+postgresql dense   dbcp2  longTx        0.9301   39.2     32   3.14     31  true
+postgresql dense   agroal readMostly    0.9969   68.7     72   0.15     62  true
+postgresql dense   agroal writeHeavy    0.9958   68.1     80   0.13     62  true
+postgresql dense   agroal longTx        0.9278   38.9     28   3.17     31  true
+postgresql dense   hikari oltpReadWrite 0.9972   65.3     72   4.62     47  true
+postgresql dense   hikari oltpReadOnly  0.9980   66.7     80   7.14     43  true
+postgresql dense   dbcp2  oltpReadWrite 0.9972   66.0     58   4.49     48  true
+postgresql dense   dbcp2  oltpReadOnly  0.9979   72.0     96   7.70     45  true
+postgresql dense   agroal oltpReadWrite 0.9974   65.2     72   4.63     47  true
+postgresql dense   agroal oltpReadOnly  0.9980   66.8     80   7.20     43  true
+postgresql dense   hikari tpcc          0.9816   43.5     64   8.52     26  true
+postgresql fixed   hikari readMostly    0.9959   70.1     72   0.22     63  true
+postgresql fixed   hikari writeHeavy    0.9947   69.7     80   0.21     63  true
+postgresql fixed   hikari longTx        0.8590   41.3     28   4.04     31  true
+postgresql fixed   hikari oltpReadWrite 0.9957   66.9     80   4.91     48  true
+mysql      dense   hikari readMostly    0.9962  105.2    128   1.85     87  true
+mysql      dense   hikari writeHeavy    0.9991  103.8    128   1.65     87  true
+mysql      dense   dbcp2  readMostly    0.9967  108.4    128   1.81     90  true
+mysql      dense   dbcp2  writeHeavy    0.9995  105.8    120   1.54     89  true
+mysql      dense   agroal readMostly    0.9964  105.4    128   1.72     88  true
+mysql      dense   agroal writeHeavy    0.9990  103.8    128   1.61     87  true
+mysql      dense   hikari oltpReadWrite 0.9957   71.6     60   4.21     53  true
+mysql      dense   hikari oltpReadOnly  0.9989   82.3    112   7.26     53  true
+mysql      dense   dbcp2  oltpReadWrite 0.9975   76.0    104   4.29     56 false
+mysql      dense   dbcp2  oltpReadOnly  0.9991   87.9    112   7.65     55  true
+mysql      dense   agroal oltpReadWrite 0.9974   75.9    112   4.12     56  true
+mysql      dense   agroal oltpReadOnly  0.9991   85.5    112   7.31     54 false
+mysql      dense   hikari tpcc          0.9796   61.8    112  13.43     30  true
+mysql      default hikari readMostly    0.9963  107.2    128   1.98     88  true
+mysql      default hikari writeHeavy    0.9997  104.0    128   1.87     86  true
+mysql      default hikari oltpReadWrite 0.9994    inf    128    inf    128  true
+mysql      default hikari oltpReadOnly  0.9989   81.6    112   7.22     52  true
+mysql      fixed   hikari readMostly    0.9935  111.4    128   2.27     90  true
+mysql      fixed   hikari writeHeavy    0.9985  107.7    128   1.96     89  true
+mysql      fixed   hikari oltpReadWrite 0.9887   77.0    120   5.45     54  true
+
+db         family  eps     n  H1a  H1a+  H1b  +-3 ratio<bnd minshare
+postgresql dense   0.0100000  16   15    15    2    3   10/16      0.976
+postgresql dense   0.0200000  16   13    13    3    4   10/16      0.962
+postgresql dense   0.0500000  16   16    16    5   11   10/16      0.944
+postgresql dense   0.100000  16   16    16   10   13   13/16      0.901
+postgresql fixed   0.0100000   4    4     4    2    1    2/4       0.987
+postgresql fixed   0.0200000   4    4     4    2    1    2/4       0.978
+postgresql fixed   0.0500000   4    4     4    2    3    2/4       0.952
+postgresql fixed   0.100000   4    4     4    3    3    2/4       0.910
+mysql      default 0.0100000   4    3     3    2    2    1/3       0.921
+mysql      default 0.0200000   4    3     3    2    1    1/3       0.921
+mysql      default 0.0500000   4    3     3    2    2    2/3       0.895
+mysql      default 0.100000   4    3     3    2    3    2/3       0.852
+mysql      dense   0.0100000  13    6     6    5    4    6/13      0.923
+mysql      dense   0.0200000  13    7     7    5    4    6/13      0.913
+mysql      dense   0.0500000  13    9     9    3    4    7/13      0.895
+mysql      dense   0.100000  13   10    10    3    8   10/13      0.852
+mysql      fixed   0.0100000   3    1     1    0    0    0/3       0.924
+mysql      fixed   0.0200000   3    0     0    1    0    0/3       0.917
+mysql      fixed   0.0500000   3    1     1    1    1    1/3       0.890
+mysql      fixed   0.100000   3    2     2    2    1    2/3       0.862
+
+signed size error, fitted - measured (dense curves): median [min, max]
+  mysql      eps 0.0100000 -14.0 [-41, +2]
+  mysql      eps 0.0200000 -20.0 [-48, +4]
+  mysql      eps 0.0500000  -2.0 [-52, +4]
+  mysql      eps 0.100000  -1.0 [-24, +3]
+  postgresql eps 0.0100000  -4.5 [-13, +17]
+  postgresql eps 0.0200000  -2.0 [-12, +15]
+  postgresql eps 0.0500000  +0.0 [-3, +12]
+  postgresql eps 0.100000  +0.5 [-1, +7]
+  curve postgresql readMostly    peak  88839.9 tx/s, fitted N*  68.9, N_eta  61.8, X(N_eta)/X* 0.9945
+  curve postgresql writeHeavy    peak  76410.6 tx/s, fitted N*  68.1, N_eta  61.2, X(N_eta)/X* 0.9947
+  curve postgresql longTx        peak   1061.7 tx/s, fitted N*  38.8, N_eta  30.0, X(N_eta)/X* 0.9872
+  curve postgresql oltpReadWrite peak   2664.1 tx/s, fitted N*  65.3, N_eta  47.0, X(N_eta)/X* 0.9836
+  curve postgresql oltpReadOnly  peak   2739.7 tx/s, fitted N*  66.7, N_eta  42.4, X(N_eta)/X* 0.9778
+  curve postgresql tpcc          peak   1391.0 tx/s, fitted N*  43.5, N_eta  25.9, X(N_eta)/X* 0.9747
+  curve mysql      readMostly    peak  52355.1 tx/s, fitted N* 105.2, N_eta  86.7, X(N_eta)/X* 0.9904
+  curve mysql      writeHeavy    peak  39701.1 tx/s, fitted N* 103.8, N_eta  86.5, X(N_eta)/X* 0.9909
+  curve mysql      oltpReadWrite peak   2799.7 tx/s, fitted N*  71.6, N_eta  52.5, X(N_eta)/X* 0.9846
+  curve mysql      oltpReadOnly  peak   2884.5 tx/s, fitted N*  82.3, N_eta  52.1, X(N_eta)/X* 0.9775
+  curve mysql      tpcc          peak   1055.5 tx/s, fitted N*  61.8, N_eta  29.7, X(N_eta)/X* 0.9649
+
+response-time bound, 128 clients at every size (throughput ratio X(N*)/X(N_eps) vs 1/(1-eps))
+  postgresql readMostly    eps 0.0100000 N_eps  64 N*  72  X-ratio 1.0126 bound 1.0101 false  R-ratio 1.0121 false  p99-ratio 1.168
+  postgresql readMostly    eps 0.0200000 N_eps  60 N*  72  X-ratio 1.0200 bound 1.0204 true   R-ratio 1.0189 true   p99-ratio 1.289
+  postgresql readMostly    eps 0.0500000 N_eps  52 N*  72  X-ratio 1.0508 bound 1.0526 true   R-ratio 1.0483 true   p99-ratio 1.589
+  postgresql readMostly    eps 0.100000 N_eps  44 N*  72  X-ratio 1.0991 bound 1.1111 true   R-ratio 1.0939 true   p99-ratio 1.981
+  postgresql writeHeavy    eps 0.0100000 N_eps  64 N*  80  X-ratio 1.0133 bound 1.0101 false  R-ratio 1.0113 false  p99-ratio 1.377
+  postgresql writeHeavy    eps 0.0200000 N_eps  60 N*  80  X-ratio 1.0223 bound 1.0204 false  R-ratio 1.0198 true   p99-ratio 1.487
+  postgresql writeHeavy    eps 0.0500000 N_eps  52 N*  80  X-ratio 1.0475 bound 1.0526 true   R-ratio 1.0428 true   p99-ratio 1.778
+  postgresql writeHeavy    eps 0.100000 N_eps  44 N*  80  X-ratio 1.0913 bound 1.1111 true   R-ratio 1.0827 true   p99-ratio 2.146
+  postgresql longTx        eps 0.0100000 N_eps  36 N*  28  X-ratio 1.0015 bound 1.0101 true   R-ratio 1.1956 false  p99-ratio 0.650
+  postgresql longTx        eps 0.0200000 N_eps  32 N*  28  X-ratio 1.0005 bound 1.0204 true   R-ratio 1.0984 false  p99-ratio 1.019
+  postgresql longTx        eps 0.0500000 N_eps  24 N*  28  X-ratio 1.0001 bound 1.0526 true   R-ratio 0.8610 true   p99-ratio 0.999
+  postgresql longTx        eps 0.100000 N_eps  20 N*  28  X-ratio 1.0014 bound 1.1111 true   R-ratio 0.7356 true   p99-ratio 0.576
+  postgresql oltpReadWrite eps 0.0100000 N_eps  52 N*  80  X-ratio 1.0071 bound 1.0101 true   R-ratio 0.7716 true   p99-ratio 1.255
+  postgresql oltpReadWrite eps 0.0200000 N_eps  48 N*  80  X-ratio 1.0101 bound 1.0204 true   R-ratio 0.7417 true   p99-ratio 1.172
+  postgresql oltpReadWrite eps 0.0500000 N_eps  40 N*  80  X-ratio 1.0178 bound 1.0526 true   R-ratio 0.6608 true   p99-ratio 1.037
+  postgresql oltpReadWrite eps 0.100000 N_eps  32 N*  80  X-ratio 1.0572 bound 1.1111 true   R-ratio 0.6419 true   p99-ratio 1.352
+  mysql      readMostly    eps 0.0100000 N_eps  96 N* 128  X-ratio 1.0825 bound 1.0101 false  R-ratio 1.0802 false  p99-ratio 3.110
+  mysql      readMostly    eps 0.0200000 N_eps  88 N* 128  X-ratio 1.0899 bound 1.0204 false  R-ratio 1.0860 false  p99-ratio 3.880
+  mysql      readMostly    eps 0.0500000 N_eps  72 N* 128  X-ratio 1.1232 bound 1.0526 false  R-ratio 1.1136 false  p99-ratio 5.639
+  mysql      readMostly    eps 0.100000 N_eps  60 N* 128  X-ratio 1.1598 bound 1.1111 false  R-ratio 1.1420 false  p99-ratio 6.901
+  mysql      writeHeavy    eps 0.0100000 N_eps  96 N* 128  X-ratio 1.0198 bound 1.0101 false  R-ratio 1.0169 false  p99-ratio 4.091
+  mysql      writeHeavy    eps 0.0200000 N_eps  88 N* 128  X-ratio 1.0327 bound 1.0204 false  R-ratio 1.0275 false  p99-ratio 5.184
+  mysql      writeHeavy    eps 0.0500000 N_eps  72 N* 128  X-ratio 1.0658 bound 1.0526 false  R-ratio 1.0529 false  p99-ratio 7.267
+  mysql      writeHeavy    eps 0.100000 N_eps  60 N* 128  X-ratio 1.1014 bound 1.1111 true   R-ratio 1.0770 true   p99-ratio 8.792
+  mysql      oltpReadWrite eps 0.0100000 N_eps  60 N* 120  X-ratio 1.0230 bound 1.0101 false  R-ratio 0.8133 true   p99-ratio 3.980
+  mysql      oltpReadWrite eps 0.0200000 N_eps  56 N* 120  X-ratio 1.0326 bound 1.0204 false  R-ratio 0.7891 true   p99-ratio 4.129
+  mysql      oltpReadWrite eps 0.0500000 N_eps  44 N* 120  X-ratio 1.0394 bound 1.0526 true   R-ratio 0.7009 true   p99-ratio 4.397
+  mysql      oltpReadWrite eps 0.100000 N_eps  32 N* 120  X-ratio 1.0590 bound 1.1111 true   R-ratio 0.5631 true   p99-ratio 3.808
+
+=== RQ2: live runs, clients 8 -> 32 -> 128 -> 64 -> 16, 2 min each
+
+--- postgresql-hikari-tpcc (s68\results\live-pg-s68-20261125T160450Z\metrics\ConcurrencyAdaptation\postgresql-hikari-tpcc-phases.csv)
+policy                       reps      tx/s      +-     pool     +-  X/Xopt  N/Nopt  failures per1000
+genetic                        10    1237.1    84.4     12.8    4.8   0.899   0.460     678.4   0.913
+hill-climb                     10    1284.5    35.4     11.7    1.2   0.934   0.421     654.4   0.848
+pid                            10    1347.2     2.2     41.8    0.0   0.979   1.505      16.2   0.020
+reactive                       10    1022.6    28.3      8.1    0.5   0.743   0.293     840.8   1.369
+static-10                      10    1233.8     4.0      9.8    0.0   0.897   0.353     736.0   0.993
+static-96                      10    1366.1     1.8     65.9    0.0   0.993   2.372      16.8   0.020
+usl-optimum                    10    1375.6     2.7     27.8    1.1   1.000   1.000     347.0   0.420
+usl-plateau                    10    1361.8     3.4     18.6    0.6   0.990   0.668     458.7   0.561
+usl-response-time              10    1362.0    11.3     28.9    6.2   0.990   1.040     283.1   0.346
+usl-response-time@eps:0.01     10    1369.7     2.3     26.4    3.1   0.996   0.949     324.8   0.395
+  H2 (128 and 64 clients): predicted share X(N_eta)/X* = 0.9747, eps 1%: 0.99
+    genetic                      128 cl: X 0.877 N 0.42 (14/33) p99 0.29 | 64 cl: X 0.880 N 0.43 (14/33) p99 0.29
+    hill-climb                   128 cl: X 0.910 N 0.38 (12/33) p99 0.19 | 64 cl: X 0.912 N 0.38 (12/33) p99 0.19
+    pid                          128 cl: X 0.973 N 2.93 (96/33) p99 4.04 | 64 cl: X 0.994 N 1.78 (58/33) p99 2.05
+    reactive                     128 cl: X 0.834 N 0.28 (9/33) p99 0.12 | 64 cl: X 0.920 N 0.38 (12/33) p99 0.19
+    static-10                    128 cl: X 0.866 N 0.31 (10/33) p99 0.14 | 64 cl: X 0.866 N 0.31 (10/33) p99 0.14
+    static-96                    128 cl: X 0.975 N 2.93 (96/33) p99 4.00 | 64 cl: X 0.996 N 2.94 (96/33) p99 2.06
+    usl-plateau                  128 cl: X 0.982 N 0.64 (21/33) p99 0.49 | 64 cl: X 0.984 N 0.63 (21/33) p99 0.48
+    usl-response-time            128 cl: X 0.971 N 1.16 (38/33) p99 1.81 | 64 cl: X 0.990 N 1.34 (44/33) p99 1.26
+    usl-response-time@eps:0.01   128 cl: X 0.995 N 0.96 (32/33) p99 1.26 | 64 cl: X 0.997 N 1.09 (36/33) p99 1.02
+
+--- mysql-hikari-tpcc (s68\results\live-mysql-s68-20261202T005311Z\metrics\ConcurrencyAdaptation\mysql-hikari-tpcc-phases.csv)
+policy                       reps      tx/s      +-     pool     +-  X/Xopt  N/Nopt  failures per1000
+genetic                        10     879.7    42.4     19.0    5.6   0.939   0.300     641.9   1.215
+hill-climb                     10     857.4    18.3     12.1    1.5   0.915   0.191     777.8   1.510
+pid                            10     928.7     4.4     41.8    0.0   0.991   0.663      37.3   0.067
+reactive                       10     789.8    36.1     11.5    1.4   0.843   0.181     832.5   1.754
+static-10                      10     834.9     4.2      9.8    0.0   0.891   0.155     870.4   1.735
+static-96                      10     940.4     3.4     65.9    0.0   1.003   1.045      40.8   0.072
+usl-optimum                    10     937.3     4.3     63.1    6.3   1.000   1.000      58.0   0.103
+usl-plateau                    10     926.3     4.4     20.3    2.0   0.988   0.322     519.2   0.933
+usl-response-time              10     934.8     6.7     29.6    4.6   0.997   0.469     364.5   0.649
+usl-response-time@eps:0.01     10     938.2     3.1     34.1    4.8   1.001   0.541     272.4   0.484
+  H2 (128 and 64 clients): predicted share X(N_eta)/X* = 0.9649, eps 1%: 0.99
+    genetic                      128 cl: X 0.924 N 0.24 (22/92) p99 0.22 | 64 cl: X 0.932 N 0.28 (26/93) p99 0.45
+    hill-climb                   128 cl: X 0.901 N 0.14 (13/92) p99 0.11 | 64 cl: X 0.922 N 0.16 (15/93) p99 0.21
+    pid                          128 cl: X 1.002 N 1.04 (96/92) p99 1.01 | 64 cl: X 1.001 N 0.63 (58/93) p99 0.99
+    reactive                     128 cl: X 0.900 N 0.14 (13/92) p99 0.10 | 64 cl: X 0.969 N 0.19 (18/93) p99 0.24
+    static-10                    128 cl: X 0.852 N 0.11 (10/92) p99 0.09 | 64 cl: X 0.862 N 0.11 (10/93) p99 0.14
+    static-96                    128 cl: X 1.005 N 1.04 (96/92) p99 1.02 | 64 cl: X 1.001 N 1.04 (96/93) p99 1.01
+    usl-plateau                  128 cl: X 0.975 N 0.26 (24/92) p99 0.25 | 64 cl: X 0.993 N 0.32 (30/93) p99 0.47
+    usl-response-time            128 cl: X 0.984 N 0.43 (40/92) p99 0.62 | 64 cl: X 0.993 N 0.54 (50/93) p99 0.70
+    usl-response-time@eps:0.01   128 cl: X 1.001 N 0.55 (51/92) p99 0.69 | 64 cl: X 0.993 N 0.62 (58/93) p99 0.82
+
+--- postgresql-hikari-oltpReadWrite (s68\results\live-pg-s68-20261125T160450Z\metrics\ConcurrencyAdaptation\postgresql-hikari-oltpReadWrite-phases.csv)
+policy                       reps      tx/s      +-     pool     +-  X/Xopt  N/Nopt  failures per1000
+genetic                        10    1667.8   244.9     13.4    5.6   0.745   0.299     526.4   0.526
+hill-climb                     10    1767.8    26.1     13.3    0.7   0.790   0.298      12.4   0.012
+pid                            10    2188.1     3.2     41.8    0.0   0.977   0.936       0.0   0.000
+reactive                       10    1300.3    82.4     16.1    6.4   0.581   0.359     801.7   1.027
+static-10                      10    1609.8     2.1      9.8    0.0   0.719   0.219     580.9   0.601
+static-96                      10    2250.8     2.3     65.9    0.0   1.005   1.475       0.0   0.000
+usl-optimum                    10    2238.5     2.6     44.7    1.0   1.000   1.000       0.0   0.000
+usl-plateau                    10    2230.0     1.4     29.2    0.4   0.996   0.655       1.2   0.001
+usl-response-time              10    2206.6    24.2     27.5    1.4   0.986   0.616       1.6   0.001
+usl-response-time@eps:0.01     10    2236.3     2.7     32.6    0.6   0.999   0.729       0.2   0.000
+  H2 (128 and 64 clients): predicted share X(N_eta)/X* = 0.9836, eps 1%: 0.99
+    genetic                      128 cl: X 0.670 N 0.25 (15/61) p99 0.50 | 64 cl: X 0.669 N 0.25 (15/61) p99 2.07
+    hill-climb                   128 cl: X 0.697 N 0.24 (14/61) p99 2.63 | 64 cl: X 0.697 N 0.24 (14/61) p99 13.27
+    pid                          128 cl: X 1.005 N 1.58 (96/61) p99 0.60 | 64 cl: X 0.996 N 0.96 (58/61) p99 1.24
+    reactive                     128 cl: X 0.541 N 0.13 (8/61) p99 0.01 | 64 cl: X 0.809 N 0.57 (34/61) p99 0.37
+    static-10                    128 cl: X 0.621 N 0.16 (10/61) p99 0.01 | 64 cl: X 0.621 N 0.16 (10/61) p99 0.10
+    static-96                    128 cl: X 1.005 N 1.58 (96/61) p99 0.59 | 64 cl: X 1.003 N 1.58 (96/61) p99 0.38
+    usl-plateau                  128 cl: X 0.990 N 0.70 (43/61) p99 0.98 | 64 cl: X 0.989 N 0.70 (43/61) p99 3.49
+    usl-response-time            128 cl: X 0.965 N 0.58 (35/61) p99 1.16 | 64 cl: X 0.964 N 0.58 (35/61) p99 4.92
+    usl-response-time@eps:0.01   128 cl: X 0.994 N 0.81 (49/61) p99 1.02 | 64 cl: X 0.993 N 0.81 (49/61) p99 2.85
+
+--- mysql-hikari-oltpReadWrite (s68\results\live-mysql-s68-20261202T005311Z\metrics\ConcurrencyAdaptation\mysql-hikari-oltpReadWrite-phases.csv)
+policy                       reps      tx/s      +-     pool     +-  X/Xopt  N/Nopt  failures per1000
+genetic                         7    1707.9   378.1     16.8    8.2   0.758   0.320     316.3   0.309
+hill-climb                      7    1705.0   312.9     14.6    5.3   0.756   0.278     223.6   0.219
+pid                             7    2222.8     8.7     41.8    0.0   0.986   0.795       0.0   0.000
+reactive                        7    1404.1    48.3     26.0    0.7   0.623   0.494     626.7   0.743
+static-10                       7    1444.2     7.1      9.8    0.0   0.641   0.186     426.6   0.492
+static-96                       7    2278.5    10.0     65.9    0.0   1.011   1.252       0.0   0.000
+usl-optimum                     7    2254.4    13.2     52.6    6.6   1.000   1.000       0.0   0.000
+usl-plateau                     7    2230.4    24.2     34.3    3.4   0.989   0.651       0.0   0.000
+usl-response-time               7    2241.1    29.2     38.5    6.5   0.994   0.731       0.0   0.000
+usl-response-time@eps:0.01      7    2255.4    26.6     41.1    5.5   1.000   0.780       0.0   0.000
+  H2 (128 and 64 clients): predicted share X(N_eta)/X* = 0.9846, eps 1%: 0.99
+    genetic                      128 cl: X 0.682 N 0.28 (21/73) p99 0.74 | 64 cl: X 0.691 N 0.28 (22/78) p99 6.60
+    hill-climb                   128 cl: X 0.666 N 0.22 (16/73) p99 0.39 | 64 cl: X 0.683 N 0.24 (19/78) p99 5.05
+    pid                          128 cl: X 1.028 N 1.31 (96/73) p99 0.59 | 64 cl: X 0.992 N 0.75 (58/78) p99 2.98
+    reactive                     128 cl: X 0.524 N 0.13 (10/73) p99 0.01 | 64 cl: X 0.983 N 0.82 (64/78) p99 1.81
+    static-10                    128 cl: X 0.544 N 0.14 (10/73) p99 0.01 | 64 cl: X 0.528 N 0.13 (10/78) p99 0.36
+    static-96                    128 cl: X 1.031 N 1.31 (96/73) p99 0.59 | 64 cl: X 0.995 N 1.24 (96/78) p99 0.97
+    usl-plateau                  128 cl: X 0.968 N 0.73 (53/73) p99 1.37 | 64 cl: X 0.983 N 0.81 (63/78) p99 3.78
+    usl-response-time            128 cl: X 0.985 N 0.88 (64/73) p99 1.17 | 64 cl: X 0.983 N 0.89 (69/78) p99 3.22
+    usl-response-time@eps:0.01   128 cl: X 1.006 N 0.95 (70/73) p99 1.07 | 64 cl: X 1.001 N 0.99 (77/78) p99 0.89
+
+--- postgresql-dbcp2-tpcc (s68\results\live-pools-pg-s68-20261125T020733Z\metrics\ConcurrencyAdaptation\postgresql-dbcp2-tpcc-phases.csv)
+policy                       reps      tx/s      +-     pool     +-  X/Xopt  N/Nopt  failures per1000
+genetic                        10    1246.0    88.2     16.9    8.6     nan     nan     584.6   0.781
+static-10                      10    1215.8     3.0      9.6    0.0     nan     nan     681.3   0.933
+usl-plateau                    10    1348.7     5.3     18.8    1.5     nan     nan     444.0   0.548
+usl-response-time              10    1350.1     5.5     21.2    3.3     nan     nan     406.0   0.501
+
+--- postgresql-agroal-tpcc (s68\results\live-pools-pg-s68-20261125T020733Z\metrics\ConcurrencyAdaptation\postgresql-agroal-tpcc-phases.csv)
+policy                       reps      tx/s      +-     pool     +-  X/Xopt  N/Nopt  failures per1000
+genetic                        10    1278.5    47.3     16.2    4.1     nan     nan     657.9   0.857
+static-10                      10    1232.3     3.0     10.0    0.0     nan     nan     770.7   1.041
+usl-plateau                    10    1360.9     3.4     19.2    0.4     nan     nan     502.1   0.615
+usl-response-time              10    1367.4     3.1     29.8    5.3     nan     nan     357.0   0.435
+
+--- mysql-dbcp2-tpcc (s68\results\live-pools-mysql-s68-20261201T104821Z\metrics\ConcurrencyAdaptation\mysql-dbcp2-tpcc-phases.csv)
+policy                       reps      tx/s      +-     pool     +-  X/Xopt  N/Nopt  failures per1000
+genetic                        10     854.3    44.6     16.5    6.7     nan     nan     675.0   1.315
+static-10                      10     821.4     4.5      9.6    0.0     nan     nan     809.3   1.639
+usl-plateau                    10     917.7     6.1     23.2    2.4     nan     nan     476.4   0.864
+usl-response-time              10     915.5     5.7     22.3    4.9     nan     nan     482.4   0.877
+
+--- mysql-agroal-tpcc (s68\results\live-pools-mysql-s68-20261201T104821Z\metrics\ConcurrencyAdaptation\mysql-agroal-tpcc-phases.csv)
+policy                       reps      tx/s      +-     pool     +-  X/Xopt  N/Nopt  failures per1000
+genetic                        10     845.6    44.9     17.0    4.4     nan     nan     781.0   1.537
+static-10                      10     826.6     3.2     10.0    0.0     nan     nan     845.3   1.701
+usl-plateau                    10     921.5     4.6     23.2    3.3     nan     nan     496.6   0.897
+usl-response-time              10     927.5    11.4     30.0    5.3     nan     nan     425.5   0.764
+
+=== RQ3: instances sharing one database (max_connections 200), 1..6 instances
+
+--- postgresql readMostly (columns: tx/s, failed acquisitions, open connections, min instance tx/s)
+inst static-10(static-10)           static-neta(static-63)         static-nstar(static-69)        usl-optimum(usl-optimum)       usl-response-time(usl-response-time)
+1       23480       0   10   23480      88369       0   63   88369      90111       0   69   90111      90299       0   65   90299      87934       0   59   87934   
+2       51053       0   20   25456      84960       0  126   42377      84847       0  138   42332      84767       0  128   42187      86086       0  116   42009   
+3       68819       0   30   22864      78029       0  189   25903      77944       0  200   25338      77763       0  194   25828      78377       0  188   24662   
+4       78777       0   40   19611      77203       0  200    4222      78038     128  200       0      77319       0  200    2440      77371       0  200    4234   
+5       84052       0   50   16705      77203     128  200       0      78053     256  200       0      77336     128  200       0      77379     128  200       0   
+6       87511       0   60   14484      77182     256  200       0      78052     384  200       0      77361     256  200       0      77407     256  200       0   
+
+--- postgresql oltpReadWrite (columns: tx/s, failed acquisitions, open connections, min instance tx/s)
+inst static-10(static-10)           static-neta(static-48)         static-nstar(static-67)        usl-optimum(usl-optimum)       usl-response-time(usl-response-time)
+1        1664      38   10    1664       2646       0   48    2646       2675       0   67    2675       2675       0   65    2675       2638       0   46    2638   
+2        2148       8   20    1073       2682       0   96    1341       2682       0  134    1341       2681       0  129    1340       2680       0  125    1303   
+3        2472      33   30     822       2684       0  144     894       2684       0  200     894       2684       0  194     894       2684       0  194     894   
+4        2632     132   40     657       2685       0  192     671       2684     128  200       0       2685      86  200      81       2685      86  200      81   
+5        2652     189   50     530       2685      69  200     107       2681     256  200       0       2684     206  200       0       2685     206  200       0   
+6        2667     247   60     444       2685     196  200       0       2684     384  200       0       2685     335  200       0       2685     332  200       0   
+
+--- mysql readMostly (columns: tx/s, failed acquisitions, open connections, min instance tx/s)
+inst static-10(static-10)           static-neta(static-73)         static-nstar(static-83)        usl-optimum(usl-optimum)       usl-response-time(usl-response-time)
+1       14188       0   10   14188      45894       0   73   45894      45923       0   83   45923      45904       0   65   45904      45939       0   65   45939   
+2       26284       0   20   13119      52165       0  146   26052      52123       0  166   26018      52008       0  128   25756      52086       0  130   25995   
+3       35028       0   30   11624      51202       0  200   15172      51620       0  200   10815      51126       0  194   16986      51016       0  194   16951   
+4       39958       0   40    9947      51223     128  200       0      51530     128  200       0      50931       1  200    1631      50879       2  200    1366   
+5       43157       0   50    8597      51261     256  200       0      51629     256  200       0      50862     129  200       0      50831     132  200       0   
+6       45253       0   60    7489      51291     384  200       0      51674     384  200       0      50905     257  200       0      50873     258  200       0   
+
+--- mysql oltpReadWrite (columns: tx/s, failed acquisitions, open connections, min instance tx/s)
+inst static-10(static-10)           static-neta(static-46)         static-nstar(static-57)        usl-optimum(usl-optimum)       usl-response-time(usl-response-time)
+1        1490      25   10    1490       2724       0   46    2724       2753       0   57    2753       2811       0   64    2811       2710       0   48    2710   
+2        2200      25   20    1099       2828       0   92    1413       2851       0  114    1425       2838       0  128    1410       2837       0  126    1385   
+3        2474      23   30     823       2834       0  138     944       2839       0  171     946       2840       0  193     947       2846       0  194     949   
+4        2645      26   40     660       2852       0  184     713       2829       1  200     410       2824      61  200     125       2824      77  200      84   
+5        2738      37   50     547       2810      14  200     225       2828     128  200       0       2837     173  200      13       2806     199  200       0   
+6        2725      61   60     454       2834     143  200       0       2841     257  200       0       2826     293  199       2       2851     326  200       0   
+
+=== RQ4: drift (TPC-C, 64 clients)
+
+--- postgresql
+  usl-plateau                        ph 0 cl   64 pool   24.9 tx/s   1435.8 +-    2.7  R   39.17 ms  p99   144.22 ms  fail 2327
+  usl-response-time@drift:rescale    ph 0 cl   64 pool   23.0 tx/s   1433.2 +-    6.1  R   37.11 ms  p99   119.51 ms  fail 3242
+  usl-plateau@drift:rescale          ph 0 cl   64 pool   24.8 tx/s   1435.2 +-    2.4  R   38.95 ms  p99   142.09 ms  fail 2431
+  usl-response-time                  ph 0 cl   64 pool   23.5 tx/s   1432.6 +-   10.4  R   36.97 ms  p99   123.48 ms  fail 3304
+
+--- mysql
+  usl-plateau                        ph 0 cl   64 pool   47.3 tx/s    990.5 +-    7.5  R   57.37 ms  p99   219.54 ms  fail 2136
+  usl-response-time@drift:rescale    ph 0 cl   64 pool   28.7 tx/s    977.0 +-   11.9  R   48.49 ms  p99   126.87 ms  fail 4961
+  usl-plateau@drift:rescale          ph 0 cl   64 pool   58.4 tx/s    992.0 +-    5.8  R   60.62 ms  p99   256.99 ms  fail 1156
+  usl-response-time                  ph 0 cl   64 pool   30.0 tx/s    978.1 +-   13.2  R   48.47 ms  p99   135.39 ms  fail 4943
+
+=== H5/K7: open arrivals, pool capped at N*, N_eta, N_0.05 (mean over reps)
+
+--- postgresql readMostly
+  cap       N  load      tx/s    util     R ms   p99 ms  p999 ms   fail   h5med  h5bias  dl-win
+  n005     50  0.30   27195.6   0.222    0.415    0.620    1.398      0   0.078   0.079      53
+  n005     50  0.50   45328.8   0.377    0.426    0.609    2.501      0   0.035   0.036      36
+  n005     50  0.70   63464.3   0.586    0.482    0.883    5.317      0     nan     nan       0
+  n005     50  0.80   72538.5   0.736    0.555    1.346    9.640      0     nan     nan       0
+  n005     50  0.90   81597.0   0.958    1.182    7.963   18.810      0     nan     nan       0
+  n005     50  0.95   82284.8   0.988  241.376  733.164 1209.219      0     nan     nan       0
+  neta     63  0.30   27199.7   0.176    0.414    0.618    1.232      0   0.077   0.078      55
+  neta     63  0.50   45318.6   0.300    0.426    0.610    2.175      0   0.038   0.039      38
+  neta     63  0.70   63460.8   0.466    0.478    0.865    3.849      0     nan     nan       0
+  neta     63  0.80   72557.4   0.595    0.547    1.259    7.945      0     nan     nan       0
+  neta     63  0.90   81604.1   0.815    0.723    2.441   11.525      0     nan     nan       0
+  neta     63  0.95   86130.4   0.948    1.284    8.711   19.562      0     nan     nan       0
+  nstar    69  0.30   27197.4   0.162    0.416    0.622    1.381      0   0.080   0.082      53
+  nstar    69  0.50   45354.6   0.274    0.425    0.609    2.259      0   0.037   0.038      37
+  nstar    69  0.70   63472.6   0.426    0.479    0.867    3.965      0     nan     nan       0
+  nstar    69  0.80   72558.4   0.544    0.541    1.239    5.788      0     nan     nan       0
+  nstar    69  0.90   81611.1   0.766    0.711    2.373    9.408      0     nan     nan       0
+  nstar    69  0.95   86135.1   0.908    1.038    6.674   17.804      0     nan     nan       0
+
+--- postgresql oltpReadWrite
+  cap       N  load      tx/s    util     R ms   p99 ms  p999 ms   fail   h5med  h5bias  dl-win
+  n005     39  0.30     809.2   0.111    5.348    6.350    8.546      0   0.117   0.118      60
+  n005     39  0.50    1348.8   0.206    5.955    7.646   12.554      0   0.024   0.025      60
+  n005     39  0.70    1887.8   0.335    6.939   10.292   16.384      0   0.044  -0.043      59
+  n005     39  0.80    2156.9   0.437    7.936   13.531   24.259      0   0.060  -0.060      56
+  n005     39  0.90    2429.8   0.617   10.182   21.420   34.628      0   0.068  -0.067      12
+  n005     39  0.95    2565.6   0.797   15.996   53.346   65.379      0     nan     nan       0
+  neta     49  0.30     810.1   0.088    5.350    6.359    9.517      0   0.117   0.118      60
+  neta     49  0.50    1346.0   0.163    5.952    7.623   12.526      0   0.025   0.025      60
+  neta     49  0.70    1887.2   0.267    6.942   10.283   16.064      0   0.043  -0.043      59
+  neta     49  0.80    2159.0   0.348    7.915   13.195   22.003      0   0.061  -0.060      59
+  neta     49  0.90    2425.4   0.497   10.120   20.932   29.177      0   0.059  -0.058      40
+  neta     49  0.95    2562.1   0.670   13.814   35.470   44.276      0   0.054  -0.054       6
+  nstar    70  0.30     809.7   0.062    5.346    6.363    9.076      0   0.117   0.118      60
+  nstar    70  0.50    1348.7   0.114    5.948    7.624   10.448      0   0.024   0.025      60
+  nstar    70  0.70    1889.8   0.187    6.942   10.247   13.767      0   0.043  -0.043      60
+  nstar    70  0.80    2158.2   0.243    7.901   13.283   19.168      0   0.061  -0.060      59
+  nstar    70  0.90    2431.5   0.355   10.228   21.481   27.501      0   0.053  -0.051      58
+  nstar    70  0.95    2563.3   0.507   14.124   34.470   40.272      0   0.037  -0.036      32
+
+--- mysql readMostly
+  cap       N  load      tx/s    util     R ms   p99 ms  p999 ms   fail   h5med  h5bias  dl-win
+  n005     57  0.30   14339.4   0.191    0.888    1.160   37.446      0   0.104   0.104      59
+  n005     57  0.50   23892.1   0.344    0.900    1.606   16.287      0   0.070   0.071      48
+  n005     57  0.70   33446.7   0.550    1.109    7.938   24.332      0   0.047   0.047      25
+  n005     57  0.80   38229.1   0.719    2.258   27.634   53.204      0     nan     nan       0
+  n005     57  0.90   43006.8   0.963   16.755   92.282  146.151      0     nan     nan       0
+  n005     57  0.95   43370.2   0.990  454.960 1370.907 1833.122      0     nan     nan       0
+  neta     73  0.30   14331.9   0.149    0.762    1.143    1.922      0   0.104   0.106      59
+  neta     73  0.50   23889.5   0.267    0.822    1.409    2.791      0   0.068   0.069      52
+  neta     73  0.70   33470.2   0.430    0.945    1.835    3.243      0   0.048   0.048      40
+  neta     73  0.80   38241.7   0.565    1.089    2.417    3.990      0   0.055   0.055      10
+  neta     73  0.90   42995.4   0.813    1.480    4.002    6.420      0     nan     nan       0
+  neta     73  0.95   45399.8   0.959    3.168   14.815   27.024      0     nan     nan       0
+  nstar    83  0.30   14325.8   0.131    0.762    1.144    2.028      0   0.104   0.106      59
+  nstar    83  0.50   23894.5   0.236    0.825    1.417    2.932      0   0.071   0.071      52
+  nstar    83  0.70   33455.6   0.378    0.945    1.831    3.280      0   0.048   0.048      43
+  nstar    83  0.80   38224.6   0.497    1.089    2.413    4.009      0   0.056   0.056      27
+  nstar    83  0.90   43014.3   0.739    1.479    4.084    6.201      0     nan     nan       0
+  nstar    83  0.95   45399.2   0.898    4.644   40.785   82.227      0     nan     nan       0
+
+--- mysql oltpReadWrite
+  cap       N  load      tx/s    util     R ms   p99 ms  p999 ms   fail   h5med  h5bias  dl-win
+  n005     52  0.30     843.0   0.109    7.057   31.708  136.908      0   0.105   0.115      58
+  n005     52  0.50    1399.3   0.192    7.457   21.733   66.322      0   0.019   0.019      59
+  n005     52  0.70    1956.6   0.345   13.621  129.194  168.114      0   0.039  -0.038      54
+  n005     52  0.80    2236.4   0.484   36.396  346.131  407.160      0   0.056  -0.055      49
+  n005     52  0.90    2512.8   0.689  108.763  495.334  695.081      0   0.068  -0.067      17
+  n005     52  0.95    2652.7   0.871  203.316  711.275 1131.885      0     nan     nan       1
+  neta     66  0.30     838.3   0.081    6.515   16.239   67.363      0   0.105   0.110      59
+  neta     66  0.50    1397.5   0.158    8.629   76.584  122.842      0   0.020   0.020      58
+  neta     66  0.70    1960.4   0.259    9.873   65.885   98.445      0   0.039  -0.039      58
+  neta     66  0.80    2238.9   0.382   23.744  274.243  350.316      0   0.057  -0.056      52
+  neta     66  0.90    2516.0   0.533   41.412  323.533  369.374      0   0.064  -0.063      44
+  neta     66  0.95    2651.3   0.781  283.675  868.257 1277.549      0   0.060  -0.060      14
+  nstar    96  0.30     841.1   0.059    6.814   30.500   93.635      0   0.105   0.118      59
+  nstar    96  0.50    1399.7   0.108    7.614   33.966   73.814      0   0.020   0.021      59
+  nstar    96  0.70    1960.8   0.187   10.760   57.994   90.956      0   0.039  -0.038      58
+  nstar    96  0.80    2234.7   0.251   15.245  152.938  202.727      0   0.057  -0.056      57
+  nstar    96  0.90    2520.9   0.420   36.270  283.976  331.932      0   0.062  -0.060      47
+  nstar    96  0.95    2653.1   0.539   57.552  319.332  392.043      0   0.056  -0.055      41
+
+=== L4: load profiles (JMH, 10 forks), mean over iterations and forks
+
+--- postgresql
+  oltpReadWrite increasing genetic                      tx/s   1844.6 pool   26.0 busy   14.8 p99   371.26 ms fail    2.2
+  oltpReadWrite increasing pid                          tx/s   2194.8 pool   41.9 busy   40.5 p99   102.07 ms fail    0.0
+  oltpReadWrite increasing static-10                    tx/s   1610.0 pool   10.0 busy    9.6 p99    27.49 ms fail   25.5
+  oltpReadWrite increasing static-96                    tx/s   2248.1 pool   96.0 busy   42.4 p99    95.83 ms fail    0.0
+  oltpReadWrite increasing usl-optimum                  tx/s   2202.5 pool   51.5 busy   32.8 p99   148.75 ms fail    0.0
+  oltpReadWrite increasing usl-plateau                  tx/s   2232.9 pool   35.7 busy   29.2 p99   173.05 ms fail    0.0
+  oltpReadWrite increasing usl-response-time            tx/s   2202.9 pool   36.5 busy   31.4 p99   235.26 ms fail    0.0
+  oltpReadWrite increasing usl-response-time@eps:0.01   tx/s   2240.7 pool   39.7 busy   34.6 p99   154.19 ms fail    0.0
+  oltpReadWrite shrinking  genetic                      tx/s   2200.7 pool   36.0 busy   25.6 p99   195.29 ms fail    0.1
+  oltpReadWrite shrinking  pid                          tx/s   2200.8 pool   47.1 busy   42.0 p99    98.06 ms fail    0.0
+  oltpReadWrite shrinking  static-10                    tx/s   1597.2 pool   10.0 busy    9.6 p99    27.11 ms fail   27.2
+  oltpReadWrite shrinking  static-96                    tx/s   2256.4 pool   96.0 busy   43.5 p99    92.22 ms fail    0.0
+  oltpReadWrite shrinking  usl-optimum                  tx/s   2239.4 pool   68.7 busy   39.1 p99   137.01 ms fail    0.0
+  oltpReadWrite shrinking  usl-plateau                  tx/s   2242.5 pool   33.5 busy   30.7 p99   147.39 ms fail    0.0
+  oltpReadWrite shrinking  usl-response-time            tx/s   2245.5 pool   35.0 busy   31.1 p99   165.04 ms fail    0.0
+  oltpReadWrite shrinking  usl-response-time@eps:0.01   tx/s   2249.0 pool   36.3 busy   32.3 p99   154.96 ms fail    0.0
+  oltpReadWrite steady     genetic                      tx/s   2538.3 pool   39.8 busy   38.0 p99    50.46 ms fail    0.0
+  oltpReadWrite steady     pid                          tx/s   2664.8 pool   59.0 busy   58.4 p99    32.75 ms fail    0.0
+  oltpReadWrite steady     static-10                    tx/s   1644.4 pool   10.0 busy   10.0 p99    73.99 ms fail    0.0
+  oltpReadWrite steady     static-96                    tx/s   2672.6 pool   96.0 busy   63.8 p99    27.11 ms fail    0.0
+  oltpReadWrite steady     usl-optimum                  tx/s   2672.5 pool   72.4 busy   63.8 p99    27.13 ms fail    0.0
+  oltpReadWrite steady     usl-plateau                  tx/s   2644.4 pool   49.1 busy   48.3 p99    37.39 ms fail    0.0
+  oltpReadWrite steady     usl-response-time            tx/s   2639.5 pool   45.3 busy   45.0 p99    39.54 ms fail    0.0
+  oltpReadWrite steady     usl-response-time@eps:0.01   tx/s   2642.3 pool   49.1 busy   47.6 p99    37.76 ms fail    0.0
+  tpcc          increasing genetic                      tx/s   1316.8 pool   25.4 busy   15.0 p99    70.13 ms fail   25.2
+  tpcc          increasing pid                          tx/s   1336.1 pool   41.5 busy   40.6 p99   295.70 ms fail    0.3
+  tpcc          increasing static-10                    tx/s   1214.8 pool   10.0 busy    9.6 p99    51.56 ms fail   31.3
+  tpcc          increasing static-96                    tx/s   1356.4 pool   96.0 busy   42.4 p99   304.91 ms fail    0.4
+  tpcc          increasing usl-optimum                  tx/s   1351.2 pool   46.6 busy   29.1 p99   182.02 ms fail   12.6
+  tpcc          increasing usl-plateau                  tx/s   1350.0 pool   21.7 busy   16.5 p99    76.44 ms fail   23.3
+  tpcc          increasing usl-response-time            tx/s   1345.5 pool   33.7 busy   28.6 p99   191.04 ms fail   18.7
+  tpcc          increasing usl-response-time@eps:0.01   tx/s   1357.0 pool   34.9 busy   30.2 p99   203.39 ms fail   12.1
+  tpcc          shrinking  genetic                      tx/s   1360.8 pool   22.7 busy   18.2 p99    87.31 ms fail   21.7
+  tpcc          shrinking  pid                          tx/s   1351.5 pool   46.5 busy   41.8 p99   289.43 ms fail    0.4
+  tpcc          shrinking  static-10                    tx/s   1231.8 pool   10.0 busy    9.6 p99    46.87 ms fail   31.8
+  tpcc          shrinking  static-96                    tx/s   1357.2 pool   96.0 busy   43.3 p99   299.53 ms fail    0.6
+  tpcc          shrinking  usl-optimum                  tx/s   1366.8 pool   56.8 busy   32.3 p99   203.09 ms fail   10.1
+  tpcc          shrinking  usl-plateau                  tx/s   1364.8 pool   26.2 busy   24.2 p99   137.34 ms fail   16.4
+  tpcc          shrinking  usl-response-time            tx/s   1370.3 pool   30.2 busy   25.7 p99   142.70 ms fail   18.2
+  tpcc          shrinking  usl-response-time@eps:0.01   tx/s   1364.6 pool   30.2 busy   25.7 p99   144.31 ms fail   18.1
+  tpcc          steady     genetic                      tx/s   1376.3 pool   27.2 busy   25.0 p99   173.54 ms fail    0.0
+  tpcc          steady     pid                          tx/s   1433.1 pool   58.7 busy   58.0 p99   383.21 ms fail    0.0
+  tpcc          steady     static-10                    tx/s   1251.2 pool   10.0 busy   10.0 p99   115.10 ms fail    0.0
+  tpcc          steady     static-96                    tx/s   1431.6 pool   96.0 busy   63.4 p99   419.55 ms fail    0.0
+  tpcc          steady     usl-optimum                  tx/s   1425.0 pool   69.7 busy   57.0 p99   381.84 ms fail    0.0
+  tpcc          steady     usl-plateau                  tx/s   1414.8 pool   24.9 busy   24.5 p99   153.72 ms fail    0.0
+  tpcc          steady     usl-response-time            tx/s   1417.7 pool   33.8 busy   33.5 p99   220.85 ms fail    0.0
+  tpcc          steady     usl-response-time@eps:0.01   tx/s   1416.9 pool   24.6 busy   24.4 p99   157.91 ms fail    0.0
+
+--- mysql
+  oltpReadWrite increasing genetic                      tx/s   2004.1 pool   33.8 busy   20.8 p99   214.63 ms fail    1.5
+  oltpReadWrite increasing pid                          tx/s   2225.5 pool   41.2 busy   40.3 p99   113.79 ms fail    0.0
+  oltpReadWrite increasing static-10                    tx/s   1455.0 pool   10.0 busy    9.6 p99    35.96 ms fail   19.8
+  oltpReadWrite increasing static-96                    tx/s   2269.9 pool   96.0 busy   42.3 p99   106.86 ms fail    0.0
+  oltpReadWrite increasing usl-optimum                  tx/s   2195.3 pool   57.0 busy   33.3 p99   205.63 ms fail    0.0
+  oltpReadWrite increasing usl-plateau                  tx/s   2180.2 pool   33.1 busy   27.2 p99   249.01 ms fail    0.0
+  oltpReadWrite increasing usl-response-time            tx/s   2235.7 pool   40.7 busy   35.7 p99   181.70 ms fail    0.0
+  oltpReadWrite increasing usl-response-time@eps:0.01   tx/s   2248.1 pool   42.9 busy   37.4 p99   168.61 ms fail    0.0
+  oltpReadWrite shrinking  genetic                      tx/s   2200.9 pool   43.2 busy   29.0 p99   234.60 ms fail    0.0
+  oltpReadWrite shrinking  pid                          tx/s   2223.7 pool   47.0 busy   42.0 p99   105.64 ms fail    0.0
+  oltpReadWrite shrinking  static-10                    tx/s   1447.5 pool   10.0 busy    9.6 p99    35.88 ms fail   20.6
+  oltpReadWrite shrinking  static-96                    tx/s   2267.5 pool   96.0 busy   43.4 p99   103.92 ms fail    0.0
+  oltpReadWrite shrinking  usl-optimum                  tx/s   2244.9 pool   69.6 busy   39.0 p99   156.30 ms fail    0.0
+  oltpReadWrite shrinking  usl-plateau                  tx/s   2268.6 pool   39.8 busy   35.8 p99   189.38 ms fail    0.0
+  oltpReadWrite shrinking  usl-response-time            tx/s   2254.3 pool   39.8 busy   35.0 p99   194.80 ms fail    0.0
+  oltpReadWrite shrinking  usl-response-time@eps:0.01   tx/s   2252.0 pool   40.4 busy   35.1 p99   204.14 ms fail    0.0
+  oltpReadWrite steady     genetic                      tx/s   2651.9 pool   46.3 busy   43.9 p99    49.49 ms fail    0.0
+  oltpReadWrite steady     pid                          tx/s   2773.7 pool   58.6 busy   58.3 p99    36.87 ms fail    0.0
+  oltpReadWrite steady     static-10                    tx/s   1500.5 pool   10.0 busy   10.0 p99    84.99 ms fail    0.0
+  oltpReadWrite steady     static-96                    tx/s   2783.8 pool   96.0 busy   63.7 p99    35.02 ms fail    0.0
+  oltpReadWrite steady     usl-optimum                  tx/s   2782.1 pool   76.9 busy   63.4 p99    35.03 ms fail    0.0
+  oltpReadWrite steady     usl-plateau                  tx/s   2714.3 pool   54.8 busy   52.2 p99    42.99 ms fail    0.0
+  oltpReadWrite steady     usl-response-time            tx/s   2706.2 pool   50.3 busy   50.0 p99    45.10 ms fail    0.0
+  oltpReadWrite steady     usl-response-time@eps:0.01   tx/s   2694.3 pool   47.8 busy   47.6 p99    46.09 ms fail    0.0
+  tpcc          increasing genetic                      tx/s    896.7 pool   32.7 busy   18.9 p99   113.78 ms fail   25.9
+  tpcc          increasing pid                          tx/s    907.8 pool   41.4 busy   40.6 p99   210.33 ms fail    0.9
+  tpcc          increasing static-10                    tx/s    843.7 pool   10.0 busy    9.6 p99    70.76 ms fail   36.6
+  tpcc          increasing static-96                    tx/s    921.0 pool   96.0 busy   42.4 p99   209.53 ms fail    0.9
+  tpcc          increasing usl-optimum                  tx/s    909.3 pool   81.9 busy   40.5 p99   212.57 ms fail    3.0
+  tpcc          increasing usl-plateau                  tx/s    896.7 pool   23.5 busy   18.9 p99   111.80 ms fail   25.7
+  tpcc          increasing usl-response-time            tx/s    914.6 pool   35.6 busy   30.6 p99   212.33 ms fail   17.0
+  tpcc          increasing usl-response-time@eps:0.01   tx/s    902.0 pool   38.6 busy   33.4 p99   202.76 ms fail   13.3
+  tpcc          shrinking  genetic                      tx/s    941.4 pool   34.8 busy   24.2 p99   115.87 ms fail   22.0
+  tpcc          shrinking  pid                          tx/s    933.3 pool   46.7 busy   41.8 p99   197.94 ms fail    1.8
+  tpcc          shrinking  static-10                    tx/s    841.8 pool   10.0 busy    9.6 p99    76.37 ms fail   36.7
+  tpcc          shrinking  static-96                    tx/s    943.2 pool   96.0 busy   43.2 p99   200.43 ms fail    1.8
+  tpcc          shrinking  usl-optimum                  tx/s    942.5 pool   85.7 busy   40.1 p99   184.13 ms fail    5.2
+  tpcc          shrinking  usl-plateau                  tx/s    950.5 pool   45.7 busy   41.1 p99   188.44 ms fail    3.3
+  tpcc          shrinking  usl-response-time            tx/s    944.1 pool   43.6 busy   36.3 p99   167.29 ms fail   11.9
+  tpcc          shrinking  usl-response-time@eps:0.01   tx/s    938.5 pool   41.1 busy   34.0 p99   155.49 ms fail   16.5
+  tpcc          steady     genetic                      tx/s    955.7 pool   29.1 busy   27.1 p99   201.14 ms fail    0.0
+  tpcc          steady     pid                          tx/s   1001.8 pool   58.5 busy   57.8 p99   289.00 ms fail    0.0
+  tpcc          steady     static-10                    tx/s    843.3 pool   10.0 busy   10.0 p99   191.52 ms fail    0.0
+  tpcc          steady     static-96                    tx/s   1001.5 pool   96.0 busy   63.2 p99   313.51 ms fail    0.0
+  tpcc          steady     usl-optimum                  tx/s   1003.1 pool   67.0 busy   54.0 p99   275.10 ms fail    0.0
+  tpcc          steady     usl-plateau                  tx/s    995.6 pool   41.6 busy   40.7 p99   220.87 ms fail    0.0
+  tpcc          steady     usl-response-time            tx/s    966.7 pool   28.6 busy   27.2 p99   198.99 ms fail    0.0
+  tpcc          steady     usl-response-time@eps:0.01   tx/s    990.7 pool   32.7 busy   32.4 p99   195.91 ms fail    0.0
+
+=== Overhead (JMH)
+  controllerDecision           avgt    32748.40 +-   949.11 ns/op
+  geneticDecision              avgt        5.65 +-     0.00 ns/op
+  leaseTimeRefit               avgt     4234.64 +-     6.76 ns/op
+  responseTimeDecision         avgt       60.01 +-     0.04 ns/op
+  uslRefit                     avgt    20891.80 +-   636.94 ns/op
+
+=== Link checks (round trip and ceiling)
+  link-mysql-s68-20261120T162819Z          database=mysql, rtt_p50_us=154.8, rtt_p90_us=167.8, rtt_p99_us=175.1, rtt_mean_us=157.2, ceiling_tx_per_s=65563, pool_size=64, threads=128, seconds=10, client_cpu_load=0.83
+  link-mysql-s68-20261127T022148Z          database=mysql, rtt_p50_us=150.2, rtt_p90_us=163.2, rtt_p99_us=173.3, rtt_mean_us=152.8, ceiling_tx_per_s=65616, pool_size=64, threads=128, seconds=10, client_cpu_load=0.82
+  link-pg-s68-20261120T174210Z             database=postgresql, rtt_p50_us=146.6, rtt_p90_us=158.1, rtt_p99_us=166.2, rtt_mean_us=148.4, ceiling_tx_per_s=101072, pool_size=64, threads=128, seconds=10, client_cpu_load=0.90
+  link-pg-s68-20261121T054800Z             database=postgresql, rtt_p50_us=147.1, rtt_p90_us=156.9, rtt_p99_us=165.7, rtt_mean_us=148.8, ceiling_tx_per_s=101425, pool_size=64, threads=128, seconds=10, client_cpu_load=0.90

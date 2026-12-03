@@ -1,0 +1,11 @@
+test,start_utc,end_utc,exit_code
+DatabaseSettingsReportTest,2026-11-29T07:06:28Z,2026-11-29T07:06:28Z,0
+LinkCheckExperimentTest,2026-11-29T07:06:28Z,2026-11-29T07:06:48Z,0
+ThroughputVsPoolSizeBenchmarkTest,2026-11-29T07:06:48Z,2026-11-29T07:08:22Z,0
+ConcurrencyAdaptationExperimentTest,2026-11-29T07:08:22Z,2026-11-29T07:16:56Z,0
+LoadProfileBenchmarkTest,2026-11-29T07:16:56Z,2026-11-29T07:18:27Z,0
+OverheadBenchmarkTest,2026-11-29T07:18:27Z,2026-11-29T07:18:40Z,0
+ThroughputVsPoolSizeBenchmarkTest,2026-11-29T07:18:40Z,2026-11-29T07:18:50Z,0
+ConcurrencyAdaptationExperimentTest,2026-11-29T07:18:50Z,2026-11-29T07:22:04Z,0
+OpenArrivalExperimentTest,2026-11-29T07:22:04Z,2026-11-29T07:23:50Z,0
+SharedDatabaseExperimentTest,2026-11-29T07:23:50Z,2026-11-29T07:26:12Z,0

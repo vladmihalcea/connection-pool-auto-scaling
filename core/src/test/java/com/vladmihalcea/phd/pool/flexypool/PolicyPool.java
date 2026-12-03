@@ -112,7 +112,7 @@ public final class PolicyPool implements AutoCloseable {
         };
     }
 
-    private static <T extends DataSource> PolicyPool wrap(T dataSource, PoolAdapterFactory<T> adapterFactory,
+    static <T extends DataSource> PolicyPool wrap(T dataSource, PoolAdapterFactory<T> adapterFactory,
                                                           AutoCloseable closePool, String poolId,
                                                           PolicyConnectionAcquisitionStrategy.Config config,
                                                           Supplier<ScalingPolicy> policy,

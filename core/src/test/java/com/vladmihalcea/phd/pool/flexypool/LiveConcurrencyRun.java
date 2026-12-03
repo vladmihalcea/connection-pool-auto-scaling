@@ -13,20 +13,10 @@ import com.vladmihalcea.phd.pool.controller.WindowSample;
 import org.HdrHistogram.Histogram;
 import org.HdrHistogram.Recorder;
 
-import javax.sql.DataSource;
-import java.sql.Connection;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.SplittableRandom;
-import java.util.concurrent.locks.LockSupport;
-import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.LongAdder;
 import java.util.function.Supplier;
 
 /**
@@ -34,13 +24,19 @@ import java.util.function.Supplier;
  * think time executes a workload through a {@link FlexyPoolDataSource} wrapping HikariCP, DBCP2, or Agroal, and a
  * {@link PolicyConnectionAcquisitionStrategy} resizes the pool every window. The number of active clients
  * follows a profile of phases (for example 8 clients for 2 minutes, then 32, then 128); the inactive clients
- * park, so changing the concurrency starts no threads.
+ * park, so changing the concurrency starts no threads ({@link ClosedLoopClients}).
  *
  * <p>Every transaction is timed from the request for a connection to its return (the response time {@code R}
  * of a client), and its acquisition wait separately, into per-window and per-phase HdrHistograms. Every
  * window records the policy's view (pool size, throughput, busy connections, wait queue) next to the measured
  * response time, and the estimates of the USL policies. The phase summaries give the mean pool size, the
- * connection-seconds held, the throughput, and the response-time percentiles per phase.
+ * connection-seconds held, the throughput, and the response-time percentiles per phase, and what the committed
+ * transactions alone do not show: the client time lost in failed requests, the percentiles over all requests, and how
+ * evenly the transactions spread over the client threads.
+ *
+ * <p>The suffix {@value #FAIR_GATE_SUFFIX} of a policy id sends the clients of that run through a fair gate
+ * ({@link ClosedLoopClients}), so one block can run a policy with and without it. The suffix belongs to the clients, not
+ * to the policy: {@link #policyId} removes it.
  *
  * @author Vlad Mihalcea
  */
@@ -56,6 +52,19 @@ public final class LiveConcurrencyRun {
      * the JMH sweep) and the wait itself is measured instead.
      */
     private static final long ACQUISITION_TIMEOUT_MILLIS = Long.getLong("usl.live.acquisitionTimeoutMillis", 10_000);
+
+    /** The suffix of a policy id whose clients pass a fair gate, for example {@code usl-plateau@gate:fair}. */
+    public static final String FAIR_GATE_SUFFIX = "@gate:fair";
+
+    /** Whether the clients of the run {@code id} pass a fair gate. */
+    public static boolean fairGate(String id) {
+        return id.contains(FAIR_GATE_SUFFIX);
+    }
+
+    /** The policy of the run {@code id}, without {@link #FAIR_GATE_SUFFIX}. */
+    public static String policyId(String id) {
+        return id.replace(FAIR_GATE_SUFFIX, "");
+    }
 
     /** One phase of the concurrency profile. */
     public record Phase(int clients, long millis) {
@@ -78,12 +87,19 @@ public final class LiveConcurrencyRun {
                             double responseP99Millis, int plateauEstimate, int optimumEstimate, String state) {
     }
 
-    /** The outcome of one phase. */
+    /**
+     * The outcome of one phase. The response times and {@code committedClientSeconds} cover the committed transactions,
+     * the request times these and the failed requests. The last five components describe how many transactions each
+     * client thread committed ({@code fairness} is Jain's index).
+     */
     public record PhaseSummary(int phase, int clients, double seconds, double meanPoolSize,
                                double steadyPoolSize, double connectionSeconds, double throughput,
                                double steadyThroughput, double responseMeanMillis, double responseP50Millis,
                                double responseP99Millis, double responseP999Millis, double acquisitionMeanMillis,
-                               long committed, long failures) {
+                               long committed, long failures, double committedClientSeconds,
+                               double failedClientSeconds, double requestP99Millis, double requestP999Millis,
+                               int clientThreads, long threadCommittedMin, double threadCommittedMedian,
+                               long threadCommittedMax, double fairness) {
     }
 
     /** The outcome of a run. */
@@ -97,40 +113,27 @@ public final class LiveConcurrencyRun {
     private final Supplier<ScalingPolicy> policy;
     private final PolicyConnectionAcquisitionStrategy.Config config;
     private final List<Phase> profile;
+    private final boolean fairGate;
     private final long seed;
 
     public LiveConcurrencyRun(Database database, String poolId, Workloads.Prepared workload,
                               Supplier<ScalingPolicy> policy, PolicyConnectionAcquisitionStrategy.Config config,
-                              List<Phase> profile, long seed) {
+                              List<Phase> profile, boolean fairGate, long seed) {
         this.database = database;
         this.poolId = poolId;
         this.workload = workload;
         this.policy = policy;
         this.config = config;
         this.profile = profile;
+        this.fairGate = fairGate;
         this.seed = seed;
     }
 
     public Result run() throws Exception {
-        int maxClients = profile.stream().mapToInt(Phase::clients).max().orElse(1);
-        AtomicInteger activeClients = new AtomicInteger(profile.getFirst().clients());
-        AtomicInteger currentPhase = new AtomicInteger(0);
-        AtomicBoolean stop = new AtomicBoolean();
-        LongAdder committed = new LongAdder();
-        LongAdder failures = new LongAdder();
-        Map<String, LongAdder> failureTypes = new ConcurrentHashMap<>();
         Recorder windowResponse = new Recorder(3);
-        List<Histogram> phaseResponse = new ArrayList<>();
-        List<LongAdder> phaseCommitted = new ArrayList<>();
-        List<LongAdder> phaseFailures = new ArrayList<>();
-        List<LongAdder> phaseAcquisitionNanos = new ArrayList<>();
-        for (int p = 0; p < profile.size(); p++) {
-            phaseResponse.add(new org.HdrHistogram.ConcurrentHistogram(3));
-            phaseCommitted.add(new LongAdder());
-            phaseFailures.add(new LongAdder());
-            phaseAcquisitionNanos.add(new LongAdder());
-        }
-
+        ClosedLoopClients clients = new ClosedLoopClients(workload.transaction(), profile,
+                fairGate ? ClosedLoopClients.GATE_THREADS_PER_CLIENT : 0, seed,
+                windowResponse::recordValue);
         List<WindowRow> windows = Collections.synchronizedList(new ArrayList<>());
         long startNanos = System.nanoTime();
         Histogram[] recycled = new Histogram[1];
@@ -138,8 +141,8 @@ public final class LiveConcurrencyRun {
                     recycled[0] = windowResponse.getIntervalHistogram(recycled[0]);
                     WindowSample s = decision.sample();
                     ScalingPolicy p = currentPolicy[0];
-                    windows.add(new WindowRow((decision.nanoTime() - startNanos) / 1e9, currentPhase.get(),
-                            activeClients.get(), s.poolSize(), decision.targetSize(), decision.openConnections(),
+                    windows.add(new WindowRow((decision.nanoTime() - startNanos) / 1e9, clients.phase(),
+                            clients.clients(), s.poolSize(), decision.targetSize(), decision.openConnections(),
                             s.throughput(), s.busyConnections(), s.queueLength(), s.meanAcquisitionNanos() / 1e6,
                             s.leaseNanos() / 1e6,
                             recycled[0].getTotalCount() == 0 ? Double.NaN : recycled[0].getMean() / 1e6,
@@ -148,53 +151,9 @@ public final class LiveConcurrencyRun {
                             plateauEstimate(p), optimumEstimate(p), p == null ? "" : p.state()));
                 };
         PolicyPool pool = PolicyPool.open(database, poolId, config, policy, listener, ACQUISITION_TIMEOUT_MILLIS);
-        DataSource flexyPool = pool.dataSource();
         currentPolicy[0] = pool.policy();
-
-        List<Thread> clients = new ArrayList<>(maxClients);
         try {
-            for (int t = 0; t < maxClients; t++) {
-                final int index = t;
-                Thread client = Thread.ofPlatform().daemon().name("client-" + t).start(() -> {
-                    SplittableRandom random = new SplittableRandom(seed * 10_007L + index);
-                    while (!stop.get()) {
-                        if (index >= activeClients.get()) {
-                            LockSupport.parkNanos(5_000_000L);
-                            continue;
-                        }
-                        int phase = currentPhase.get();
-                        long start = System.nanoTime();
-                        try (Connection connection = flexyPool.getConnection()) {
-                            phaseAcquisitionNanos.get(phase).add(System.nanoTime() - start);
-                            workload.transaction().run(connection, random);
-                        } catch (Exception e) {
-                            failures.increment();
-                            failureTypes.computeIfAbsent(failureType(e), k -> new LongAdder()).increment();
-                            phaseFailures.get(phase).increment();
-                            continue;
-                        }
-                        long response = System.nanoTime() - start;
-                        windowResponse.recordValue(response);
-                        phaseResponse.get(phase).recordValue(response);
-                        committed.increment();
-                        phaseCommitted.get(phase).increment();
-                    }
-                });
-                clients.add(client);
-            }
-            long[] phaseStart = new long[profile.size()];
-            long[] phaseEnd = new long[profile.size()];
-            for (int p = 0; p < profile.size(); p++) {
-                activeClients.set(profile.get(p).clients());
-                currentPhase.set(p);
-                phaseStart[p] = System.nanoTime();
-                Thread.sleep(profile.get(p).millis());
-                phaseEnd[p] = System.nanoTime();
-            }
-            stop.set(true);
-            for (Thread client : clients) {
-                client.join(30_000);
-            }
+            double[] seconds = clients.run(pool.dataSource());
             pool.stopDecisions();
 
             List<WindowRow> snapshot;
@@ -203,16 +162,11 @@ public final class LiveConcurrencyRun {
             }
             List<PhaseSummary> phases = new ArrayList<>();
             for (int p = 0; p < profile.size(); p++) {
-                double seconds = (phaseEnd[p] - phaseStart[p]) / 1e9;
-                phases.add(summarize(p, seconds, snapshot, phaseResponse.get(p), phaseCommitted.get(p).sum(),
-                        phaseFailures.get(p).sum(), phaseAcquisitionNanos.get(p).sum()));
+                phases.add(summarize(p, seconds[p], snapshot, clients.logs().get(p)));
             }
-            Map<String, Long> types = new TreeMap<>();
-            failureTypes.forEach((type, count) -> types.put(type, count.sum()));
-            return new Result(snapshot, phases, committed.sum(), failures.sum(), workload.retries().getAsLong(),
-                    types);
+            return new Result(snapshot, phases, clients.committed(), clients.failures(), workload.retries().getAsLong(),
+                    clients.failureTypes());
         } finally {
-            stop.set(true);
             pool.close();
         }
     }
@@ -220,8 +174,7 @@ public final class LiveConcurrencyRun {
     // The listener runs on the strategy's thread and needs the policy the factory created.
     private final ScalingPolicy[] currentPolicy = new ScalingPolicy[1];
 
-    private PhaseSummary summarize(int p, double seconds, List<WindowRow> windows, Histogram response,
-                                   long committed, long failures, long acquisitionNanos) {
+    private PhaseSummary summarize(int p, double seconds, List<WindowRow> windows, ClosedLoopClients.PhaseLog log) {
         List<WindowRow> inPhase = windows.stream().filter(w -> w.phase() == p).toList();
         double meanPool = inPhase.stream().mapToInt(WindowRow::poolSize).average().orElse(Double.NaN);
         List<WindowRow> steady = inPhase.subList(inPhase.size() / 2, inPhase.size());
@@ -231,24 +184,23 @@ public final class LiveConcurrencyRun {
         double connectionSeconds = inPhase.stream()
                 .mapToDouble(w -> (w.openConnections() >= 0 ? w.openConnections() : w.poolSize()) * windowSeconds)
                 .sum();
-        long count = response.getTotalCount();
+        long committed = log.committed();
+        long[] perThread = log.committedPerThread();
+        int middle = perThread.length / 2;
+        double median = perThread.length % 2 == 1 ? perThread[middle] : (perThread[middle - 1] + perThread[middle]) / 2.0;
         return new PhaseSummary(p, profile.get(p).clients(), seconds, meanPool, steadyPool, connectionSeconds,
                 committed / seconds, steadyThroughput,
-                count == 0 ? Double.NaN : response.getMean() / 1e6,
-                count == 0 ? Double.NaN : response.getValueAtPercentile(50) / 1e6,
-                count == 0 ? Double.NaN : response.getValueAtPercentile(99) / 1e6,
-                count == 0 ? Double.NaN : response.getValueAtPercentile(99.9) / 1e6,
-                committed == 0 ? Double.NaN : acquisitionNanos / 1e6 / committed, committed, failures);
+                committed == 0 ? Double.NaN : log.response().getMean() / 1e6,
+                percentileMillis(log.response(), 50), percentileMillis(log.response(), 99),
+                percentileMillis(log.response(), 99.9),
+                committed == 0 ? Double.NaN : log.acquisitionNanos() / 1e6 / committed, committed, log.failures(),
+                log.committedClientSeconds(), log.failedClientSeconds(), percentileMillis(log.request(), 99),
+                percentileMillis(log.request(), 99.9), log.threads(), perThread[0], median,
+                perThread[perThread.length - 1], log.fairness());
     }
 
-    /** The exception class, with the SQL state for an {@link SQLException}, for example {@code SQLException[40001]}. */
-    private static String failureType(Exception e) {
-        Throwable root = e;
-        while (root.getCause() != null && !(root instanceof SQLException)) {
-            root = root.getCause();
-        }
-        String name = root.getClass().getSimpleName();
-        return root instanceof SQLException sql && sql.getSQLState() != null ? name + "[" + sql.getSQLState() + "]" : name;
+    private static double percentileMillis(Histogram histogram, double percentile) {
+        return histogram.getTotalCount() == 0 ? Double.NaN : histogram.getValueAtPercentile(percentile) / 1e6;
     }
 
     private static int plateauEstimate(ScalingPolicy named) {

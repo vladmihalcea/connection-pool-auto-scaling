@@ -70,5 +70,16 @@ public class SizingTargetTest {
         assertEquals(new SizingTarget.Tolerance(0.01), SizingTarget.parse("eps:0.01"));
         assertEquals(new SizingTarget.Tolerance(0.05), SizingTarget.parse("0.05"));
         assertEquals("eta:0.1", SizingTarget.DEFAULT.id());
+        assertEquals(new SizingTarget.Optimum(), SizingTarget.parse("nstar"));
+        assertEquals("nstar", SizingTarget.parse("nstar").id());
+    }
+
+    @Test
+    public void theOptimumTargetIsNStarWithinTheCap() {
+        SizingTarget optimum = new SizingTarget.Optimum();
+        assertEquals(TRUTH.optimalPoolSize(), optimum.poolSize(TRUTH, 96));
+        assertEquals(20, optimum.poolSize(TRUTH, 20));
+        // kappa = 0: no peak, so the cap is the best size.
+        assertEquals(96, optimum.poolSize(new UslModel(1000, 0.05, 0), 96));
     }
 }

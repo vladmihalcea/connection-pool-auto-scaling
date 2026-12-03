@@ -29,7 +29,9 @@ import java.util.SplittableRandom;
  *       over {@code [N, N_ref]}, which averages the falling point elasticity, so it stops somewhat earlier than the
  *       model-based {@link UslModel#poolSizeAtElasticity} for the same {@code eta}. Every size is measured in one
  *       window, so differences within {@code noiseAllowance} (1%) count as ties; without it, one lucky window
- *       near the peak would be the only size to qualify.</li>
+ *       near the peak would be the only size to qualify;</li>
+ *   <li>optimum {@code nstar}: {@code T(N) = (1 - noiseAllowance) * X_ref}, the smallest size that ties with the
+ *       best.</li>
  * </ul>
  * The score is {@code min(1, X(N) / T(N)) - 1e-6 * N}: every size that reaches its threshold ties on the first
  * term, and the smallest one wins. Under light load the throughput is the demand at every size large enough to
@@ -44,7 +46,7 @@ import java.util.SplittableRandom;
  *
  * @author Vlad Mihalcea
  */
-public final class GeneticPoolSizePolicy implements ScalingPolicy {
+public final class GeneticPoolSizePolicy implements SearchPolicy {
 
     /** Tunable knobs; the defaults are what the experiments use. */
     public record Config(
@@ -211,6 +213,7 @@ public final class GeneticPoolSizePolicy implements ScalingPolicy {
             case SizingTarget.Tolerance t -> (1 - t.epsilon()) * reference;
             case SizingTarget.Elasticity e -> reference * (1 - config.noiseAllowance())
                     * Math.min(1.0, Math.pow((double) size / referenceSize, e.eta()));
+            case SizingTarget.Optimum o -> reference * (1 - config.noiseAllowance());
         };
         // Every size that reaches its own threshold ties at 1, so the smallest of them wins; the others rank by how
         // close they came.
@@ -229,6 +232,13 @@ public final class GeneticPoolSizePolicy implements ScalingPolicy {
             }
         }
         return best < 0 ? config.minSize() : best;
+    }
+
+    /** Starts a new search from a population centered on the current size, as a regime change does. */
+    @Override
+    public int restartSearch(int currentSize) {
+        restartAround(currentSize);
+        return nextCandidate();
     }
 
     private void restartAround(int center) {
