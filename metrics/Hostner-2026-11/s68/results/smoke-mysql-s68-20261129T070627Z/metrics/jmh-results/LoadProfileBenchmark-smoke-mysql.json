@@ -1,0 +1,442 @@
+[
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.LoadProfileBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 64,
+        "forks" : 1,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true",
+            "-Djmh.forks=1",
+            "-Djmh.warmup=1",
+            "-Djmh.secs=2",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Djmh.param.database=mysql",
+            "-Djmh.param.workload=oltpReadWrite",
+            "-Djmh.param.policy=static-96,usl-response-time",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 1,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 4,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "mysql",
+            "policy" : "static-96",
+            "pool" : "hikari",
+            "profile" : "increasing",
+            "workload" : "oltpReadWrite"
+        },
+        "primaryMetric" : {
+            "score" : 2135.447473789921,
+            "scoreError" : 6579.32250687994,
+            "scoreConfidence" : [
+                -4443.875033090019,
+                8714.769980669862
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1251.1748934610264,
+                "50.0" : 2052.7856961012158,
+                "90.0" : 3185.0436094962247,
+                "95.0" : 3185.0436094962247,
+                "99.0" : 3185.0436094962247,
+                "99.9" : 3185.0436094962247,
+                "99.99" : 3185.0436094962247,
+                "99.999" : 3185.0436094962247,
+                "99.9999" : 3185.0436094962247,
+                "100.0" : 3185.0436094962247
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1274.1080543870673,
+                    1251.1748934610264,
+                    3185.0436094962247,
+                    2831.4633378153644
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.LoadProfileBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 64,
+        "forks" : 1,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true",
+            "-Djmh.forks=1",
+            "-Djmh.warmup=1",
+            "-Djmh.secs=2",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Djmh.param.database=mysql",
+            "-Djmh.param.workload=oltpReadWrite",
+            "-Djmh.param.policy=static-96,usl-response-time",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 1,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 4,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "mysql",
+            "policy" : "static-96",
+            "pool" : "hikari",
+            "profile" : "steady",
+            "workload" : "oltpReadWrite"
+        },
+        "primaryMetric" : {
+            "score" : 2830.2207491401537,
+            "scoreError" : 51.75043930776784,
+            "scoreConfidence" : [
+                2778.4703098323857,
+                2881.9711884479216
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2823.8260183963253,
+                "50.0" : 2828.2355208234844,
+                "90.0" : 2840.5859365173205,
+                "95.0" : 2840.5859365173205,
+                "99.0" : 2840.5859365173205,
+                "99.9" : 2840.5859365173205,
+                "99.99" : 2840.5859365173205,
+                "99.999" : 2840.5859365173205,
+                "99.9999" : 2840.5859365173205,
+                "100.0" : 2840.5859365173205
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    2823.8260183963253,
+                    2823.981506670883,
+                    2840.5859365173205,
+                    2832.489534976086
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.LoadProfileBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 64,
+        "forks" : 1,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true",
+            "-Djmh.forks=1",
+            "-Djmh.warmup=1",
+            "-Djmh.secs=2",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Djmh.param.database=mysql",
+            "-Djmh.param.workload=oltpReadWrite",
+            "-Djmh.param.policy=static-96,usl-response-time",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 1,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 4,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "mysql",
+            "policy" : "static-96",
+            "pool" : "hikari",
+            "profile" : "shrinking",
+            "workload" : "oltpReadWrite"
+        },
+        "primaryMetric" : {
+            "score" : 2052.8936335666326,
+            "scoreError" : 5782.537044428311,
+            "scoreConfidence" : [
+                -3729.643410861678,
+                7835.430677994944
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1277.2956954560866,
+                "50.0" : 2051.9567744493525,
+                "90.0" : 2830.365289911738,
+                "95.0" : 2830.365289911738,
+                "99.0" : 2830.365289911738,
+                "99.9" : 2830.365289911738,
+                "99.99" : 2830.365289911738,
+                "99.999" : 2830.365289911738,
+                "99.9999" : 2830.365289911738,
+                "100.0" : 2830.365289911738
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    2830.365289911738,
+                    2825.3502694352305,
+                    1278.5632794634748,
+                    1277.2956954560866
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.LoadProfileBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 64,
+        "forks" : 1,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true",
+            "-Djmh.forks=1",
+            "-Djmh.warmup=1",
+            "-Djmh.secs=2",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Djmh.param.database=mysql",
+            "-Djmh.param.workload=oltpReadWrite",
+            "-Djmh.param.policy=static-96,usl-response-time",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 1,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 4,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "mysql",
+            "policy" : "usl-response-time",
+            "pool" : "hikari",
+            "profile" : "increasing",
+            "workload" : "oltpReadWrite"
+        },
+        "primaryMetric" : {
+            "score" : 2222.451337620042,
+            "scoreError" : 7345.750042163531,
+            "scoreConfidence" : [
+                -5123.298704543489,
+                9568.201379783573
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1265.4253155266044,
+                "50.0" : 2057.8667986726387,
+                "90.0" : 3508.646437608286,
+                "95.0" : 3508.646437608286,
+                "99.0" : 3508.646437608286,
+                "99.9" : 3508.646437608286,
+                "99.99" : 3508.646437608286,
+                "99.999" : 3508.646437608286,
+                "99.9999" : 3508.646437608286,
+                "100.0" : 3508.646437608286
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    1266.5649497457844,
+                    1265.4253155266044,
+                    3508.646437608286,
+                    2849.168647599493
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.LoadProfileBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 64,
+        "forks" : 1,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true",
+            "-Djmh.forks=1",
+            "-Djmh.warmup=1",
+            "-Djmh.secs=2",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Djmh.param.database=mysql",
+            "-Djmh.param.workload=oltpReadWrite",
+            "-Djmh.param.policy=static-96,usl-response-time",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 1,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 4,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "mysql",
+            "policy" : "usl-response-time",
+            "pool" : "hikari",
+            "profile" : "steady",
+            "workload" : "oltpReadWrite"
+        },
+        "primaryMetric" : {
+            "score" : 2762.4642251250843,
+            "scoreError" : 612.6311649846449,
+            "scoreConfidence" : [
+                2149.8330601404396,
+                3375.095390109729
+            ],
+            "scorePercentiles" : {
+                "0.0" : 2678.255235487473,
+                "50.0" : 2755.740663261314,
+                "90.0" : 2860.120338490236,
+                "95.0" : 2860.120338490236,
+                "99.0" : 2860.120338490236,
+                "99.9" : 2860.120338490236,
+                "99.99" : 2860.120338490236,
+                "99.999" : 2860.120338490236,
+                "99.9999" : 2860.120338490236,
+                "100.0" : 2860.120338490236
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    2684.165944578334,
+                    2678.255235487473,
+                    2860.120338490236,
+                    2827.315381944293
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    },
+    {
+        "jmhVersion" : "1.37",
+        "benchmark" : "com.vladmihalcea.phd.pool.jmh.LoadProfileBenchmark.transaction",
+        "mode" : "thrpt",
+        "threads" : 64,
+        "forks" : 1,
+        "jvm" : "/opt/temurin-25/bin/java",
+        "jvmArgs" : [
+            "-Xms4g",
+            "-Xmx4g",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true",
+            "-Djmh.forks=1",
+            "-Djmh.warmup=1",
+            "-Djmh.secs=2",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Djmh.param.database=mysql",
+            "-Djmh.param.workload=oltpReadWrite",
+            "-Djmh.param.policy=static-96,usl-response-time",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.profile.levels=8,64",
+            "-Dusl.profile.itersPerLevel=2",
+            "-Dusl.results.name=LoadProfileBenchmark-smoke-mysql",
+            "-Dusl.mysql.url=jdbc:mysql://37.148.161.24/uslpool?useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true"
+        ],
+        "jdkVersion" : "25.0.3",
+        "vmName" : "OpenJDK 64-Bit Server VM",
+        "vmVersion" : "25.0.3+9-LTS",
+        "warmupIterations" : 1,
+        "warmupTime" : "2 s",
+        "warmupBatchSize" : 1,
+        "measurementIterations" : 4,
+        "measurementTime" : "2 s",
+        "measurementBatchSize" : 1,
+        "params" : {
+            "database" : "mysql",
+            "policy" : "usl-response-time",
+            "pool" : "hikari",
+            "profile" : "shrinking",
+            "workload" : "oltpReadWrite"
+        },
+        "primaryMetric" : {
+            "score" : 1895.7861658617082,
+            "scoreError" : 4939.827329912031,
+            "scoreConfidence" : [
+                -3044.0411640503225,
+                6835.6134957737395
+            ],
+            "scorePercentiles" : {
+                "0.0" : 1255.4919060743568,
+                "50.0" : 1756.911503346548,
+                "90.0" : 2813.8297506793806,
+                "95.0" : 2813.8297506793806,
+                "99.0" : 2813.8297506793806,
+                "99.9" : 2813.8297506793806,
+                "99.99" : 2813.8297506793806,
+                "99.999" : 2813.8297506793806,
+                "99.9999" : 2813.8297506793806,
+                "100.0" : 2813.8297506793806
+            },
+            "scoreUnit" : "ops/s",
+            "rawData" : [
+                [
+                    2237.4162494788657,
+                    2813.8297506793806,
+                    1255.4919060743568,
+                    1276.4067572142303
+                ]
+            ]
+        },
+        "secondaryMetrics" : {
+        }
+    }
+]
+
+

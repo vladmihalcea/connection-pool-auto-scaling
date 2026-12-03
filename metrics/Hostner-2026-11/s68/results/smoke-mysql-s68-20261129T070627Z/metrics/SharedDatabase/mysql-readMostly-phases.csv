@@ -1,0 +1,5 @@
+rep,policy,resolved,phase,instances,max_connections,configured_connections,open_connections,busy_connections,throughput,predicted_throughput,failed_acquisitions,response_mean_ms,response_p99_ms,instance_throughput_min,instance_throughput_max
+0,static-neta,static-76,0,1,200,76.0000,76.0000,63.8949,46097.8,46214.5,0,1.38843,3.37510,46097.8,46097.8
+0,static-neta,static-76,1,2,200,152.000,152.000,127.907,51937.2,45627.0,0,2.46412,8.29030,25882.1,26055.1
+0,usl-response-time,usl-response-time,0,1,200,21.2000,21.2000,20.9476,27285.1,26732.9,0,2.42789,40.5340,27285.1,27285.1
+0,usl-response-time,usl-response-time,1,2,200,82.0000,82.0000,81.0632,47810.5,47639.3,0,2.68801,6.22592,12366.3,35444.2
